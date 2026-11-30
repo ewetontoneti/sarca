@@ -1,0 +1,37 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+/// Copia o banco da Bíblia (asset) para a pasta do app de forma atômica:
+/// escreve num arquivo temporário, renomeia por cima e só então grava a versão.
+/// Uma cópia interrompida nunca deixa um banco pela metade com versão válida.
+class ContentDbInstaller {
+  ContentDbInstaller({required this.loadAsset, required this.targetDir});
+
+  static const dbAsset = 'assets/db/biblia.sqlite';
+  static const versionAsset = 'assets/db/biblia.version';
+
+  final Future<ByteData> Function(String key) loadAsset;
+  final Directory targetDir;
+
+  File get _db => File('${targetDir.path}/biblia.sqlite');
+  File get _tmp => File('${targetDir.path}/biblia.sqlite.tmp');
+  File get _version => File('${targetDir.path}/biblia.version');
+
+  Future<File> ensureInstalled() async {
+    final assetVersion = utf8.decode(_bytes(await loadAsset(versionAsset))).trim();
+    final installed = _version.existsSync() ? _version.readAsStringSync().trim() : null;
+    if (installed == assetVersion && _db.existsSync()) return _db;
+
+    final data = await loadAsset(dbAsset);
+    targetDir.createSync(recursive: true);
+    await _tmp.writeAsBytes(_bytes(data), flush: true);
+    if (_db.existsSync()) _db.deleteSync();
+    await _tmp.rename(_db.path);
+    await _version.writeAsString(assetVersion, flush: true);
+    return _db;
+  }
+
+  static Uint8List _bytes(ByteData d) =>
+      d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
+}
