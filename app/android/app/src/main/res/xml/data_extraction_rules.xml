@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+. A Bíblia vem dentro do app; não ocupa a cota de backup. -->
+<data-extraction-rules>
+  <cloud-backup>
+        <exclude domain="file" path="biblia.sqlite" />
+        <exclude domain="file" path="biblia.sqlite.tmp" />
+        <exclude domain="file" path="biblia.version" />
+  </cloud-backup>
+  <device-transfer>
+        <exclude domain="file" path="biblia.sqlite" />
+        <exclude domain="file" path="biblia.sqlite.tmp" />
+        <exclude domain="file" path="biblia.version" />
+  </device-transfer>
+</data-extraction-rules>

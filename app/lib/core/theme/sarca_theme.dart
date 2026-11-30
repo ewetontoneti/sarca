@@ -23,12 +23,23 @@ TextTheme _textTheme(TextTheme base) {
   );
 }
 
+/// Sem clique nem vibração em nenhum controle: o app é usado dentro da igreja.
+const _silent = ButtonStyle(enableFeedback: false);
+
 ThemeData _theme(ColorScheme scheme) {
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
   return base.copyWith(
     textTheme: _textTheme(base.textTheme),
     scaffoldBackgroundColor: scheme.surface,
     splashFactory: NoSplash.splashFactory,
+    tooltipTheme: const TooltipThemeData(enableFeedback: false),
+    listTileTheme: const ListTileThemeData(enableFeedback: false),
+    popupMenuTheme: const PopupMenuThemeData(enableFeedback: false),
+    iconButtonTheme: const IconButtonThemeData(style: _silent),
+    filledButtonTheme: const FilledButtonThemeData(style: _silent),
+    outlinedButtonTheme: const OutlinedButtonThemeData(style: _silent),
+    textButtonTheme: const TextButtonThemeData(style: _silent),
+    elevatedButtonTheme: const ElevatedButtonThemeData(style: _silent),
   );
 }
 

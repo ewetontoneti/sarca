@@ -18,15 +18,26 @@ final Map<String, int> _bookOf = {
 };
 
 class ParsedVerse {
-  const ParsedVerse(this.book, this.chapter, this.verse, this.verseEnd, this.text);
+  const ParsedVerse(
+    this.book,
+    this.chapter,
+    this.verse,
+    this.verseEnd,
+    this.text,
+  );
   final int book, chapter, verse;
 
   /// Igual a [verse], ou maior quando o texto cobre versículos seguintes.
   final int verseEnd;
   final String text;
 
-  ParsedVerse copyWith({int? verseEnd, String? text}) =>
-      ParsedVerse(book, chapter, verse, verseEnd ?? this.verseEnd, text ?? this.text);
+  ParsedVerse copyWith({int? verseEnd, String? text}) => ParsedVerse(
+    book,
+    chapter,
+    verse,
+    verseEnd ?? this.verseEnd,
+    text ?? this.text,
+  );
 
   String get key => '${kVplCodes[book - 1]} $chapter:$verse';
 }
@@ -55,8 +66,10 @@ String cleanVerseText(String raw) {
 /// Lê um arquivo VPL. Linhas de livros fora dos 66, malformadas ou com texto
 /// vazio vão para [onSkipped]. Uma lacuna na numeração (ex.: 18 e depois 20)
 /// faz o versículo anterior cobrir os números que faltam (18-19).
-List<ParsedVerse> parseVpl(String content,
-    {required void Function(String line) onSkipped}) {
+List<ParsedVerse> parseVpl(
+  String content, {
+  required void Function(String line) onSkipped,
+}) {
   final verses = <ParsedVerse>[];
   final empty = <String>{};
   for (final line in content.split(RegExp(r'\r?\n'))) {
@@ -85,7 +98,8 @@ List<ParsedVerse> _fillGaps(List<ParsedVerse> verses, Set<String> empty) {
     final a = out[i], b = out[i + 1];
     if (a.book != b.book || a.chapter != b.chapter) continue;
     var end = a.verse;
-    while (end + 1 < b.verse && !empty.contains('${a.book}:${a.chapter}:${end + 1}')) {
+    while (end + 1 < b.verse &&
+        !empty.contains('${a.book}:${a.chapter}:${end + 1}')) {
       end++;
     }
     if (end != a.verse) out[i] = a.copyWith(verseEnd: end);
@@ -96,13 +110,18 @@ List<ParsedVerse> _fillGaps(List<ParsedVerse> verses, Set<String> empty) {
 /// Aplica correções pontuais. Lança [StateError] se o versículo ou o trecho
 /// não existir, para que uma fonte nova não pule a correção em silêncio.
 List<ParsedVerse> applyCorrections(
-    List<ParsedVerse> verses, List<TextCorrection> fixes) {
+  List<ParsedVerse> verses,
+  List<TextCorrection> fixes,
+) {
   final out = List<ParsedVerse>.of(verses);
   for (final f in fixes) {
     final i = out.indexWhere(
-        (v) => v.book == f.book && v.chapter == f.chapter && v.verse == f.verse);
+      (v) => v.book == f.book && v.chapter == f.chapter && v.verse == f.verse,
+    );
     if (i < 0 || !out[i].text.contains(f.from)) {
-      throw StateError('Correção não aplicável: ${f.book} ${f.chapter}:${f.verse} "${f.from}"');
+      throw StateError(
+        'Correção não aplicável: ${f.book} ${f.chapter}:${f.verse} "${f.from}"',
+      );
     }
     out[i] = out[i].copyWith(text: out[i].text.replaceFirst(f.from, f.to));
   }

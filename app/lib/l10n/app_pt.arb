@@ -72,7 +72,8 @@
       }
     }
   },
-  "searchTooMany": "Mostrando os 200 primeiros",
+  "searchTooMany": "Mostrando os {count} primeiros",
+  "@searchTooMany": {"placeholders": {"count": {"type": "int"}}},
   "clearSearch": "Limpar",
   "exitWorship": "Sair do modo culto",
   "previousChapter": "Capítulo anterior",

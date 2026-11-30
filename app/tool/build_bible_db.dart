@@ -12,9 +12,11 @@ import 'bible_import/import_report.dart';
 import 'bible_import/vpl_parser.dart';
 
 /// Correções pontuais de digitação na Bíblia Livre (livro, cap, vers, de, para).
-const _blivreFixes = [
-  TextCorrection(38, 7, 13, 'tamb em', 'também'),
-];
+const _blivreFixes = [TextCorrection(38, 7, 13, 'tamb em', 'também')];
+
+const _noEndorsement =
+    'Estas alterações foram feitas pelo app Sarça; o licenciante original '
+    'não necessariamente endossa estas alterações.';
 
 const _typographyNote =
     'Normalização tipográfica: espaços especiais (finos, não separáveis) '
@@ -22,7 +24,13 @@ const _typographyNote =
     'abertura de aspas, parênteses e colchetes removido.';
 
 class _Source {
-  const _Source(this.info, this.ebibleId, this.required, this.fixes, this.notes);
+  const _Source(
+    this.info,
+    this.ebibleId,
+    this.required,
+    this.fixes,
+    this.notes,
+  );
   final TranslationInfo info;
   final String ebibleId;
   final bool required;
@@ -32,6 +40,7 @@ class _Source {
 
 const _sources = [
   _Source(kBlivreInfo, 'porbr2018', true, _blivreFixes, [
+    _noEndorsement,
     _typographyNote,
     'Marcos 14:70 e Romanos 16:20: removido o caractere "}" que sobrou no texto.',
     'Isaías 14:23: "d´água" corrigido para "d’água".',
@@ -40,45 +49,58 @@ const _sources = [
         'exibido como 18-19.',
     'Atos 28:29: vazio no original; não é exibido.',
   ]),
-  _Source(kNbvInfo, 'poronbv', false, [], [_typographyNote]),
+  _Source(kNbvInfo, 'poronbv', false, [], [_noEndorsement, _typographyNote]),
 ];
 
 void main() {
-  final version = int.parse(File('assets/db/biblia.version').readAsStringSync().trim());
+  final version = int.parse(
+    File('assets/db/biblia.version').readAsStringSync().trim(),
+  );
   final data = <TranslationInfo, List<ParsedVerse>>{};
 
   for (final s in _sources) {
     final file = File('tool/sources/${s.ebibleId}/${s.ebibleId}_vpl.txt');
     if (!file.existsSync()) {
-      stderr.writeln('Fonte ausente: ${file.path} (veja o uso no topo do arquivo).');
+      stderr.writeln(
+        'Fonte ausente: ${file.path} (veja o uso no topo do arquivo).',
+      );
       exit(1);
     }
     final skipped = <String>[];
     var verses = parseVpl(file.readAsStringSync(), onSkipped: skipped.add);
     verses = applyCorrections(verses, s.fixes);
     final report = checkCompleteness(verses);
-    final combined = verses.where((v) => v.verseEnd != v.verse).map((v) => v.key);
+    final combined = verses
+        .where((v) => v.verseEnd != v.verse)
+        .map((v) => v.key);
 
-    stdout.writeln('== ${s.info.id}: ${report.verseCount} versículos, '
-        '${66 - report.missingBooks.length} livros');
+    stdout.writeln(
+      '== ${s.info.id}: ${report.verseCount} versículos, '
+      '${66 - report.missingBooks.length} livros',
+    );
     stdout.writeln('   combinados: ${combined.join(', ')}');
     stdout.writeln('   pulados: ${skipped.length} ${skipped.take(5).toList()}');
 
     if (!report.isComplete) {
-      stdout.writeln('   INCOMPLETA: livros ${report.missingBooks} '
-          'capítulos ${report.missingChapters.take(10)}');
+      stdout.writeln(
+        '   INCOMPLETA: livros ${report.missingBooks} '
+        'capítulos ${report.missingChapters.take(10)}',
+      );
       if (s.required) exit(1);
       stdout.writeln('   -> ${s.info.id} fica fora do app.');
       continue;
     }
     data[s.info] = verses;
     File('assets/legal/changes_${s.info.id}.md').writeAsStringSync(
-        '# Alterações feitas no texto: ${s.info.name}\n\n'
-        '${s.notes.map((n) => '- $n').join('\n')}\n');
+      '# Alterações feitas no texto: ${s.info.name}\n\n'
+      '${s.notes.map((n) => '- $n').join('\n')}\n',
+    );
   }
 
   writeBibleDb('assets/db/biblia.sqlite', data, contentVersion: version);
   final size = File('assets/db/biblia.sqlite').lengthSync();
-  stdout.writeln('OK: assets/db/biblia.sqlite '
-      '${(size / 1024 / 1024).toStringAsFixed(1)} MB, versão $version');
+  stdout.writeln(
+    'OK: assets/db/biblia.sqlite '
+    '${(size / 1024 / 1024).toStringAsFixed(1)} MB, versão $version',
+  );
 }

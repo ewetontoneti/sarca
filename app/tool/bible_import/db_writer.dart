@@ -22,8 +22,11 @@ const kBlivreInfo = TranslationInfo(
   id: 'blivre',
   name: 'Bíblia Livre',
   shortName: 'BLIVRE',
-  license: 'Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)',
-  attribution: 'Bíblia Livre, atualizada a partir da tradução de 1819 de João '
+  license:
+      'Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR) — '
+      'http://creativecommons.org/licenses/by/3.0/br/',
+  attribution:
+      'Bíblia Livre, atualizada a partir da tradução de 1819 de João '
       'Ferreira de Almeida (Textus Receptus). Copyright © 2018 Diego Santos, '
       'Mario Sérgio e Marco Teles. https://sites.google.com/site/biblialivre/',
   sourceUrl: 'https://ebible.org/porbr2018/',
@@ -32,13 +35,17 @@ const kBlivreInfo = TranslationInfo(
 
 const kNbvInfo = TranslationInfo(
   id: 'nbv',
-  name: 'Nova Bíblia Viva',
+  name: 'Biblica® Open Nova Bíblia Viva™',
   shortName: 'NBV',
-  license: 'Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional '
-      '(CC BY-SA 4.0)',
-  attribution: 'Copyright © 2007, 2010 by Biblica, Inc. The original Work by '
-      'its copyright holders is available for free at www.biblica.com and '
-      'open.bible.',
+  license:
+      'Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional '
+      '(CC BY-SA 4.0) — https://creativecommons.org/licenses/by-sa/4.0/',
+  attribution:
+      'Biblica® Open Nova Bíblia Viva™. Copyright © 2007, 2010 by Biblica, '
+      'Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas '
+      'dos Estados Unidos por Biblica, Inc. Usado com permissão. The original '
+      'Work by its copyright holders is available for free at www.biblica.com '
+      'and open.bible.',
   sourceUrl: 'https://ebible.org/details.php?id=poronbv',
   sort: 2,
 );
@@ -55,8 +62,11 @@ CREATE VIRTUAL TABLE verses_fts USING fts5(text, content='verses', content_rowid
 ''';
 
 /// Escreve o banco de conteúdo somente leitura. Apaga [path] se já existir.
-void writeBibleDb(String path, Map<TranslationInfo, List<ParsedVerse>> data,
-    {required int contentVersion}) {
+void writeBibleDb(
+  String path,
+  Map<TranslationInfo, List<ParsedVerse>> data, {
+  required int contentVersion,
+}) {
   final f = File(path);
   if (f.existsSync()) f.deleteSync();
   final db = sqlite3.open(path);
@@ -64,12 +74,21 @@ void writeBibleDb(String path, Map<TranslationInfo, List<ParsedVerse>> data,
     db.execute(_schema);
     db.execute('BEGIN');
     db.execute("INSERT INTO meta VALUES ('schema_version', '1')");
-    db.execute("INSERT INTO meta VALUES ('content_version', ?)", ['$contentVersion']);
+    db.execute("INSERT INTO meta VALUES ('content_version', ?)", [
+      '$contentVersion',
+    ]);
     final tStmt = db.prepare('INSERT INTO translations VALUES (?,?,?,?,?,?,?)');
     final vStmt = db.prepare('INSERT INTO verses VALUES (?,?,?,?,?,?)');
     for (final MapEntry(key: t, value: verses) in data.entries) {
-      tStmt.execute(
-          [t.id, t.name, t.shortName, t.license, t.attribution, t.sourceUrl, t.sort]);
+      tStmt.execute([
+        t.id,
+        t.name,
+        t.shortName,
+        t.license,
+        t.attribution,
+        t.sourceUrl,
+        t.sort,
+      ]);
       for (final v in verses) {
         vStmt.execute([t.id, v.book, v.chapter, v.verse, v.verseEnd, v.text]);
       }

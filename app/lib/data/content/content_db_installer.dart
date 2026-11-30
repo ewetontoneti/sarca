@@ -27,12 +27,17 @@ class ContentDbInstaller {
         : null;
     if (installed == assetVersion && _db.existsSync()) return _db;
 
-    final data = await loadAsset(dbAsset);
     targetDir.createSync(recursive: true);
-    await _tmp.writeAsBytes(_bytes(data), flush: true);
-    if (_db.existsSync()) _db.deleteSync();
-    await _tmp.rename(_db.path);
-    await _version.writeAsString(assetVersion, flush: true);
+    try {
+      final data = await loadAsset(dbAsset);
+      await _tmp.writeAsBytes(_bytes(data), flush: true);
+      if (_db.existsSync()) _db.deleteSync();
+      await _tmp.rename(_db.path);
+      await _version.writeAsString(assetVersion, flush: true);
+    } catch (_) {
+      if (_tmp.existsSync()) _tmp.deleteSync();
+      rethrow;
+    }
     return _db;
   }
 

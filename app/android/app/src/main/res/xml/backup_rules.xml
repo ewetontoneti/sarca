@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ou anterior. A Bíblia vem dentro do app; não ocupa a cota de backup. -->
+<full-backup-content>
+    <exclude domain="file" path="biblia.sqlite" />
+    <exclude domain="file" path="biblia.sqlite.tmp" />
+    <exclude domain="file" path="biblia.version" />
+</full-backup-content>

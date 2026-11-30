@@ -72,6 +72,16 @@ void main() {
     expect(f.readAsBytesSync(), [2]);
   });
 
+  test('falha na cópia não deixa arquivo temporário ocupando espaço', () async {
+    File('${dir.path}/biblia.sqlite.tmp').writeAsBytesSync(List.filled(64, 1));
+    final a = _FakeAssets('1', [1])..failDb = true;
+    await expectLater(
+      installer(a).ensureInstalled(),
+      throwsA(isA<FileSystemException>()),
+    );
+    expect(File('${dir.path}/biblia.sqlite.tmp').existsSync(), isFalse);
+  });
+
   test('banco sem arquivo de versão (cópia interrompida) é refeito', () async {
     File('${dir.path}/biblia.sqlite').writeAsBytesSync([7]);
     File('${dir.path}/biblia.sqlite.tmp').writeAsBytesSync([7, 7]);

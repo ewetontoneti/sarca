@@ -87,10 +87,10 @@ void main() {
     expect(rich.text.toPlainText().contains('\u0002'), isFalse);
   });
 
-  testWidgets('acima de 200 mostra aviso', (t) async {
+  testWidgets('acima do limite mostra aviso', (t) async {
     final repo = FakeBibleRepository(
       searchResult: (
-        total: 350,
+        total: 900,
         hits: [
           for (var i = 1; i <= 3; i++) SearchHit('blivre', 1, 1, i, 'texto $i'),
         ],
@@ -98,8 +98,8 @@ void main() {
     );
     await openSearch(t, repo);
     await type(t, 'e');
-    expect(find.text('350 resultados'), findsOneWidget);
-    expect(find.text('Mostrando os 200 primeiros'), findsOneWidget);
+    expect(find.text('900 resultados'), findsOneWidget);
+    expect(find.text('Mostrando os 500 primeiros'), findsOneWidget);
   });
 
   testWidgets('tocar num resultado abre o capítulo e destaca o versículo', (

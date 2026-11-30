@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/bible/books.dart';
 import '../../core/bible/chapter_nav.dart';
 import '../../core/theme/reader_palette.dart';
+import '../../data/content/bible_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/reader_settings.dart';
 import 'parallel_view.dart';
@@ -62,7 +63,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('${book.name} ${pos.chapter}'),
+                  Flexible(
+                    child: Text(
+                      '${book.name} ${pos.chapter}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   const SizedBox(width: 8),
                   if (translation.value case final t?)
                     Text(
@@ -86,8 +93,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       ),
       body: translation.when(
         loading: () => const Center(child: CircularProgressIndicator()),
+        // Refaz desde a instalação do banco (ex.: falta de espaço na 1ª vez).
         error: (_, _) => _LoadError(
-          onRetry: () => ref.invalidate(currentTranslationProvider),
+          onRetry: () {
+            ref.invalidate(contentDatabaseProvider);
+            ref.invalidate(bibleRepositoryProvider);
+          },
         ),
         data: (t) => PageView.builder(
           controller: _controllerFor(pos),
@@ -149,6 +160,8 @@ class _ChapterPage extends ConsumerWidget {
       rightLabel: parallel.shortName,
       fontSize: settings.fontSize,
       background: settings.background,
+      highlightVerse: pending?.pos == pos ? pending?.verse : null,
+      onHighlightDone: () => ref.read(pendingVerseProvider.notifier).clear(),
     );
   }
 }

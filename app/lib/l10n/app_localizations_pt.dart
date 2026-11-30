@@ -130,7 +130,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get searchTooMany => 'Mostrando os 200 primeiros';
+  String searchTooMany(int count) {
+    return 'Mostrando os $count primeiros';
+  }
 
   @override
   String get clearSearch => 'Limpar';

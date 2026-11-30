@@ -49,17 +49,28 @@ class SearchHit {
   final String snippet;
 }
 
+/// Máximo de resultados devolvidos ("fé" tem 238 na Bíblia Livre;
+/// Hebreus 11:1 precisa aparecer).
+const kSearchLimit = 500;
+
 typedef SearchResult = ({int total, List<SearchHit> hits});
 
 final _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 
-/// Transforma o que a pessoa digitou numa consulta FTS5 segura:
-/// cada palavra vira um termo entre aspas com prefixo (`"luz"*`).
-/// Devolve null se não sobrar nenhuma palavra.
-String? ftsQuery(String input) {
-  final tokens = input.split(_nonWord).where((t) => t.isNotEmpty).take(12);
+/// Transforma o que a pessoa digitou numa consulta FTS5 segura: cada palavra
+/// vira um termo exato entre aspas (`"luz"`). Com [prefixLast], a última
+/// palavra, se tiver 3 letras ou mais, vira prefixo (`"cho"*`), para achar
+/// enquanto a pessoa ainda digita. Devolve null se não sobrar nenhuma palavra.
+String? ftsQuery(String input, {bool prefixLast = false}) {
+  final tokens = input
+      .split(_nonWord)
+      .where((t) => t.isNotEmpty)
+      .take(12)
+      .toList();
   if (tokens.isEmpty) return null;
-  return tokens.map((t) => '"$t"*').join(' ');
+  final parts = [for (final t in tokens) '"$t"'];
+  if (prefixLast && tokens.last.length >= 3) parts.last = '${parts.last}*';
+  return parts.join(' ');
 }
 
 class BibleRepository {
@@ -124,12 +135,27 @@ class BibleRepository {
     return true;
   }
 
+  /// Busca palavras exatas (sem acento nem caixa). Se não houver nenhum
+  /// resultado, tenta de novo com a última palavra como prefixo, para quem
+  /// ainda está digitando ("jesus chor"). Assim "fé" não traz "fez" e "amor"
+  /// não traz "amorreus".
   Future<SearchResult> search(
     String translationId,
     String query, {
-    int limit = 200,
+    int limit = kSearchLimit,
   }) async {
-    final match = ftsQuery(query);
+    final exact = await _search(translationId, ftsQuery(query), limit);
+    if (exact.total > 0) return exact;
+    final prefix = ftsQuery(query, prefixLast: true);
+    if (prefix == null || prefix == ftsQuery(query)) return exact;
+    return _search(translationId, prefix, limit);
+  }
+
+  Future<SearchResult> _search(
+    String translationId,
+    String? match,
+    int limit,
+  ) async {
     if (match == null) return (total: 0, hits: <SearchHit>[]);
     const from =
         'FROM verses_fts JOIN verses v ON v.rowid = verses_fts.rowid '

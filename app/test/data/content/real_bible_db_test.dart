@@ -27,7 +27,11 @@ void main() {
     expect((await repo.translations()).map((t) => t.id), ['blivre', 'nbv']);
     for (final t in ['blivre', 'nbv']) {
       for (var i = 0; i < kTotalChapters; i += 97) {
-        expect(await repo.chapter(t, chapterAt(i)), isNotEmpty, reason: '$t $i');
+        expect(
+          await repo.chapter(t, chapterAt(i)),
+          isNotEmpty,
+          reason: '$t $i',
+        );
       }
       expect(await repo.chapter(t, const ChapterPos(66, 22)), isNotEmpty);
     }
@@ -48,7 +52,10 @@ void main() {
     final sl23 = parseReference('Sl 23')!;
     expect(await repo.verseExists('blivre', sl23), isTrue);
     expect(
-      (await repo.chapter('blivre', ChapterPos(sl23.book, sl23.chapter))).length,
+      (await repo.chapter(
+        'blivre',
+        ChapterPos(sl23.book, sl23.chapter),
+      )).length,
       6,
     );
     expect(await repo.verseExists('nbv', parseReference('Jo 3:16')!), isTrue);
@@ -61,8 +68,8 @@ void main() {
       await repo.search('blivre', q);
     }
     final many = await repo.search('blivre', 'senhor');
-    expect(many.total, greaterThan(200));
-    expect(many.hits.length, 200);
+    expect(many.total, greaterThan(kSearchLimit));
+    expect(many.hits.length, kSearchLimit);
   });
 
   test('lado a lado alinha Marcos 5 (18-19 na Bíblia Livre)', () async {
@@ -75,5 +82,47 @@ void main() {
     expect(r19.left, isNull);
     expect(r19.right, isNotNull);
     expect(rows.singleWhere((r) => r.verse == 18).left!.verseEnd, 19);
+  });
+
+  test('I1: "fé" acha Hebreus 11:1 e não devolve "fez"/"feito"', () async {
+    final r = await repo.search('blivre', 'fé');
+    expect(r.total, lessThan(400));
+    expect(
+      r.hits.any((h) => h.book == 58 && h.chapter == 11 && h.verse == 1),
+      isTrue,
+    );
+    // Sem acento, "fé" também casa "fê-lo" (poucos versículos); nunca "fez".
+    final real = r.hits.where(
+      (h) => h.snippet.toLowerCase().contains('${kHitStart}fé$kHitEnd'),
+    );
+    expect(real.length / r.hits.length, greaterThan(0.9));
+    expect(r.hits.where((h) => h.snippet.contains('${kHitStart}fez')), isEmpty);
+  });
+
+  test('I1: "amor" não traz "amorreus"', () async {
+    final r = await repo.search('blivre', 'amor');
+    // "amorreus" pode aparecer no versículo (Sl 136:19 tem as duas palavras),
+    // mas o termo destacado é sempre "amor" exato.
+    expect(
+      r.hits.where((h) => h.snippet.contains('${kHitStart}amorre')),
+      isEmpty,
+    );
+    expect(
+      r.hits.every(
+        (h) =>
+            h.snippet.contains('${kHitStart}amor$kHitEnd') ||
+            h.snippet.contains('${kHitStart}Amor$kHitEnd'),
+      ),
+      isTrue,
+    );
+    expect(r.total, greaterThan(50));
+  });
+
+  test('I1: palavra incompleta ainda acha por prefixo', () async {
+    final r = await repo.search('blivre', 'jesus chor');
+    expect(
+      r.hits.any((h) => h.book == 43 && h.chapter == 11 && h.verse == 35),
+      isTrue,
+    );
   });
 }

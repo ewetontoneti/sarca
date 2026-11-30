@@ -307,8 +307,8 @@ abstract class AppLocalizations {
   /// No description provided for @searchTooMany.
   ///
   /// In pt, this message translates to:
-  /// **'Mostrando os 200 primeiros'**
-  String get searchTooMany;
+  /// **'Mostrando os {count} primeiros'**
+  String searchTooMany(int count);
 
   /// No description provided for @clearSearch.
   ///

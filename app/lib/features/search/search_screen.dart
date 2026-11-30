@@ -16,7 +16,7 @@ class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
   static const debounce = Duration(milliseconds: 300);
-  static const maxShown = 200;
+  static const maxShown = kSearchLimit;
 
   @override
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
@@ -83,53 +83,54 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ),
       body: _query.isEmpty || translation == null
           ? const SizedBox.shrink()
-          : ListView(
-              children: [
-                if (reference != null)
-                  ListTile(
-                    leading: const Icon(Icons.arrow_forward),
-                    title: Text(l.goTo(format(reference))),
-                    onTap: () => _open(
-                      ChapterPos(reference.book, reference.chapter),
-                      reference.verseStart,
-                    ),
-                  ),
-                ...ref
-                    .watch(searchResultsProvider((translation.id, _query)))
-                    .when(
-                      loading: () => [const LinearProgressIndicator()],
-                      error: (_, _) => [
-                        ListTile(title: Text(l.searchResults(0))),
-                      ],
-                      data: (r) => [
-                        ListTile(
-                          title: Text(l.searchResults(r.total)),
-                          subtitle: r.total > SearchScreen.maxShown
-                              ? Text(l.searchTooMany)
-                              : null,
-                        ),
-                        for (final hit in r.hits)
-                          ListTile(
-                            title: Text(
-                              format(
-                                BibleRef(
-                                  hit.book,
-                                  hit.chapter,
-                                  hit.verse,
-                                  hit.verse,
-                                ),
-                              ),
-                            ),
-                            subtitle: Text.rich(highlightSpans(hit.snippet)),
-                            onTap: () => _open(
-                              ChapterPos(hit.book, hit.chapter),
-                              hit.verse,
-                            ),
-                          ),
-                      ],
-                    ),
-              ],
-            ),
+          : _results(l, translation.id, reference),
+    );
+  }
+
+  /// Atalho de referência + contagem + resultados, montados sob demanda.
+  Widget _results(
+    AppLocalizations l,
+    String translationId,
+    BibleRef? reference,
+  ) {
+    final header = <Widget>[
+      if (reference != null)
+        ListTile(
+          leading: const Icon(Icons.arrow_forward),
+          title: Text(l.goTo(format(reference))),
+          onTap: () => _open(
+            ChapterPos(reference.book, reference.chapter),
+            reference.verseStart,
+          ),
+        ),
+    ];
+    final result = ref.watch(searchResultsProvider((translationId, _query)));
+    final hits = result.value?.hits ?? const <SearchHit>[];
+    header.add(
+      result.when(
+        loading: () => const LinearProgressIndicator(),
+        error: (_, _) => ListTile(title: Text(l.searchResults(0))),
+        data: (r) => ListTile(
+          title: Text(l.searchResults(r.total)),
+          subtitle: r.total > SearchScreen.maxShown
+              ? Text(l.searchTooMany(SearchScreen.maxShown))
+              : null,
+        ),
+      ),
+    );
+    return ListView.builder(
+      itemCount: header.length + hits.length,
+      itemBuilder: (context, i) {
+        if (i < header.length) return header[i];
+        final hit = hits[i - header.length];
+        return ListTile(
+          title: Text(
+            format(BibleRef(hit.book, hit.chapter, hit.verse, hit.verse)),
+          ),
+          subtitle: Text.rich(highlightSpans(hit.snippet)),
+          onTap: () => _open(ChapterPos(hit.book, hit.chapter), hit.verse),
+        );
+      },
     );
   }
 }

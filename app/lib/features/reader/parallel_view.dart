@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/reader_palette.dart';
 import '../../data/content/bible_repository.dart';
+import 'highlight_scroll_view.dart';
 import 'verse_list.dart';
 
 typedef AlignedRow = ({int verse, Verse? left, Verse? right});
@@ -16,6 +17,7 @@ List<AlignedRow> alignVerses(List<Verse> left, List<Verse> right) {
 }
 
 /// Duas traduções lado a lado. Abaixo de 600 dp, empilha (esquerda em cima).
+/// Com [highlightVerse], rola até a linha desse versículo e a destaca.
 class ParallelView extends StatelessWidget {
   const ParallelView({
     super.key,
@@ -24,14 +26,28 @@ class ParallelView extends StatelessWidget {
     required this.rightLabel,
     required this.fontSize,
     required this.background,
+    this.highlightVerse,
+    this.onHighlightDone,
   });
 
   final List<AlignedRow> rows;
   final String leftLabel, rightLabel;
   final double fontSize;
   final ReaderBackground background;
+  final int? highlightVerse;
+  final VoidCallback? onHighlightDone;
 
   static const wideBreakpoint = 600.0;
+
+  /// Linha (contando o cabeçalho como 0) que contém [verse].
+  int? _rowIndexOf(int verse) {
+    final i = rows.indexWhere((r) {
+      bool covers(Verse? v) =>
+          v != null && v.verse <= verse && verse <= v.verseEnd;
+      return covers(r.left) || covers(r.right);
+    });
+    return i < 0 ? null : i + 1;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,62 +59,56 @@ class ParallelView extends StatelessWidget {
     Widget cell(Verse? v) => v == null
         ? const SizedBox.shrink()
         : VerseText(verse: v, fontSize: fontSize, background: background);
+    final h = highlightVerse;
 
     return LayoutBuilder(
       builder: (context, c) {
         final wide = c.maxWidth >= wideBreakpoint;
-        return ListView.builder(
+        return HighlightScrollView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 48),
           itemCount: rows.length + 1,
+          itemSpacing: fontSize * (wide ? 0.45 : 0.7),
+          highlightIndex: h == null ? null : _rowIndexOf(h),
+          onHighlightDone: onHighlightDone,
           itemBuilder: (context, i) {
             if (i == 0) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: wide
-                    ? Row(
-                        children: [
-                          Expanded(child: Text(leftLabel, style: labelStyle)),
-                          const SizedBox(width: 24),
-                          Expanded(child: Text(rightLabel, style: labelStyle)),
-                        ],
-                      )
-                    : Text('$leftLabel  ·  $rightLabel', style: labelStyle),
-              );
+              return wide
+                  ? Row(
+                      children: [
+                        Expanded(child: Text(leftLabel, style: labelStyle)),
+                        const SizedBox(width: 24),
+                        Expanded(child: Text(rightLabel, style: labelStyle)),
+                      ],
+                    )
+                  : Text('$leftLabel  ·  $rightLabel', style: labelStyle);
             }
             final row = rows[i - 1];
-            final gap = fontSize * 0.45;
             if (wide) {
-              return Padding(
-                padding: EdgeInsets.only(bottom: gap),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: cell(row.left)),
-                    const SizedBox(width: 24),
-                    Expanded(child: cell(row.right)),
-                  ],
-                ),
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: cell(row.left)),
+                  const SizedBox(width: 24),
+                  Expanded(child: cell(row.right)),
+                ],
               );
             }
-            return Padding(
-              padding: EdgeInsets.only(bottom: gap * 1.5),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  cell(row.left),
-                  if (row.right != null)
-                    Container(
-                      margin: const EdgeInsets.only(top: 6),
-                      padding: const EdgeInsets.only(left: 12),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          left: BorderSide(color: p.verseNumber, width: 3),
-                        ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                cell(row.left),
+                if (row.right != null)
+                  Container(
+                    margin: const EdgeInsets.only(top: 6),
+                    padding: const EdgeInsets.only(left: 12),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: p.verseNumber, width: 3),
                       ),
-                      child: cell(row.right),
                     ),
-                ],
-              ),
+                    child: cell(row.right),
+                  ),
+              ],
             );
           },
         );
