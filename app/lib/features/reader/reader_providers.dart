@@ -1,0 +1,26 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/bible/chapter_nav.dart';
+import '../../data/content/bible_repository.dart';
+import '../settings/reader_settings.dart';
+
+/// Traduções disponíveis no banco, em ordem.
+final translationsProvider = FutureProvider<List<Translation>>((ref) async {
+  final repo = await ref.watch(bibleRepositoryProvider.future);
+  return repo.translations();
+});
+
+/// Tradução em uso: a salva nas preferências, ou a primeira do banco
+/// se a salva não existir (ex.: banco novo sem aquela tradução).
+final currentTranslationProvider = FutureProvider<Translation>((ref) async {
+  final list = await ref.watch(translationsProvider.future);
+  final id = ref.watch(readerSettingsProvider.select((s) => s.translationId));
+  return list.firstWhere((t) => t.id == id, orElse: () => list.first);
+});
+
+/// Versículos de um capítulo numa tradução.
+final chapterVersesProvider = FutureProvider.autoDispose
+    .family<List<Verse>, (String, ChapterPos)>((ref, arg) async {
+  final repo = await ref.watch(bibleRepositoryProvider.future);
+  return repo.chapter(arg.$1, arg.$2);
+});

@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'bible/books.dart';
+
+import '../features/reader/book_picker_screen.dart';
+import '../features/reader/chapter_picker_screen.dart';
+import '../features/reader/reader_screen.dart';
 import '../features/settings/reader_settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
@@ -16,26 +21,64 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/hoje', builder: (_, _) => const TodayPlaceholder()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/biblia', builder: (_, _) => const Placeholder()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/planos', builder: (_, _) => const PlansPlaceholder()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/eu',
-              builder: (_, _) => const MeScreen(),
-              routes: [
-                GoRoute(
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/hoje',
+                builder: (_, _) => const TodayPlaceholder(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/biblia',
+                builder: (_, _) => const ReaderScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'livros',
+                    builder: (_, _) => const BookPickerScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':book',
+                        builder: (_, state) {
+                          final n = int.tryParse(
+                            state.pathParameters['book'] ?? '',
+                          );
+                          final book = n != null && n >= 1 && n <= 66
+                              ? bookByNumber(n)
+                              : kBooks.first;
+                          return ChapterPickerScreen(book: book);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/planos',
+                builder: (_, _) => const PlansPlaceholder(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/eu',
+                builder: (_, _) => const MeScreen(),
+                routes: [
+                  GoRoute(
                     path: 'leitura',
-                    builder: (_, _) => const ReaderSettingsScreen()),
-              ],
-            ),
-          ]),
+                    builder: (_, _) => const ReaderSettingsScreen(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],

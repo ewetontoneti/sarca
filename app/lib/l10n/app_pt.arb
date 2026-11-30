@@ -17,5 +17,41 @@
   "increaseFont": "Aumentar letra",
   "decreaseFont": "Diminuir letra",
   "previewVerse": "No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.",
-  "previewReference": "João 1:1"
+  "previewReference": "João 1:1",
+  "oldTestament": "Antigo Testamento",
+  "newTestament": "Novo Testamento",
+  "chooseBook": "Livros",
+  "chooseChapter": "Capítulos",
+  "chooseBookAndChapter": "Escolher livro e capítulo",
+  "translation": "Tradução",
+  "sideBySide": "Lado a lado",
+  "worshipMode": "Modo culto",
+  "search": "Buscar",
+  "chapterLoadError": "Não foi possível abrir este capítulo.",
+  "tryAgain": "Tentar de novo",
+  "verseSemantics": "Versículo {number}: {text}",
+  "@verseSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "verseRangeSemantics": "Versículos {start} a {end}: {text}",
+  "@verseRangeSemantics": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  }
 }

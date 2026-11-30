@@ -201,6 +201,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'João 1:1'**
   String get previewReference;
+
+  /// No description provided for @oldTestament.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antigo Testamento'**
+  String get oldTestament;
+
+  /// No description provided for @newTestament.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Testamento'**
+  String get newTestament;
+
+  /// No description provided for @chooseBook.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livros'**
+  String get chooseBook;
+
+  /// No description provided for @chooseChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capítulos'**
+  String get chooseChapter;
+
+  /// No description provided for @chooseBookAndChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher livro e capítulo'**
+  String get chooseBookAndChapter;
+
+  /// No description provided for @translation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tradução'**
+  String get translation;
+
+  /// No description provided for @sideBySide.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lado a lado'**
+  String get sideBySide;
+
+  /// No description provided for @worshipMode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo culto'**
+  String get worshipMode;
+
+  /// No description provided for @search.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar'**
+  String get search;
+
+  /// No description provided for @chapterLoadError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir este capítulo.'**
+  String get chapterLoadError;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get tryAgain;
+
+  /// No description provided for @verseSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículo {number}: {text}'**
+  String verseSemantics(int number, String text);
+
+  /// No description provided for @verseRangeSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículos {start} a {end}: {text}'**
+  String verseRangeSemantics(int start, int end, String text);
 }
 
 class _AppLocalizationsDelegate

@@ -62,4 +62,47 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get previewReference => 'João 1:1';
+
+  @override
+  String get oldTestament => 'Antigo Testamento';
+
+  @override
+  String get newTestament => 'Novo Testamento';
+
+  @override
+  String get chooseBook => 'Livros';
+
+  @override
+  String get chooseChapter => 'Capítulos';
+
+  @override
+  String get chooseBookAndChapter => 'Escolher livro e capítulo';
+
+  @override
+  String get translation => 'Tradução';
+
+  @override
+  String get sideBySide => 'Lado a lado';
+
+  @override
+  String get worshipMode => 'Modo culto';
+
+  @override
+  String get search => 'Buscar';
+
+  @override
+  String get chapterLoadError => 'Não foi possível abrir este capítulo.';
+
+  @override
+  String get tryAgain => 'Tentar de novo';
+
+  @override
+  String verseSemantics(int number, String text) {
+    return 'Versículo $number: $text';
+  }
+
+  @override
+  String verseRangeSemantics(int start, int end, String text) {
+    return 'Versículos $start a $end: $text';
+  }
 }
