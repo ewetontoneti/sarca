@@ -99,6 +99,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sarça'**
   String get appTitle;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje'**
+  String get tabToday;
+
+  /// No description provided for @tabBible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bíblia'**
+  String get tabBible;
+
+  /// No description provided for @tabPlans.
+  ///
+  /// In pt, this message translates to:
+  /// **'Planos'**
+  String get tabPlans;
+
+  /// No description provided for @tabMe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eu'**
+  String get tabMe;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em breve'**
+  String get comingSoon;
+
+  /// No description provided for @readingSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura'**
+  String get readingSettings;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Créditos e licenças'**
+  String get creditsTitle;
 }
 
 class _AppLocalizationsDelegate

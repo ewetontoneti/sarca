@@ -1,4 +1,11 @@
 {
   "@@locale": "pt",
-  "appTitle": "Sarça"
+  "appTitle": "Sarça",
+  "tabToday": "Hoje",
+  "tabBible": "Bíblia",
+  "tabPlans": "Planos",
+  "tabMe": "Eu",
+  "comingSoon": "Em breve",
+  "readingSettings": "Leitura",
+  "creditsTitle": "Créditos e licenças"
 }
