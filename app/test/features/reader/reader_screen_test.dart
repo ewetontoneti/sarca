@@ -10,19 +10,26 @@ import 'package:sarca/l10n/app_localizations.dart';
 import '../../helpers/app_harness.dart';
 import '../../helpers/fake_bible_repository.dart';
 
-Future<void> openBible(WidgetTester t,
-    {Map<String, Object> prefs = const {}, FakeBibleRepository? repo}) async {
-  await t.pumpWidget(ProviderScope(
-    overrides: await testOverrides(prefs: prefs, repo: repo),
-    child: const SarcaApp(),
-  ));
+Future<void> openBible(
+  WidgetTester t, {
+  Map<String, Object> prefs = const {},
+  FakeBibleRepository? repo,
+}) async {
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: await testOverrides(prefs: prefs, repo: repo),
+      child: const SarcaApp(),
+    ),
+  );
   await t.pumpAndSettle();
   await t.tap(find.text('Bíblia'));
   await t.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('abre na última posição e desliza para o próximo capítulo', (t) async {
+  testWidgets('abre na última posição e desliza para o próximo capítulo', (
+    t,
+  ) async {
     await openBible(t, prefs: {'reader.lastBook': 43, 'reader.lastChapter': 3});
     expect(find.text('João 3'), findsOneWidget);
     expect(find.text('BLIVRE'), findsOneWidget);
@@ -42,14 +49,20 @@ void main() {
   });
 
   testWidgets('Apocalipse 22 não tem próxima página', (t) async {
-    await openBible(t, prefs: {'reader.lastBook': 66, 'reader.lastChapter': 22});
+    await openBible(
+      t,
+      prefs: {'reader.lastBook': 66, 'reader.lastChapter': 22},
+    );
     await t.fling(find.byType(PageView), const Offset(-500, 0), 1500);
     await t.pumpAndSettle();
     expect(find.text('Apocalipse 22'), findsOneWidget);
   });
 
   testWidgets('última posição inválida cai em João 1', (t) async {
-    await openBible(t, prefs: {'reader.lastBook': 43, 'reader.lastChapter': 99});
+    await openBible(
+      t,
+      prefs: {'reader.lastBook': 43, 'reader.lastChapter': 99},
+    );
     expect(find.text('João 1'), findsOneWidget);
   });
 
@@ -77,38 +90,51 @@ void main() {
   });
 
   Widget verseListApp(List<Verse> verses, {double scale = 1}) => MaterialApp(
-        locale: const Locale('pt'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MediaQuery(
-          data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-          child: Scaffold(
-            body: VerseList(
-                verses: verses, fontSize: 40, background: ReaderBackground.black),
-          ),
+    locale: const Locale('pt'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: MediaQuery(
+      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+      child: Scaffold(
+        body: VerseList(
+          verses: verses,
+          fontSize: 40,
+          background: ReaderBackground.black,
         ),
-      );
+      ),
+    ),
+  );
 
   testWidgets('fonte 40 + escala 200% sem overflow', (t) async {
     t.view.physicalSize = const Size(720, 1280);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
     final long = 'E aconteceu que, ' * 20;
-    await t.pumpWidget(verseListApp(
-        [for (var i = 1; i <= 30; i++) Verse(i, i, '$long fim $i')],
-        scale: 2));
+    await t.pumpWidget(
+      verseListApp([
+        for (var i = 1; i <= 30; i++) Verse(i, i, '$long fim $i'),
+      ], scale: 2),
+    );
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
   });
 
   testWidgets('TalkBack: rótulo por versículo e combinado', (t) async {
     final h = t.ensureSemantics();
-    await t.pumpWidget(verseListApp([
-      const Verse(16, 16, 'Porque Deus amou o mundo.'),
-      const Verse(18, 19, 'Texto combinado.'),
-    ]));
-    expect(find.bySemanticsLabel(RegExp(r'^Versículo 16: Porque Deus')), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^Versículos 18 a 19: Texto')), findsOneWidget);
+    await t.pumpWidget(
+      verseListApp([
+        const Verse(16, 16, 'Porque Deus amou o mundo.'),
+        const Verse(18, 19, 'Texto combinado.'),
+      ]),
+    );
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Versículo 16: Porque Deus')),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Versículos 18 a 19: Texto')),
+      findsOneWidget,
+    );
     expect(find.textContaining('18-19'), findsOneWidget);
     h.dispose();
   });

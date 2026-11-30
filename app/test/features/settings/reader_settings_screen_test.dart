@@ -12,24 +12,26 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final c = ProviderContainer(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(c.dispose);
-    await t.pumpWidget(UncontrolledProviderScope(
-      container: c,
-      child: const MaterialApp(
-        locale: Locale('pt'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: ReaderSettingsScreen(),
+    await t.pumpWidget(
+      UncontrolledProviderScope(
+        container: c,
+        child: const MaterialApp(
+          locale: Locale('pt'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ReaderSettingsScreen(),
+        ),
       ),
-    ));
+    );
     await t.pumpAndSettle();
     return c;
   }
 
-  Color previewBg(WidgetTester t) => t
-      .widget<Container>(find.byKey(ReaderSettingsScreen.previewKey))
-      .color!;
+  Color previewBg(WidgetTester t) =>
+      t.widget<Container>(find.byKey(ReaderSettingsScreen.previewKey)).color!;
 
   testWidgets('4 fundos e prévia muda de cor', (t) async {
     final c = await pump(t);
@@ -49,7 +51,9 @@ void main() {
     await t.tap(find.byTooltip('Aumentar letra'));
     await t.pumpAndSettle();
     expect(c.read(readerSettingsProvider).fontSize, 22);
-    final preview = t.widget<Text>(find.byKey(ReaderSettingsScreen.previewTextKey));
+    final preview = t.widget<Text>(
+      find.byKey(ReaderSettingsScreen.previewTextKey),
+    );
     expect(preview.style!.fontSize, 22);
     await t.tap(find.byTooltip('Diminuir letra'));
     await t.pumpAndSettle();

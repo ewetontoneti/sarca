@@ -19,8 +19,12 @@ class ContentDbInstaller {
   File get _version => File('${targetDir.path}/biblia.version');
 
   Future<File> ensureInstalled() async {
-    final assetVersion = utf8.decode(_bytes(await loadAsset(versionAsset))).trim();
-    final installed = _version.existsSync() ? _version.readAsStringSync().trim() : null;
+    final assetVersion = utf8
+        .decode(_bytes(await loadAsset(versionAsset)))
+        .trim();
+    final installed = _version.existsSync()
+        ? _version.readAsStringSync().trim()
+        : null;
     if (installed == assetVersion && _db.existsSync()) return _db;
 
     final data = await loadAsset(dbAsset);

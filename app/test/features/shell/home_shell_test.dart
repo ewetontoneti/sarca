@@ -8,7 +8,9 @@ import '../../helpers/app_harness.dart';
 
 void main() {
   testWidgets('4 abas na ordem, começa em Hoje e troca de aba', (t) async {
-    await t.pumpWidget(ProviderScope(overrides: await testOverrides(), child: const SarcaApp()));
+    await t.pumpWidget(
+      ProviderScope(overrides: await testOverrides(), child: const SarcaApp()),
+    );
     await t.pumpAndSettle();
     final labels = t
         .widgetList<NavigationDestination>(find.byType(NavigationDestination))
@@ -25,7 +27,9 @@ void main() {
   });
 
   testWidgets('Eu → Leitura abre os ajustes de leitura', (t) async {
-    await t.pumpWidget(ProviderScope(overrides: await testOverrides(), child: const SarcaApp()));
+    await t.pumpWidget(
+      ProviderScope(overrides: await testOverrides(), child: const SarcaApp()),
+    );
     await t.pumpAndSettle();
     await t.tap(find.text('Eu'));
     await t.pumpAndSettle();

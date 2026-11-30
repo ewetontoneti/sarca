@@ -7,7 +7,9 @@ import '../../core/bible/chapter_nav.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/reader_settings.dart';
+import 'parallel_view.dart';
 import 'reader_providers.dart';
+import 'translation_sheet.dart';
 import 'verse_list.dart';
 
 /// Leitor da Bíblia: um capítulo por página, deslizando para os lados.
@@ -63,23 +65,31 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                   Text('${book.name} ${pos.chapter}'),
                   const SizedBox(width: 8),
                   if (translation.value case final t?)
-                    Text(t.shortName, style: Theme.of(context).textTheme.labelMedium),
+                    Text(
+                      t.shortName,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
                   const Icon(Icons.arrow_drop_down),
                 ],
               ),
             ),
           ),
         ),
+        actions: [_ReaderMenu()],
       ),
       body: translation.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => _LoadError(onRetry: () => ref.invalidate(currentTranslationProvider)),
+        error: (_, _) => _LoadError(
+          onRetry: () => ref.invalidate(currentTranslationProvider),
+        ),
         data: (t) => PageView.builder(
           controller: _controllerFor(pos),
           itemCount: kTotalChapters,
-          onPageChanged: (i) =>
-              ref.read(readerSettingsProvider.notifier).setLastPosition(chapterAt(i)),
-          itemBuilder: (_, i) => _ChapterPage(translationId: t.id, pos: chapterAt(i)),
+          onPageChanged: (i) => ref
+              .read(readerSettingsProvider.notifier)
+              .setLastPosition(chapterAt(i)),
+          itemBuilder: (_, i) =>
+              _ChapterPage(translationId: t.id, pos: chapterAt(i)),
         ),
       ),
     );
@@ -94,17 +104,80 @@ class _ChapterPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(readerSettingsProvider);
+    final parallel = ref.watch(parallelTranslationProvider).value;
+    final main = ref.watch(currentTranslationProvider).value;
     final key = (translationId, pos);
-    return ref.watch(chapterVersesProvider(key)).when(
-          loading: () => const SizedBox.expand(),
-          error: (_, _) =>
-              _LoadError(onRetry: () => ref.invalidate(chapterVersesProvider(key))),
-          data: (verses) => VerseList(
-            verses: verses,
-            fontSize: settings.fontSize,
-            background: settings.background,
+    final mainVerses = ref.watch(chapterVersesProvider(key));
+    void retry() {
+      ref.invalidate(chapterVersesProvider(key));
+      if (parallel != null)
+        ref.invalidate(chapterVersesProvider((parallel.id, pos)));
+    }
+
+    if (parallel == null || main == null) {
+      return mainVerses.when(
+        loading: () => const SizedBox.expand(),
+        error: (_, _) => _LoadError(onRetry: retry),
+        data: (verses) => VerseList(
+          verses: verses,
+          fontSize: settings.fontSize,
+          background: settings.background,
+        ),
+      );
+    }
+    final other = ref.watch(chapterVersesProvider((parallel.id, pos)));
+    if (mainVerses.hasError || other.hasError)
+      return _LoadError(onRetry: retry);
+    final left = mainVerses.value, right = other.value;
+    if (left == null || right == null) return const SizedBox.expand();
+    return ParallelView(
+      rows: alignVerses(left, right),
+      leftLabel: main.shortName,
+      rightLabel: parallel.shortName,
+      fontSize: settings.fontSize,
+      background: settings.background,
+    );
+  }
+}
+
+enum _MenuAction { translation, sideBySide }
+
+class _ReaderMenu extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final list = ref.watch(translationsProvider).value ?? const [];
+    final parallelOn = ref.watch(parallelTranslationProvider).value != null;
+    return PopupMenuButton<_MenuAction>(
+      tooltip: l.moreOptions,
+      onSelected: (a) {
+        switch (a) {
+          case _MenuAction.translation:
+            showTranslationSheet(context, ref);
+          case _MenuAction.sideBySide:
+            final n = ref.read(readerSettingsProvider.notifier);
+            if (parallelOn) {
+              n.setParallel(null);
+            } else {
+              final main = ref.read(currentTranslationProvider).value?.id;
+              final other = list.where((t) => t.id != main).firstOrNull;
+              if (other != null) n.setParallel(other.id);
+            }
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: _MenuAction.translation,
+          child: Text(l.translation),
+        ),
+        if (list.length > 1)
+          CheckedPopupMenuItem(
+            value: _MenuAction.sideBySide,
+            checked: parallelOn,
+            child: Text(l.sideBySide),
           ),
-        );
+      ],
+    );
   }
 }
 

@@ -21,6 +21,18 @@ final currentTranslationProvider = FutureProvider<Translation>((ref) async {
 /// Versículos de um capítulo numa tradução.
 final chapterVersesProvider = FutureProvider.autoDispose
     .family<List<Verse>, (String, ChapterPos)>((ref, arg) async {
-  final repo = await ref.watch(bibleRepositoryProvider.future);
-  return repo.chapter(arg.$1, arg.$2);
+      final repo = await ref.watch(bibleRepositoryProvider.future);
+      return repo.chapter(arg.$1, arg.$2);
+    });
+
+/// Segunda tradução do modo lado a lado, ou null se desligado, inexistente
+/// no banco ou igual à principal.
+final parallelTranslationProvider = FutureProvider<Translation?>((ref) async {
+  final list = await ref.watch(translationsProvider.future);
+  final main = await ref.watch(currentTranslationProvider.future);
+  final id = ref.watch(
+    readerSettingsProvider.select((s) => s.parallelTranslationId),
+  );
+  if (id == null || id == main.id) return null;
+  return list.where((t) => t.id == id).firstOrNull;
 });

@@ -279,6 +279,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Versículos {start} a {end}: {text}'**
   String verseRangeSemantics(int start, int end, String text);
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais opções'**
+  String get moreOptions;
 }
 
 class _AppLocalizationsDelegate

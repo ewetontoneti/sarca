@@ -105,4 +105,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String verseRangeSemantics(int start, int end, String text) {
     return 'Versículos $start a $end: $text';
   }
+
+  @override
+  String get moreOptions => 'Mais opções';
 }

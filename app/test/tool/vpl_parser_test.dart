@@ -5,13 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/bible_import/vpl_parser.dart';
 
 List<ParsedVerse> _parse(String fixture, [List<String>? skipped]) => parseVpl(
-      File('test/fixtures/$fixture').readAsStringSync(),
-      onSkipped: (skipped ?? <String>[]).add,
-    );
+  File('test/fixtures/$fixture').readAsStringSync(),
+  onSkipped: (skipped ?? <String>[]).add,
+);
 
 ParsedVerse _find(List<ParsedVerse> vs, int book, int chapter, int verse) =>
     vs.singleWhere(
-        (v) => v.book == book && v.chapter == chapter && v.verse == verse);
+      (v) => v.book == book && v.chapter == chapter && v.verse == verse,
+    );
 
 void main() {
   test('códigos VPL do ebible cobrem os 66 livros em ordem', () {
@@ -49,15 +50,19 @@ void main() {
 
   test('limpeza tipográfica', () {
     final b = _parse('mini_blivre_vpl.txt');
-    expect(_find(b, 41, 14, 70).text,
-        'pois também és galileu, e tua fala é semelhante”.');
+    expect(
+      _find(b, 41, 14, 70).text,
+      'pois também és galileu, e tua fala é semelhante”.',
+    );
     expect(_find(b, 23, 14, 23).text, endsWith('poças d’água.'));
     expect(_find(b, 41, 5, 18).text, contains('e [como] teve'));
     expect(_find(b, 44, 28, 28).text, 'e eles [a] ouvirão.');
 
     final n = _parse('mini_nbv_vpl.txt');
-    expect(_find(n, 4, 14, 7).text,
-        'passaram por En-Mispate — mais tarde chamada de Cades.');
+    expect(
+      _find(n, 4, 14, 7).text,
+      'passaram por En-Mispate — mais tarde chamada de Cades.',
+    );
     expect(_find(n, 1, 12, 19).text, endsWith('minha irmã”.'));
     expect(_find(n, 2, 32, 24).text, 'e — veja só! — surgiu esse bezerro!”');
   });
@@ -67,9 +72,11 @@ void main() {
       for (final v in _parse(f)) {
         expect(v.text, v.text.trim());
         expect(v.text.contains('  '), isFalse);
-        expect(RegExp(r'[\\{}<>    ´]').hasMatch(v.text),
-            isFalse,
-            reason: v.text);
+        expect(
+          RegExp(r'[\\{}<>    ´]').hasMatch(v.text),
+          isFalse,
+          reason: v.text,
+        );
       }
     }
   });

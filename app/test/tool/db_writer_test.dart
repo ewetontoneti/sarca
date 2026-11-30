@@ -27,13 +27,17 @@ void main() {
     final db = sqlite3.open(path);
     addTearDown(db.close);
     expect(
-        db.select("SELECT value FROM meta WHERE key='content_version'")
-            .single['value'],
-        '7');
+      db
+          .select("SELECT value FROM meta WHERE key='content_version'")
+          .single['value'],
+      '7',
+    );
     expect(
-        db.select("SELECT value FROM meta WHERE key='schema_version'")
-            .single['value'],
-        '1');
+      db
+          .select("SELECT value FROM meta WHERE key='schema_version'")
+          .single['value'],
+      '1',
+    );
     final ts = db.select('SELECT id, sort FROM translations ORDER BY sort');
     expect(ts.map((r) => r['id']), ['blivre', 'nbv']);
   });
@@ -42,20 +46,26 @@ void main() {
     final db = sqlite3.open(path);
     addTearDown(db.close);
     final r = db.select(
-        "SELECT verse_end FROM verses WHERE translation='blivre' AND book=41 AND chapter=5 AND verse=18");
+      "SELECT verse_end FROM verses WHERE translation='blivre' AND book=41 AND chapter=5 AND verse=18",
+    );
     expect(r.single['verse_end'], 19);
     expect(
-        db.select("SELECT count(*) c FROM verses WHERE translation='nbv'")
-            .single['c'],
-        nbv.length);
+      db
+          .select("SELECT count(*) c FROM verses WHERE translation='nbv'")
+          .single['c'],
+      nbv.length,
+    );
   });
 
   test('FTS ignora acento e caixa', () {
     final db = sqlite3.open(path);
     addTearDown(db.close);
-    int count(String q) => db
-        .select('SELECT count(*) c FROM verses_fts WHERE verses_fts MATCH ?',
-            [q]).single['c'] as int;
+    int count(String q) =>
+        db.select(
+              'SELECT count(*) c FROM verses_fts WHERE verses_fts MATCH ?',
+              [q],
+            ).single['c']
+            as int;
     expect(count('"principio"'), greaterThan(0));
     expect(count('"PRINCÍPIO"'), greaterThan(0));
     expect(count('"decapolis"'), 1);

@@ -14,7 +14,9 @@ class _FakeAssets {
 
   Future<ByteData> load(String key) async {
     if (key == ContentDbInstaller.versionAsset) {
-      return ByteData.sublistView(Uint8List.fromList(utf8.encode('$version\n')));
+      return ByteData.sublistView(
+        Uint8List.fromList(utf8.encode('$version\n')),
+      );
     }
     if (key == ContentDbInstaller.dbAsset) {
       dbLoads++;
@@ -59,7 +61,10 @@ void main() {
       ..version = '2'
       ..db = [2]
       ..failDb = true;
-    await expectLater(installer(a).ensureInstalled(), throwsA(isA<FileSystemException>()));
+    await expectLater(
+      installer(a).ensureInstalled(),
+      throwsA(isA<FileSystemException>()),
+    );
     expect(File('${dir.path}/biblia.sqlite').readAsBytesSync(), [1]);
     expect(File('${dir.path}/biblia.version').readAsStringSync(), '1');
     a.failDb = false;

@@ -35,7 +35,13 @@ const kHitStart = '\u0002';
 const kHitEnd = '\u0003';
 
 class SearchHit {
-  const SearchHit(this.translationId, this.book, this.chapter, this.verse, this.snippet);
+  const SearchHit(
+    this.translationId,
+    this.book,
+    this.chapter,
+    this.verse,
+    this.snippet,
+  );
   final String translationId;
   final int book, chapter, verse;
 
@@ -78,25 +84,34 @@ class BibleRepository {
   }
 
   Future<List<Verse>> chapter(String translationId, ChapterPos pos) async {
-    final rows = await _db.customSelect(
-      'SELECT verse, verse_end, text FROM verses '
-      'WHERE translation = ? AND book = ? AND chapter = ? ORDER BY verse',
-      variables: [
-        Variable.withString(translationId),
-        Variable.withInt(pos.book),
-        Variable.withInt(pos.chapter),
-      ],
-    ).get();
+    final rows = await _db
+        .customSelect(
+          'SELECT verse, verse_end, text FROM verses '
+          'WHERE translation = ? AND book = ? AND chapter = ? ORDER BY verse',
+          variables: [
+            Variable.withString(translationId),
+            Variable.withInt(pos.book),
+            Variable.withInt(pos.chapter),
+          ],
+        )
+        .get();
     return [
       for (final r in rows)
-        Verse(r.read<int>('verse'), r.read<int>('verse_end'), r.read<String>('text')),
+        Verse(
+          r.read<int>('verse'),
+          r.read<int>('verse_end'),
+          r.read<String>('text'),
+        ),
     ];
   }
 
   /// Verdadeiro se todos os versículos de [ref] existem (contando os combinados).
   /// Sem versículo, basta o capítulo ter texto.
   Future<bool> verseExists(String translationId, BibleRef ref) async {
-    final verses = await chapter(translationId, ChapterPos(ref.book, ref.chapter));
+    final verses = await chapter(
+      translationId,
+      ChapterPos(ref.book, ref.chapter),
+    );
     final vs = ref.verseStart;
     if (vs == null) return verses.isNotEmpty;
     final covered = <int>{
@@ -109,28 +124,42 @@ class BibleRepository {
     return true;
   }
 
-  Future<SearchResult> search(String translationId, String query,
-      {int limit = 200}) async {
+  Future<SearchResult> search(
+    String translationId,
+    String query, {
+    int limit = 200,
+  }) async {
     final match = ftsQuery(query);
     if (match == null) return (total: 0, hits: <SearchHit>[]);
-    const from = 'FROM verses_fts JOIN verses v ON v.rowid = verses_fts.rowid '
+    const from =
+        'FROM verses_fts JOIN verses v ON v.rowid = verses_fts.rowid '
         'WHERE verses_fts MATCH ? AND v.translation = ?';
-    final vars = [Variable.withString(match), Variable.withString(translationId)];
+    final vars = [
+      Variable.withString(match),
+      Variable.withString(translationId),
+    ];
     final total = await _db
         .customSelect('SELECT count(*) AS c $from', variables: vars)
         .getSingle();
-    final rows = await _db.customSelect(
-      'SELECT v.translation, v.book, v.chapter, v.verse, '
-      "highlight(verses_fts, 0, char(2), char(3)) AS snip $from "
-      'ORDER BY v.book, v.chapter, v.verse LIMIT ?',
-      variables: [...vars, Variable.withInt(limit)],
-    ).get();
+    final rows = await _db
+        .customSelect(
+          'SELECT v.translation, v.book, v.chapter, v.verse, '
+          "highlight(verses_fts, 0, char(2), char(3)) AS snip $from "
+          'ORDER BY v.book, v.chapter, v.verse LIMIT ?',
+          variables: [...vars, Variable.withInt(limit)],
+        )
+        .get();
     return (
       total: total.read<int>('c'),
       hits: [
         for (final r in rows)
-          SearchHit(r.read<String>('translation'), r.read<int>('book'),
-              r.read<int>('chapter'), r.read<int>('verse'), r.read<String>('snip')),
+          SearchHit(
+            r.read<String>('translation'),
+            r.read<int>('book'),
+            r.read<int>('chapter'),
+            r.read<int>('verse'),
+            r.read<String>('snip'),
+          ),
       ],
     );
   }
@@ -139,13 +168,16 @@ class BibleRepository {
 /// Instala (se preciso) e abre o banco de conteúdo num isolate separado.
 final contentDatabaseProvider = FutureProvider<ContentDatabase>((ref) async {
   final dir = await getApplicationSupportDirectory();
-  final file = await ContentDbInstaller(loadAsset: rootBundle.load, targetDir: dir)
-      .ensureInstalled();
+  final file = await ContentDbInstaller(
+    loadAsset: rootBundle.load,
+    targetDir: dir,
+  ).ensureInstalled();
   final db = ContentDatabase(NativeDatabase.createInBackground(file));
   ref.onDispose(db.close);
   return db;
 });
 
 final bibleRepositoryProvider = FutureProvider<BibleRepository>(
-  (ref) async => BibleRepository(await ref.watch(contentDatabaseProvider.future)),
+  (ref) async =>
+      BibleRepository(await ref.watch(contentDatabaseProvider.future)),
 );

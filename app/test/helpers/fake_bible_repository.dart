@@ -16,7 +16,8 @@ const kFakeNbv = Translation(
   id: 'nbv',
   name: 'Nova Bíblia Viva',
   shortName: 'NBV',
-  license: 'Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)',
+  license:
+      'Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)',
   attribution: 'Copyright © 2007, 2010 by Biblica, Inc.',
   sourceUrl: 'https://ebible.org/details.php?id=poronbv',
 );
@@ -59,8 +60,11 @@ class FakeBibleRepository implements BibleRepository {
   Future<bool> verseExists(String translationId, BibleRef ref) async => true;
 
   @override
-  Future<SearchResult> search(String translationId, String query,
-      {int limit = 200}) async {
+  Future<SearchResult> search(
+    String translationId,
+    String query, {
+    int limit = 200,
+  }) async {
     searches.add(query);
     return searchResult ?? (total: 0, hits: <SearchHit>[]);
   }

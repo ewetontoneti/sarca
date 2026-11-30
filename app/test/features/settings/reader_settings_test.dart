@@ -6,11 +6,14 @@ import 'package:sarca/core/theme/reader_palette.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<ProviderContainer> makeContainer([Map<String, Object> initial = const {}]) async {
+Future<ProviderContainer> makeContainer([
+  Map<String, Object> initial = const {},
+]) async {
   SharedPreferences.setMockInitialValues(initial);
   final prefs = await SharedPreferences.getInstance();
   final c = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+  );
   addTearDown(c.dispose);
   return c;
 }
@@ -57,7 +60,8 @@ void main() {
 
     final prefs = c.read(sharedPreferencesProvider);
     final c2 = ProviderContainer(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
     addTearDown(c2.dispose);
     final s = c2.read(readerSettingsProvider);
     expect(s.background, ReaderBackground.black);
@@ -86,8 +90,14 @@ void main() {
   });
 
   test('capítulo inexistente salvo volta para João 1', () async {
-    final c = await makeContainer({'reader.lastBook': 43, 'reader.lastChapter': 99});
-    expect(c.read(readerSettingsProvider).lastPosition, const ChapterPos(43, 1));
+    final c = await makeContainer({
+      'reader.lastBook': 43,
+      'reader.lastChapter': 99,
+    });
+    expect(
+      c.read(readerSettingsProvider).lastPosition,
+      const ChapterPos(43, 1),
+    );
   });
 
   test('fonte salva fora da faixa é ajustada', () async {
@@ -96,13 +106,26 @@ void main() {
   });
 
   test('paleta: 4 fundos neutros, texto legível', () {
-    expect(readerPalette(ReaderBackground.light).background, const Color(0xFFFFFFFF));
-    expect(readerPalette(ReaderBackground.sepia).background, const Color(0xFFF4ECD8));
-    expect(readerPalette(ReaderBackground.darkGray).background, const Color(0xFF2B2B2B));
-    expect(readerPalette(ReaderBackground.black).background, const Color(0xFF000000));
+    expect(
+      readerPalette(ReaderBackground.light).background,
+      const Color(0xFFFFFFFF),
+    );
+    expect(
+      readerPalette(ReaderBackground.sepia).background,
+      const Color(0xFFF4ECD8),
+    );
+    expect(
+      readerPalette(ReaderBackground.darkGray).background,
+      const Color(0xFF2B2B2B),
+    );
+    expect(
+      readerPalette(ReaderBackground.black).background,
+      const Color(0xFF000000),
+    );
     for (final b in ReaderBackground.values) {
       final p = readerPalette(b);
-      final hi = p.text.computeLuminance(), lo = p.background.computeLuminance();
+      final hi = p.text.computeLuminance(),
+          lo = p.background.computeLuminance();
       final ratio = ((hi > lo ? hi : lo) + 0.05) / ((hi > lo ? lo : hi) + 0.05);
       expect(ratio, greaterThanOrEqualTo(7), reason: '$b');
     }

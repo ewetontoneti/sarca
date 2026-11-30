@@ -9,7 +9,11 @@ import 'book_picker_screen.dart';
 
 /// Grade de capítulos de um livro. Ao escolher, salva a posição e volta ao leitor.
 class ChapterPickerScreen extends ConsumerWidget {
-  const ChapterPickerScreen({super.key, required this.book, this.returnTo = '/biblia'});
+  const ChapterPickerScreen({
+    super.key,
+    required this.book,
+    this.returnTo = '/biblia',
+  });
   final Book book;
   final String returnTo;
 

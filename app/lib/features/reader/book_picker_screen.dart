@@ -48,9 +48,9 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text(text, style: Theme.of(context).textTheme.titleLarge),
-      );
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Text(text, style: Theme.of(context).textTheme.titleLarge),
+  );
 }
 
 /// Grade de botões grandes (≥ 56 dp) usada para livros e capítulos.
@@ -71,39 +71,42 @@ class PickerGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return LayoutBuilder(builder: (context, c) {
-      final columns = max(4, c.maxWidth ~/ minTile);
-      return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: columns,
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 1.1,
-        ),
-        itemCount: labels.length,
-        itemBuilder: (context, i) {
-          final tile = Material(
-            color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
+    return LayoutBuilder(
+      builder: (context, c) {
+        final columns = max(4, c.maxWidth ~/ minTile);
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 1.1,
+          ),
+          itemCount: labels.length,
+          itemBuilder: (context, i) {
+            final tile = Material(
+              color: scheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
-              enableFeedback: false,
-              onTap: () => onTap(i),
-              child: Center(
-                child: Text(labels[i],
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                enableFeedback: false,
+                onTap: () => onTap(i),
+                child: Center(
+                  child: Text(
+                    labels[i],
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          );
-          final tip = tooltips?[i];
-          return tip == null ? tile : Tooltip(message: tip, child: tile);
-        },
-      );
-    });
+            );
+            final tip = tooltips?[i];
+            return tip == null ? tile : Tooltip(message: tip, child: tile);
+          },
+        );
+      },
+    );
   }
 }

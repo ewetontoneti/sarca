@@ -94,7 +94,10 @@ class ReaderSettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(
                   l.previewReference,
-                  style: TextStyle(fontFamily: kBodyFont, color: palette.verseNumber),
+                  style: TextStyle(
+                    fontFamily: kBodyFont,
+                    color: palette.verseNumber,
+                  ),
                 ),
               ],
             ),

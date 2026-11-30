@@ -16,12 +16,15 @@ void main() {
 
   setUpAll(() {
     List<ParsedVerse> read(String f) => parseVpl(
-        File('test/fixtures/$f').readAsStringSync(),
-        onSkipped: (_) {});
-    final path = '${Directory.systemTemp.createTempSync('sarca_repo').path}/b.sqlite';
-    writeBibleDb(path,
-        {kBlivreInfo: read('mini_blivre_vpl.txt'), kNbvInfo: read('mini_nbv_vpl.txt')},
-        contentVersion: 1);
+      File('test/fixtures/$f').readAsStringSync(),
+      onSkipped: (_) {},
+    );
+    final path =
+        '${Directory.systemTemp.createTempSync('sarca_repo').path}/b.sqlite';
+    writeBibleDb(path, {
+      kBlivreInfo: read('mini_blivre_vpl.txt'),
+      kNbvInfo: read('mini_nbv_vpl.txt'),
+    }, contentVersion: 1);
     db = ContentDatabase(NativeDatabase(File(path)));
     repo = BibleRepository(db);
   });
@@ -72,11 +75,29 @@ void main() {
   });
 
   test('verseExists considera versículo combinado', () async {
-    expect(await repo.verseExists('blivre', const BibleRef(1, 1, 1, 1)), isTrue);
-    expect(await repo.verseExists('blivre', const BibleRef(1, 1, 999, 999)), isFalse);
-    expect(await repo.verseExists('blivre', const BibleRef(41, 5, 19, 19)), isTrue);
-    expect(await repo.verseExists('blivre', const BibleRef(1, 1, 2, 3)), isTrue);
-    expect(await repo.verseExists('blivre', const BibleRef(1, 1, 2, 4)), isFalse);
-    expect(await repo.verseExists('blivre', const BibleRef(1, 1, null, null)), isTrue);
+    expect(
+      await repo.verseExists('blivre', const BibleRef(1, 1, 1, 1)),
+      isTrue,
+    );
+    expect(
+      await repo.verseExists('blivre', const BibleRef(1, 1, 999, 999)),
+      isFalse,
+    );
+    expect(
+      await repo.verseExists('blivre', const BibleRef(41, 5, 19, 19)),
+      isTrue,
+    );
+    expect(
+      await repo.verseExists('blivre', const BibleRef(1, 1, 2, 3)),
+      isTrue,
+    );
+    expect(
+      await repo.verseExists('blivre', const BibleRef(1, 1, 2, 4)),
+      isFalse,
+    );
+    expect(
+      await repo.verseExists('blivre', const BibleRef(1, 1, null, null)),
+      isTrue,
+    );
   });
 }

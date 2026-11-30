@@ -31,16 +31,15 @@ class ReaderSettings {
     String? translationId,
     String? Function()? parallelTranslationId,
     ChapterPos? lastPosition,
-  }) =>
-      ReaderSettings(
-        fontSize: fontSize ?? this.fontSize,
-        background: background ?? this.background,
-        translationId: translationId ?? this.translationId,
-        parallelTranslationId: parallelTranslationId != null
-            ? parallelTranslationId()
-            : this.parallelTranslationId,
-        lastPosition: lastPosition ?? this.lastPosition,
-      );
+  }) => ReaderSettings(
+    fontSize: fontSize ?? this.fontSize,
+    background: background ?? this.background,
+    translationId: translationId ?? this.translationId,
+    parallelTranslationId: parallelTranslationId != null
+        ? parallelTranslationId()
+        : this.parallelTranslationId,
+    lastPosition: lastPosition ?? this.lastPosition,
+  );
 }
 
 /// Sobrescrito no `main` com a instância real (e nos testes com o mock).
@@ -60,7 +59,10 @@ abstract final class _Keys {
 /// Faixa 14..40 em passos de 2.
 double normalizeFontSize(double v) {
   final clamped = v.clamp(kMinFontSize, kMaxFontSize);
-  return ((clamped / 2).round() * 2).toDouble().clamp(kMinFontSize, kMaxFontSize);
+  return ((clamped / 2).round() * 2).toDouble().clamp(
+    kMinFontSize,
+    kMaxFontSize,
+  );
 }
 
 class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
@@ -78,10 +80,15 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
     final bg = ReaderBackground.values
         .where((b) => b.name == read<String>(_Keys.background))
         .firstOrNull;
-    final book = read<int>(_Keys.lastBook), chapter = read<int>(_Keys.lastChapter);
-    final pos = book != null && chapter != null ? ChapterPos(book, chapter) : null;
+    final book = read<int>(_Keys.lastBook),
+        chapter = read<int>(_Keys.lastChapter);
+    final pos = book != null && chapter != null
+        ? ChapterPos(book, chapter)
+        : null;
     return ReaderSettings(
-      fontSize: size == null ? kDefaultFontSize : normalizeFontSize(size.toDouble()),
+      fontSize: size == null
+          ? kDefaultFontSize
+          : normalizeFontSize(size.toDouble()),
       background: bg ?? ReaderBackground.sepia,
       translationId: read<String>(_Keys.translation) ?? kDefaultTranslation,
       parallelTranslationId: read<String>(_Keys.parallel),
@@ -126,4 +133,6 @@ class ReaderSettingsNotifier extends Notifier<ReaderSettings> {
 }
 
 final readerSettingsProvider =
-    NotifierProvider<ReaderSettingsNotifier, ReaderSettings>(ReaderSettingsNotifier.new);
+    NotifierProvider<ReaderSettingsNotifier, ReaderSettings>(
+      ReaderSettingsNotifier.new,
+    );
