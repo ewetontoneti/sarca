@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../data/content/bible_repository.dart';
 import 'highlight_scroll_view.dart';
+import '../../data/user/user_data_repository.dart';
 import 'verse_list.dart';
 
 typedef AlignedRow = ({int verse, Verse? left, Verse? right});
@@ -28,6 +29,9 @@ class ParallelView extends StatelessWidget {
     required this.background,
     this.highlightVerse,
     this.onHighlightDone,
+    this.marks,
+    this.onLeftTap,
+    this.onRightTap,
   });
 
   final List<AlignedRow> rows;
@@ -36,6 +40,10 @@ class ParallelView extends StatelessWidget {
   final ReaderBackground background;
   final int? highlightVerse;
   final VoidCallback? onHighlightDone;
+
+  /// Marcas do capítulo (valem para as duas colunas: mesma numeração).
+  final VerseMarks? marks;
+  final VerseTapCallback? onLeftTap, onRightTap;
 
   static const wideBreakpoint = 600.0;
 
@@ -56,12 +64,14 @@ class ParallelView extends StatelessWidget {
       color: p.verseNumber,
       fontWeight: FontWeight.w700,
     );
-    Widget cell(Verse? v, String label) => v == null
+    Widget cell(Verse? v, String label, VerseTapCallback? onTap) => v == null
         ? const SizedBox.shrink()
-        : VerseText(
+        : markedVerseText(
             verse: v,
             fontSize: fontSize,
             background: background,
+            marks: marks,
+            onVerseTap: onTap,
             semanticsPrefix: '$label, ',
           );
     final h = highlightVerse;
@@ -92,16 +102,16 @@ class ParallelView extends StatelessWidget {
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: cell(row.left, leftLabel)),
+                  Expanded(child: cell(row.left, leftLabel, onLeftTap)),
                   const SizedBox(width: 24),
-                  Expanded(child: cell(row.right, rightLabel)),
+                  Expanded(child: cell(row.right, rightLabel, onRightTap)),
                 ],
               );
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                cell(row.left, leftLabel),
+                cell(row.left, leftLabel, onLeftTap),
                 if (row.right != null)
                   Container(
                     margin: const EdgeInsets.only(top: 6),
@@ -111,7 +121,7 @@ class ParallelView extends StatelessWidget {
                         left: BorderSide(color: p.verseNumber, width: 3),
                       ),
                     ),
-                    child: cell(row.right, rightLabel),
+                    child: cell(row.right, rightLabel, onRightTap),
                   ),
               ],
             );

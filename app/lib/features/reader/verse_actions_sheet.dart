@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/bible/bible_ref.dart';
+import '../../core/bible/chapter_nav.dart';
+import '../../data/content/bible_repository.dart';
+import '../../data/user/user_data_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../progress/progress_providers.dart';
+import 'highlight_colors.dart';
+import 'note_editor.dart';
+
+/// Nomes das 6 cores, na ordem de [kHighlightBase].
+List<String> highlightColorNames(AppLocalizations l) => [
+  l.colorYellow,
+  l.colorGreen,
+  l.colorBlue,
+  l.colorPink,
+  l.colorOrange,
+  l.colorPurple,
+];
+
+/// Folha com as ações de um versículo: cor, anotação, favorito e copiar.
+/// As marcas ficam no versículo inicial do bloco (18 em "18-19").
+Future<void> showVerseActions(
+  BuildContext context,
+  WidgetRef ref, {
+  required Verse verse,
+  required ChapterPos pos,
+  required String translationShort,
+}) {
+  final key = (book: pos.book, chapter: pos.chapter, verse: verse.verse);
+  final reference = format(
+    BibleRef(pos.book, pos.chapter, verse.verse, verse.verseEnd),
+  );
+  final messenger = ScaffoldMessenger.of(context);
+
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (sheet) => Consumer(
+      builder: (context, ref, _) {
+        final l = AppLocalizations.of(context);
+        final marks =
+            ref.watch(chapterMarksProvider((pos.book, pos.chapter))).value ??
+            const VerseMarks();
+        final current = marks.colors[verse.verse];
+        final hasNote = marks.notes.contains(verse.verse);
+        final isFavorite = marks.favorites.contains(verse.verse);
+        Future<UserDataRepository> repo() =>
+            ref.read(userDataRepositoryProvider.future);
+        void close() => Navigator.of(sheet).pop();
+        final names = highlightColorNames(l);
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(reference, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (var c = 0; c < kHighlightBase.length; c++)
+                      Semantics(
+                        label: names[c],
+                        button: true,
+                        selected: current == c,
+                        excludeSemantics: true,
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          enableFeedback: false,
+                          onTap: () async {
+                            await (await repo()).setHighlight(key, c);
+                            close();
+                          },
+                          child: Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: kHighlightBase[c],
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Theme.of(context).colorScheme.outline,
+                              ),
+                            ),
+                            child: current == c
+                                ? const Icon(Icons.check, color: Colors.black87)
+                                : null,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                if (current != null)
+                  ListTile(
+                    leading: const Icon(Icons.format_color_reset),
+                    title: Text(l.removeHighlight),
+                    onTap: () async {
+                      await (await repo()).removeHighlight(key);
+                      close();
+                    },
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.edit_note),
+                  title: Text(hasNote ? l.editNote : l.addNote),
+                  onTap: () async {
+                    final r = await repo();
+                    final existing = await r.noteFor(key);
+                    close();
+                    if (!context.mounted) return;
+                    await showNoteEditor(
+                      context,
+                      reference: reference,
+                      initial: existing,
+                      onSave: (text) => r.saveNote(key, text),
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: Icon(isFavorite ? Icons.star : Icons.star_border),
+                  title: Text(isFavorite ? l.unfavorite : l.favorite),
+                  onTap: () async {
+                    await (await repo()).toggleFavorite(key);
+                    close();
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.copy),
+                  title: Text(l.copyVerse),
+                  onTap: () async {
+                    await Clipboard.setData(
+                      ClipboardData(
+                        text: '${verse.text}\n— $reference ($translationShort)',
+                      ),
+                    );
+                    close();
+                    messenger.showSnackBar(SnackBar(content: Text(l.copied)));
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}

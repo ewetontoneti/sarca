@@ -179,4 +179,61 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get searchError => 'Não foi possível buscar agora.';
+
+  @override
+  String get colorYellow => 'Amarelo';
+
+  @override
+  String get colorGreen => 'Verde';
+
+  @override
+  String get colorBlue => 'Azul';
+
+  @override
+  String get colorPink => 'Rosa';
+
+  @override
+  String get colorOrange => 'Laranja';
+
+  @override
+  String get colorPurple => 'Lilás';
+
+  @override
+  String get removeHighlight => 'Remover destaque';
+
+  @override
+  String get addNote => 'Anotar';
+
+  @override
+  String get editNote => 'Editar anotação';
+
+  @override
+  String get deleteNote => 'Excluir';
+
+  @override
+  String get notePlaceholder => 'Escreva sua anotação';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get favorite => 'Favoritar';
+
+  @override
+  String get unfavorite => 'Remover dos favoritos';
+
+  @override
+  String get copyVerse => 'Copiar';
+
+  @override
+  String get copied => 'Versículo copiado';
+
+  @override
+  String get hasNoteSemantics => 'com anotação';
+
+  @override
+  String get favoriteSemantics => 'favorito';
 }

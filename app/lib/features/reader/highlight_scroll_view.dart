@@ -17,6 +17,7 @@ class HighlightScrollView extends StatefulWidget {
     this.highlightIndex,
     this.onHighlightDone,
     this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 48),
+    this.footer,
   });
 
   final int itemCount;
@@ -25,6 +26,9 @@ class HighlightScrollView extends StatefulWidget {
   final int? highlightIndex;
   final VoidCallback? onHighlightDone;
   final EdgeInsets padding;
+
+  /// Depois do último item (ex.: botão de concluir o capítulo).
+  final Widget? footer;
 
   static const duration = Duration(seconds: 2);
 
@@ -107,6 +111,7 @@ class _HighlightScrollViewState extends State<HighlightScrollView> {
               ),
               child: widget.itemBuilder(context, i),
             ),
+          ?widget.footer,
         ],
       ),
     );

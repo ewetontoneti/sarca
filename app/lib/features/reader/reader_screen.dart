@@ -7,10 +7,12 @@ import '../../core/bible/chapter_nav.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../data/content/bible_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../progress/progress_providers.dart';
 import '../settings/reader_settings.dart';
 import 'parallel_view.dart';
 import 'reader_providers.dart';
 import 'translation_sheet.dart';
+import 'verse_actions_sheet.dart';
 import 'verse_list.dart';
 
 /// Leitor da Bíblia: um capítulo por página, deslizando para os lados.
@@ -133,6 +135,17 @@ class _ChapterPage extends ConsumerWidget {
     final key = (translationId, pos);
     final mainVerses = ref.watch(chapterVersesProvider(key));
     final pending = ref.watch(pendingVerseProvider);
+    final marks = ref
+        .watch(chapterMarksProvider((pos.book, pos.chapter)))
+        .value;
+    VerseTapCallback tapFor(String short) =>
+        (verse) => showVerseActions(
+          context,
+          ref,
+          verse: verse,
+          pos: pos,
+          translationShort: short,
+        );
     void retry() {
       ref.invalidate(chapterVersesProvider(key));
       if (parallel != null) {
@@ -151,6 +164,8 @@ class _ChapterPage extends ConsumerWidget {
           highlightVerse: pending?.pos == pos ? pending?.verse : null,
           onHighlightDone: () =>
               ref.read(pendingVerseProvider.notifier).clear(),
+          marks: marks,
+          onVerseTap: tapFor(main?.shortName ?? ''),
         ),
       );
     }
@@ -168,6 +183,9 @@ class _ChapterPage extends ConsumerWidget {
       background: settings.background,
       highlightVerse: pending?.pos == pos ? pending?.verse : null,
       onHighlightDone: () => ref.read(pendingVerseProvider.notifier).clear(),
+      marks: marks,
+      onLeftTap: tapFor(main.shortName),
+      onRightTap: tapFor(parallel.shortName),
     );
   }
 }

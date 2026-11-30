@@ -107,5 +107,24 @@
     }
   },
   "verseNotFound": "Este versículo não existe nesta tradução.",
-  "searchError": "Não foi possível buscar agora."
+  "searchError": "Não foi possível buscar agora.",
+  "colorYellow": "Amarelo",
+  "colorGreen": "Verde",
+  "colorBlue": "Azul",
+  "colorPink": "Rosa",
+  "colorOrange": "Laranja",
+  "colorPurple": "Lilás",
+  "removeHighlight": "Remover destaque",
+  "addNote": "Anotar",
+  "editNote": "Editar anotação",
+  "deleteNote": "Excluir",
+  "notePlaceholder": "Escreva sua anotação",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "favorite": "Favoritar",
+  "unfavorite": "Remover dos favoritos",
+  "copyVerse": "Copiar",
+  "copied": "Versículo copiado",
+  "hasNoteSemantics": "com anotação",
+  "favoriteSemantics": "favorito"
 }

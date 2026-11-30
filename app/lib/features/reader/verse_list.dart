@@ -3,11 +3,17 @@ import 'package:flutter/material.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../core/theme/sarca_theme.dart';
 import '../../data/content/bible_repository.dart';
+import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import 'highlight_colors.dart';
 import 'highlight_scroll_view.dart';
 
+/// Ação ao tocar num versículo (abre destaques, anotação, favorito, copiar).
+typedef VerseTapCallback = void Function(Verse verse);
+
 /// Um versículo: número em destaque + texto, com rótulo próprio para o
-/// TalkBack ("Versículo 16: …" ou "Versículos 18 a 19: …").
+/// TalkBack ("Versículo 16: …", "…, com anotação, favorito"). Mostra o
+/// destaque de cor, ✎ para anotação e ★ para favorito.
 class VerseText extends StatelessWidget {
   const VerseText({
     super.key,
@@ -15,6 +21,10 @@ class VerseText extends StatelessWidget {
     required this.fontSize,
     required this.background,
     this.semanticsPrefix = '',
+    this.highlightColor,
+    this.hasNote = false,
+    this.isFavorite = false,
+    this.onTap,
   });
 
   final Verse verse;
@@ -23,41 +33,96 @@ class VerseText extends StatelessWidget {
   final String semanticsPrefix;
   final double fontSize;
   final ReaderBackground background;
+  final Color? highlightColor;
+  final bool hasNote;
+  final bool isFavorite;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final p = readerPalette(background);
     final v = verse;
-    final semantics = v.verseEnd == v.verse
+    final base = v.verseEnd == v.verse
         ? l.verseSemantics(v.verse, v.text)
         : l.verseRangeSemantics(v.verse, v.verseEnd, v.text);
-    return Semantics(
-      label: '$semanticsPrefix$semantics',
-      excludeSemantics: true,
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(
-              text: '${v.label} ',
-              style: TextStyle(
-                fontSize: fontSize * 0.62,
-                fontWeight: FontWeight.w700,
-                color: p.verseNumber,
-              ),
+    final label = [
+      '$semanticsPrefix$base',
+      if (hasNote) l.hasNoteSemantics,
+      if (isFavorite) l.favoriteSemantics,
+    ].join(', ');
+    final marker = TextStyle(color: p.verseNumber, fontSize: fontSize * 0.8);
+
+    Widget text = Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '${v.label} ',
+            style: TextStyle(
+              fontSize: fontSize * 0.62,
+              fontWeight: FontWeight.w700,
+              color: p.verseNumber,
             ),
-            TextSpan(text: v.text),
-          ],
-        ),
-        style: TextStyle(
-          fontFamily: kBodyFont,
-          fontSize: fontSize,
-          height: 1.6,
-          color: p.text,
-        ),
+          ),
+          TextSpan(text: v.text),
+          if (hasNote) TextSpan(text: ' ✎', style: marker),
+          if (isFavorite) TextSpan(text: ' ★', style: marker),
+        ],
+      ),
+      style: TextStyle(
+        fontFamily: kBodyFont,
+        fontSize: fontSize,
+        height: 1.6,
+        color: p.text,
       ),
     );
+    if (highlightColor != null) {
+      text = DecoratedBox(
+        decoration: BoxDecoration(
+          color: highlightColor,
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: text,
+      );
+    }
+    if (onTap != null) {
+      text = InkWell(
+        onTap: onTap,
+        enableFeedback: false,
+        borderRadius: BorderRadius.circular(4),
+        child: text,
+      );
+    }
+    return Semantics(
+      label: label,
+      button: onTap != null,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: text,
+    );
   }
+}
+
+/// Monta o [VerseText] de [verse] com as marcas do capítulo.
+VerseText markedVerseText({
+  required Verse verse,
+  required double fontSize,
+  required ReaderBackground background,
+  VerseMarks? marks,
+  VerseTapCallback? onVerseTap,
+  String semanticsPrefix = '',
+}) {
+  final color = marks?.colors[verse.verse];
+  return VerseText(
+    verse: verse,
+    fontSize: fontSize,
+    background: background,
+    semanticsPrefix: semanticsPrefix,
+    highlightColor: color == null ? null : highlightFill(color, background),
+    hasNote: marks?.notes.contains(verse.verse) ?? false,
+    isFavorite: marks?.favorites.contains(verse.verse) ?? false,
+    onTap: onVerseTap == null ? null : () => onVerseTap(verse),
+  );
 }
 
 /// Índice do bloco que contém [verse] (inclusive dentro de um combinado).
@@ -77,6 +142,9 @@ class VerseList extends StatelessWidget {
     required this.background,
     this.highlightVerse,
     this.onHighlightDone,
+    this.marks,
+    this.onVerseTap,
+    this.footer,
   });
 
   final List<Verse> verses;
@@ -84,6 +152,11 @@ class VerseList extends StatelessWidget {
   final ReaderBackground background;
   final int? highlightVerse;
   final VoidCallback? onHighlightDone;
+  final VerseMarks? marks;
+  final VerseTapCallback? onVerseTap;
+
+  /// Widget depois do último versículo (ex.: "Concluí este capítulo").
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -93,10 +166,13 @@ class VerseList extends StatelessWidget {
       itemSpacing: fontSize * 0.45,
       highlightIndex: h == null ? null : blockIndexOf(verses, h),
       onHighlightDone: onHighlightDone,
-      itemBuilder: (_, i) => VerseText(
+      footer: footer,
+      itemBuilder: (_, i) => markedVerseText(
         verse: verses[i],
         fontSize: fontSize,
         background: background,
+        marks: marks,
+        onVerseTap: onVerseTap,
       ),
     );
   }

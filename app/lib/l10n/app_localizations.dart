@@ -393,6 +393,120 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível buscar agora.'**
   String get searchError;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Amarelo'**
+  String get colorYellow;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde'**
+  String get colorGreen;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Azul'**
+  String get colorBlue;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rosa'**
+  String get colorPink;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Laranja'**
+  String get colorOrange;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lilás'**
+  String get colorPurple;
+
+  /// No description provided for @removeHighlight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover destaque'**
+  String get removeHighlight;
+
+  /// No description provided for @addNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anotar'**
+  String get addNote;
+
+  /// No description provided for @editNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar anotação'**
+  String get editNote;
+
+  /// No description provided for @deleteNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get deleteNote;
+
+  /// No description provided for @notePlaceholder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreva sua anotação'**
+  String get notePlaceholder;
+
+  /// No description provided for @save.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @favorite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritar'**
+  String get favorite;
+
+  /// No description provided for @unfavorite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover dos favoritos'**
+  String get unfavorite;
+
+  /// No description provided for @copyVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar'**
+  String get copyVerse;
+
+  /// No description provided for @copied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículo copiado'**
+  String get copied;
+
+  /// No description provided for @hasNoteSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'com anotação'**
+  String get hasNoteSemantics;
+
+  /// No description provided for @favoriteSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'favorito'**
+  String get favoriteSemantics;
 }
 
 class _AppLocalizationsDelegate

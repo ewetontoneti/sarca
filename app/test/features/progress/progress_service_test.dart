@@ -31,7 +31,9 @@ void main() {
   });
 
   test('primeiro capítulo libera firstChapter uma vez só', () async {
-    expect(await service.completeChapter(const ChapterPos(1, 1)), {AchievementCode.firstChapter});
+    expect(await service.completeChapter(const ChapterPos(1, 1)), {
+      AchievementCode.firstChapter,
+    });
     expect(await service.completeChapter(const ChapterPos(1, 2)), isEmpty);
     expect((await repo.watchAchievements().first).keys, ['firstChapter']);
   });
@@ -44,11 +46,14 @@ void main() {
     expect((await repo.watchAchievements().first).keys, ['firstChapter']);
   });
 
-  test('concluir de novo o mesmo capítulo no mesmo dia não duplica nada', () async {
-    await service.completeChapter(const ChapterPos(1, 1));
-    expect(await service.completeChapter(const ChapterPos(1, 1)), isEmpty);
-    expect(await repo.watchReadChapterIndexes().first, {0});
-  });
+  test(
+    'concluir de novo o mesmo capítulo no mesmo dia não duplica nada',
+    () async {
+      await service.completeChapter(const ChapterPos(1, 1));
+      expect(await service.completeChapter(const ChapterPos(1, 1)), isEmpty);
+      expect(await repo.watchReadChapterIndexes().first, {0});
+    },
+  );
 
   test('7 dias seguidos liberam streak7', () async {
     Set<AchievementCode> last = {};
