@@ -78,8 +78,9 @@ void main() {
         .firstWhere((r) => r.text.toPlainText().contains('Haja luz;'));
     final bold = <String>[];
     rich.text.visitChildren((s) {
-      if (s is TextSpan && s.style?.fontWeight == FontWeight.w700)
+      if (s is TextSpan && s.style?.fontWeight == FontWeight.w700) {
         bold.add(s.text ?? '');
+      }
       return true;
     });
     expect(bold, ['luz']);
