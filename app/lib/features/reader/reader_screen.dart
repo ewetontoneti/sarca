@@ -110,8 +110,9 @@ class _ChapterPage extends ConsumerWidget {
     final mainVerses = ref.watch(chapterVersesProvider(key));
     void retry() {
       ref.invalidate(chapterVersesProvider(key));
-      if (parallel != null)
+      if (parallel != null) {
         ref.invalidate(chapterVersesProvider((parallel.id, pos)));
+      }
     }
 
     if (parallel == null || main == null) {
@@ -126,8 +127,9 @@ class _ChapterPage extends ConsumerWidget {
       );
     }
     final other = ref.watch(chapterVersesProvider((parallel.id, pos)));
-    if (mainVerses.hasError || other.hasError)
+    if (mainVerses.hasError || other.hasError) {
       return _LoadError(onRetry: retry);
+    }
     final left = mainVerses.value, right = other.value;
     if (left == null || right == null) return const SizedBox.expand();
     return ParallelView(
