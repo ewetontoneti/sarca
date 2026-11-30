@@ -10,6 +10,7 @@ import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/shell/plans_placeholder.dart';
 import '../features/shell/today_placeholder.dart';
+import '../features/worship/worship_mode_screen.dart';
 import 'bible/books.dart';
 
 /// Rotas do app. Abas: /hoje, /biblia, /planos, /eu.
@@ -17,6 +18,27 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/hoje',
     routes: [
+      GoRoute(
+        path: '/culto',
+        builder: (_, _) => const WorshipModeScreen(),
+        routes: [
+          GoRoute(
+            path: 'livros',
+            builder: (_, _) => BookPickerScreen(
+              onBook: (context, b) => context.go('/culto/livros/${b.number}'),
+            ),
+            routes: [
+              GoRoute(
+                path: ':book',
+                builder: (_, state) => ChapterPickerScreen(
+                  book: _bookFrom(state),
+                  returnTo: '/culto',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(shell: shell),
         branches: [
@@ -44,15 +66,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     routes: [
                       GoRoute(
                         path: ':book',
-                        builder: (_, state) {
-                          final n = int.tryParse(
-                            state.pathParameters['book'] ?? '',
-                          );
-                          final book = n != null && n >= 1 && n <= 66
-                              ? bookByNumber(n)
-                              : kBooks.first;
-                          return ChapterPickerScreen(book: book);
-                        },
+                        builder: (_, state) =>
+                            ChapterPickerScreen(book: _bookFrom(state)),
                       ),
                     ],
                   ),
@@ -89,3 +104,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Livro do parâmetro `:book` (1..66); Gênesis se inválido.
+Book _bookFrom(GoRouterState state) {
+  final n = int.tryParse(state.pathParameters['book'] ?? '');
+  return n != null && n >= 1 && n <= 66 ? bookByNumber(n) : kBooks.first;
+}

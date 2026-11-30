@@ -153,7 +153,7 @@ class _ChapterPage extends ConsumerWidget {
   }
 }
 
-enum _MenuAction { translation, sideBySide }
+enum _MenuAction { translation, sideBySide, worship }
 
 class _ReaderMenu extends ConsumerWidget {
   @override
@@ -167,6 +167,8 @@ class _ReaderMenu extends ConsumerWidget {
         switch (a) {
           case _MenuAction.translation:
             showTranslationSheet(context, ref);
+          case _MenuAction.worship:
+            context.go('/culto');
           case _MenuAction.sideBySide:
             final n = ref.read(readerSettingsProvider.notifier);
             if (parallelOn) {
@@ -189,6 +191,7 @@ class _ReaderMenu extends ConsumerWidget {
             checked: parallelOn,
             child: Text(l.sideBySide),
           ),
+        PopupMenuItem(value: _MenuAction.worship, child: Text(l.worshipMode)),
       ],
     );
   }

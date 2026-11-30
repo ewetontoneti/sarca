@@ -134,4 +134,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get clearSearch => 'Limpar';
+
+  @override
+  String get exitWorship => 'Sair do modo culto';
+
+  @override
+  String get previousChapter => 'Capítulo anterior';
+
+  @override
+  String get nextChapter => 'Próximo capítulo';
 }

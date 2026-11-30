@@ -315,6 +315,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Limpar'**
   String get clearSearch;
+
+  /// No description provided for @exitWorship.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair do modo culto'**
+  String get exitWorship;
+
+  /// No description provided for @previousChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capítulo anterior'**
+  String get previousChapter;
+
+  /// No description provided for @nextChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo capítulo'**
+  String get nextChapter;
 }
 
 class _AppLocalizationsDelegate

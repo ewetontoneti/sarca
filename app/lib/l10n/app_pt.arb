@@ -73,5 +73,8 @@
     }
   },
   "searchTooMany": "Mostrando os 200 primeiros",
-  "clearSearch": "Limpar"
+  "clearSearch": "Limpar",
+  "exitWorship": "Sair do modo culto",
+  "previousChapter": "Capítulo anterior",
+  "nextChapter": "Próximo capítulo"
 }
