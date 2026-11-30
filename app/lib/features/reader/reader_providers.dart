@@ -36,3 +36,26 @@ final parallelTranslationProvider = FutureProvider<Translation?>((ref) async {
   if (id == null || id == main.id) return null;
   return list.where((t) => t.id == id).firstOrNull;
 });
+
+/// Versículo a destacar ao abrir um capítulo (vindo da busca).
+typedef VerseTarget = ({ChapterPos pos, int verse});
+
+class PendingVerseNotifier extends Notifier<VerseTarget?> {
+  @override
+  VerseTarget? build() => null;
+
+  void set(ChapterPos pos, int verse) => state = (pos: pos, verse: verse);
+  void clear() => state = null;
+}
+
+final pendingVerseProvider =
+    NotifierProvider<PendingVerseNotifier, VerseTarget?>(
+      PendingVerseNotifier.new,
+    );
+
+/// Resultado da busca de [query] na tradução [translationId].
+final searchResultsProvider = FutureProvider.autoDispose
+    .family<SearchResult, (String, String)>((ref, arg) async {
+      final repo = await ref.watch(bibleRepositoryProvider.future);
+      return repo.search(arg.$1, arg.$2);
+    });

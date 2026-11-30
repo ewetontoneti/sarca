@@ -54,5 +54,24 @@
       }
     }
   },
-  "moreOptions": "Mais opções"
+  "moreOptions": "Mais opções",
+  "searchHint": "Palavra ou referência (ex.: Jo 3:16)",
+  "searchResults": "{count, plural, =0{Nenhum resultado} =1{1 resultado} other{{count} resultados}}",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goTo": "Ir para {ref}",
+  "@goTo": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTooMany": "Mostrando os 200 primeiros",
+  "clearSearch": "Limpar"
 }

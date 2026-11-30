@@ -75,7 +75,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             ),
           ),
         ),
-        actions: [_ReaderMenu()],
+        actions: [
+          IconButton(
+            tooltip: l.search,
+            icon: const Icon(Icons.search),
+            onPressed: () => context.go('/biblia/busca'),
+          ),
+          _ReaderMenu(),
+        ],
       ),
       body: translation.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -108,6 +115,7 @@ class _ChapterPage extends ConsumerWidget {
     final main = ref.watch(currentTranslationProvider).value;
     final key = (translationId, pos);
     final mainVerses = ref.watch(chapterVersesProvider(key));
+    final pending = ref.watch(pendingVerseProvider);
     void retry() {
       ref.invalidate(chapterVersesProvider(key));
       if (parallel != null) {
@@ -123,6 +131,9 @@ class _ChapterPage extends ConsumerWidget {
           verses: verses,
           fontSize: settings.fontSize,
           background: settings.background,
+          highlightVerse: pending?.pos == pos ? pending?.verse : null,
+          onHighlightDone: () =>
+              ref.read(pendingVerseProvider.notifier).clear(),
         ),
       );
     }

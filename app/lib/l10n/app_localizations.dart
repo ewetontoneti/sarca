@@ -285,6 +285,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Mais opções'**
   String get moreOptions;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavra ou referência (ex.: Jo 3:16)'**
+  String get searchHint;
+
+  /// No description provided for @searchResults.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum resultado} =1{1 resultado} other{{count} resultados}}'**
+  String searchResults(int count);
+
+  /// No description provided for @goTo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para {ref}'**
+  String goTo(String ref);
+
+  /// No description provided for @searchTooMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrando os 200 primeiros'**
+  String get searchTooMany;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

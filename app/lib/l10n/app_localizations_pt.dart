@@ -108,4 +108,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get moreOptions => 'Mais opções';
+
+  @override
+  String get searchHint => 'Palavra ou referência (ex.: Jo 3:16)';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count resultados',
+      one: '1 resultado',
+      zero: 'Nenhum resultado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goTo(String ref) {
+    return 'Ir para $ref';
+  }
+
+  @override
+  String get searchTooMany => 'Mostrando os 200 primeiros';
+
+  @override
+  String get clearSearch => 'Limpar';
 }

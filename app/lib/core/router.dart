@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'bible/books.dart';
-
 import '../features/reader/book_picker_screen.dart';
 import '../features/reader/chapter_picker_screen.dart';
 import '../features/reader/reader_screen.dart';
+import '../features/search/search_screen.dart';
 import '../features/settings/reader_settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/shell/plans_placeholder.dart';
 import '../features/shell/today_placeholder.dart';
+import 'bible/books.dart';
 
 /// Rotas do app. Abas: /hoje, /biblia, /planos, /eu.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -34,6 +34,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/biblia',
                 builder: (_, _) => const ReaderScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'busca',
+                    builder: (_, _) => const SearchScreen(),
+                  ),
                   GoRoute(
                     path: 'livros',
                     builder: (_, _) => const BookPickerScreen(),
