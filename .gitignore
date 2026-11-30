@@ -5,3 +5,4 @@ app/tool/sources/
 key.properties
 .env
 .superpowers/
+.playwright-mcp/
