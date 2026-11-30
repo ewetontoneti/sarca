@@ -143,4 +143,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get nextChapter => 'Próximo capítulo';
+
+  @override
+  String get bibleTranslations => 'Traduções da Bíblia';
+
+  @override
+  String get fontsTitle => 'Fontes';
+
+  @override
+  String get fontLicense => 'SIL Open Font License 1.1.';
+
+  @override
+  String get packageLicenses => 'Licenças dos componentes do app';
+
+  @override
+  String get textChanges => 'Alterações feitas no texto';
+
+  @override
+  String get noChanges => 'Nenhuma alteração.';
+
+  @override
+  String licenseLabel(String name) {
+    return 'Licença: $name';
+  }
+
+  @override
+  String sourceLabel(String url) {
+    return 'Fonte: $url';
+  }
 }

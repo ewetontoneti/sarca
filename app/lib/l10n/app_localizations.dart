@@ -333,6 +333,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Próximo capítulo'**
   String get nextChapter;
+
+  /// No description provided for @bibleTranslations.
+  ///
+  /// In pt, this message translates to:
+  /// **'Traduções da Bíblia'**
+  String get bibleTranslations;
+
+  /// No description provided for @fontsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes'**
+  String get fontsTitle;
+
+  /// No description provided for @fontLicense.
+  ///
+  /// In pt, this message translates to:
+  /// **'SIL Open Font License 1.1.'**
+  String get fontLicense;
+
+  /// No description provided for @packageLicenses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças dos componentes do app'**
+  String get packageLicenses;
+
+  /// No description provided for @textChanges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterações feitas no texto'**
+  String get textChanges;
+
+  /// No description provided for @noChanges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma alteração.'**
+  String get noChanges;
+
+  /// No description provided for @licenseLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licença: {name}'**
+  String licenseLabel(String name);
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte: {url}'**
+  String sourceLabel(String url);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/about/credits_screen.dart';
 import '../features/reader/book_picker_screen.dart';
 import '../features/reader/chapter_picker_screen.dart';
 import '../features/reader/reader_screen.dart';
@@ -92,6 +93,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'leitura',
                     builder: (_, _) => const ReaderSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'creditos',
+                    builder: (_, _) => const CreditsScreen(),
                   ),
                 ],
               ),

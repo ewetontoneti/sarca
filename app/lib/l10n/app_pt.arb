@@ -76,5 +76,27 @@
   "clearSearch": "Limpar",
   "exitWorship": "Sair do modo culto",
   "previousChapter": "Capítulo anterior",
-  "nextChapter": "Próximo capítulo"
+  "nextChapter": "Próximo capítulo",
+  "bibleTranslations": "Traduções da Bíblia",
+  "fontsTitle": "Fontes",
+  "fontLicense": "SIL Open Font License 1.1.",
+  "packageLicenses": "Licenças dos componentes do app",
+  "textChanges": "Alterações feitas no texto",
+  "noChanges": "Nenhuma alteração.",
+  "licenseLabel": "Licença: {name}",
+  "@licenseLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceLabel": "Fonte: {url}",
+  "@sourceLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  }
 }
