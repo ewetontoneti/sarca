@@ -103,9 +103,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         data: (t) => PageView.builder(
           controller: _controllerFor(pos),
           itemCount: kTotalChapters,
-          onPageChanged: (i) => ref
-              .read(readerSettingsProvider.notifier)
-              .setLastPosition(chapterAt(i)),
+          onPageChanged: (i) {
+            final pos = chapterAt(i);
+            ref.read(readerSettingsProvider.notifier).setLastPosition(pos);
+            // Saiu do capítulo destacado: o destaque não volta depois.
+            final pending = ref.read(pendingVerseProvider);
+            if (pending != null && pending.pos != pos) {
+              ref.read(pendingVerseProvider.notifier).clear();
+            }
+          },
           itemBuilder: (_, i) =>
               _ChapterPage(translationId: t.id, pos: chapterAt(i)),
         ),

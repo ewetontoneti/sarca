@@ -40,10 +40,14 @@ class SearchHit {
     this.book,
     this.chapter,
     this.verse,
-    this.snippet,
-  );
+    this.snippet, {
+    int? verseEnd,
+  }) : verseEnd = verseEnd ?? verse;
   final String translationId;
   final int book, chapter, verse;
+
+  /// Último versículo coberto (maior que [verse] num versículo combinado).
+  final int verseEnd;
 
   /// Texto do versículo com os termos entre [kHitStart] e [kHitEnd].
   final String snippet;
@@ -169,7 +173,7 @@ class BibleRepository {
         .getSingle();
     final rows = await _db
         .customSelect(
-          'SELECT v.translation, v.book, v.chapter, v.verse, '
+          'SELECT v.translation, v.book, v.chapter, v.verse, v.verse_end, '
           "highlight(verses_fts, 0, char(2), char(3)) AS snip $from "
           'ORDER BY v.book, v.chapter, v.verse LIMIT ?',
           variables: [...vars, Variable.withInt(limit)],
@@ -185,6 +189,7 @@ class BibleRepository {
             r.read<int>('chapter'),
             r.read<int>('verse'),
             r.read<String>('snip'),
+            verseEnd: r.read<int>('verse_end'),
           ),
       ],
     );

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,6 +14,7 @@ import '../features/shell/plans_placeholder.dart';
 import '../features/shell/today_placeholder.dart';
 import '../features/worship/worship_mode_screen.dart';
 import 'bible/books.dart';
+import 'theme/sarca_theme.dart';
 
 /// Rotas do app. Abas: /hoje, /biblia, /planos, /eu.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -25,15 +27,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'livros',
-            builder: (_, _) => BookPickerScreen(
-              onBook: (context, b) => context.go('/culto/livros/${b.number}'),
+            builder: (_, _) => Theme(
+              data: sarcaDarkTheme(),
+              child: BookPickerScreen(
+                onBook: (context, b) => context.go('/culto/livros/${b.number}'),
+              ),
             ),
             routes: [
               GoRoute(
                 path: ':book',
-                builder: (_, state) => ChapterPickerScreen(
-                  book: _bookFrom(state),
-                  returnTo: '/culto',
+                builder: (_, state) => Theme(
+                  data: sarcaDarkTheme(),
+                  child: ChapterPickerScreen(
+                    book: _bookFrom(state),
+                    returnTo: '/culto',
+                  ),
                 ),
               ),
             ],

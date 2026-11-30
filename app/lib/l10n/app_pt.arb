@@ -73,7 +73,13 @@
     }
   },
   "searchTooMany": "Mostrando os {count} primeiros",
-  "@searchTooMany": {"placeholders": {"count": {"type": "int"}}},
+  "@searchTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "clearSearch": "Limpar",
   "exitWorship": "Sair do modo culto",
   "previousChapter": "Capítulo anterior",
@@ -99,5 +105,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "verseNotFound": "Este versículo não existe nesta tradução.",
+  "searchError": "Não foi possível buscar agora."
 }

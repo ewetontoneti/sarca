@@ -14,9 +14,13 @@ class VerseText extends StatelessWidget {
     required this.verse,
     required this.fontSize,
     required this.background,
+    this.semanticsPrefix = '',
   });
 
   final Verse verse;
+
+  /// Ex.: "NBV, " no lado a lado, para o TalkBack dizer qual tradução lê.
+  final String semanticsPrefix;
   final double fontSize;
   final ReaderBackground background;
 
@@ -29,7 +33,7 @@ class VerseText extends StatelessWidget {
         ? l.verseSemantics(v.verse, v.text)
         : l.verseRangeSemantics(v.verse, v.verseEnd, v.text);
     return Semantics(
-      label: semantics,
+      label: '$semanticsPrefix$semantics',
       excludeSemantics: true,
       child: Text.rich(
         TextSpan(

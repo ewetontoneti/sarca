@@ -37,6 +37,10 @@ class FakeBibleRepository implements BibleRepository {
   SearchResult? searchResult;
   final List<String> searches = [];
   bool failChapters = false;
+  bool failSearch = false;
+
+  /// Versículos que não existem, no formato "livro cap vers".
+  final Set<String> missingVerses = {};
 
   void setChapter(String t, ChapterPos p, List<Verse> verses) =>
       custom['$t ${p.book} ${p.chapter}'] = verses;
@@ -57,7 +61,8 @@ class FakeBibleRepository implements BibleRepository {
   }
 
   @override
-  Future<bool> verseExists(String translationId, BibleRef ref) async => true;
+  Future<bool> verseExists(String translationId, BibleRef ref) async =>
+      !missingVerses.contains('${ref.book} ${ref.chapter} ${ref.verseStart}');
 
   @override
   Future<SearchResult> search(
@@ -65,6 +70,7 @@ class FakeBibleRepository implements BibleRepository {
     String query, {
     int limit = 200,
   }) async {
+    if (failSearch) throw StateError('falha simulada na busca');
     searches.add(query);
     return searchResult ?? (total: 0, hits: <SearchHit>[]);
   }

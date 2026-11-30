@@ -56,9 +56,14 @@ class ParallelView extends StatelessWidget {
       color: p.verseNumber,
       fontWeight: FontWeight.w700,
     );
-    Widget cell(Verse? v) => v == null
+    Widget cell(Verse? v, String label) => v == null
         ? const SizedBox.shrink()
-        : VerseText(verse: v, fontSize: fontSize, background: background);
+        : VerseText(
+            verse: v,
+            fontSize: fontSize,
+            background: background,
+            semanticsPrefix: '$label, ',
+          );
     final h = highlightVerse;
 
     return LayoutBuilder(
@@ -87,16 +92,16 @@ class ParallelView extends StatelessWidget {
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: cell(row.left)),
+                  Expanded(child: cell(row.left, leftLabel)),
                   const SizedBox(width: 24),
-                  Expanded(child: cell(row.right)),
+                  Expanded(child: cell(row.right, rightLabel)),
                 ],
               );
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                cell(row.left),
+                cell(row.left, leftLabel),
                 if (row.right != null)
                   Container(
                     margin: const EdgeInsets.only(top: 6),
@@ -106,7 +111,7 @@ class ParallelView extends StatelessWidget {
                         left: BorderSide(color: p.verseNumber, width: 3),
                       ),
                     ),
-                    child: cell(row.right),
+                    child: cell(row.right, rightLabel),
                   ),
               ],
             );

@@ -32,6 +32,11 @@ class ContentDbInstaller {
       final data = await loadAsset(dbAsset);
       await _tmp.writeAsBytes(_bytes(data), flush: true);
       if (_db.existsSync()) _db.deleteSync();
+      // Journal/WAL do banco anterior não pode ser aplicado ao novo.
+      for (final suffix in ['-journal', '-wal', '-shm']) {
+        final f = File('${_db.path}$suffix');
+        if (f.existsSync()) f.deleteSync();
+      }
       await _tmp.rename(_db.path);
       await _version.writeAsString(assetVersion, flush: true);
     } catch (_) {

@@ -67,3 +67,14 @@ Final: minor (deferred): destaque pendente reaparece se a pessoa deslizar de cap
 Final: minor (deferred): "Ir para Jo 3:99" abre sem aviso; resultado combinado mostra 18 em vez de 18-19; erro de busca aparece como "Nenhum resultado"
 Final: minor (deferred): seletores do modo culto abrem no tema claro
 Final: minor (deferred): no lado a lado estreito o TalkBack não diz qual tradução é qual
+
+## Detalhes menores corrigidos (2026-11-30, a pedido do dono)
+- M1: banco sai com user_version=1 (drift não escreve nele); instalador apaga -journal/-wal/-shm ao substituir — teste RED→GREEN.
+- M2: verses ganhou `id INTEGER PRIMARY KEY` (FTS com content_rowid='id'), então o VACUUM não desalinha a busca — o teste de guarda já passava antes (a ordem se mantinha na prática).
+- M3: a versão do banco sobe sozinha quando o hash do conteúdo muda (assets/db/biblia.hash) — testes de função pura.
+- M4: trocar de capítulo limpa o destaque pendente — RED→GREEN.
+- M5: aviso "Este versículo não existe nesta tradução."; resultado combinado mostra "18-19"; erro de busca com mensagem própria — RED→GREEN.
+- M6: seletores do modo culto em tema escuro — RED→GREEN.
+- M7: no lado a lado, o TalkBack diz a sigla ("NBV, Versículo 1…") — RED→GREEN.
+- Ruling: o hash cobre só o conteúdo (traduções + versículos), não o esquema; uma mudança de esquema exige subir biblia.version à mão — custo: esquecer faz quem já instalou ficar com o esquema antigo (hoje sem efeito: v3 é a primeira com o esquema novo).
+- Suíte: 105/105, analyze limpo. Banco v3, 15,6 MB.

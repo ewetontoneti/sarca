@@ -173,4 +173,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String sourceLabel(String url) {
     return 'Fonte: $url';
   }
+
+  @override
+  String get verseNotFound => 'Este versículo não existe nesta tradução.';
+
+  @override
+  String get searchError => 'Não foi possível buscar agora.';
 }

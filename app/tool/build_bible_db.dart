@@ -7,6 +7,7 @@
 //   dart run tool/build_bible_db.dart
 import 'dart:io';
 
+import 'bible_import/content_version.dart';
 import 'bible_import/db_writer.dart';
 import 'bible_import/import_report.dart';
 import 'bible_import/vpl_parser.dart';
@@ -53,7 +54,7 @@ const _sources = [
 ];
 
 void main() {
-  final version = int.parse(
+  final oldVersion = int.parse(
     File('assets/db/biblia.version').readAsStringSync().trim(),
   );
   final data = <TranslationInfo, List<ParsedVerse>>{};
@@ -97,6 +98,16 @@ void main() {
     );
   }
 
+  // A versão sobe sozinha quando o conteúdo muda; assim quem já instalou
+  // recebe a Bíblia nova na próxima atualização do app.
+  final hashFile = File('assets/db/biblia.hash');
+  final oldHash = hashFile.existsSync()
+      ? hashFile.readAsStringSync().trim()
+      : null;
+  final hash = contentHash(data);
+  final version = nextContentVersion(oldVersion, oldHash, hash);
+  File('assets/db/biblia.version').writeAsStringSync('$version\n');
+  hashFile.writeAsStringSync('$hash\n');
   writeBibleDb('assets/db/biblia.sqlite', data, contentVersion: version);
   final size = File('assets/db/biblia.sqlite').lengthSync();
   stdout.writeln(

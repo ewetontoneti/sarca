@@ -98,6 +98,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         ListTile(
           leading: const Icon(Icons.arrow_forward),
           title: Text(l.goTo(format(reference))),
+          subtitle:
+              ref
+                      .watch(verseExistsProvider((translationId, reference)))
+                      .value ==
+                  false
+              ? Text(l.verseNotFound)
+              : null,
           onTap: () => _open(
             ChapterPos(reference.book, reference.chapter),
             reference.verseStart,
@@ -109,7 +116,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     header.add(
       result.when(
         loading: () => const LinearProgressIndicator(),
-        error: (_, _) => ListTile(title: Text(l.searchResults(0))),
+        error: (_, _) => ListTile(title: Text(l.searchError)),
         data: (r) => ListTile(
           title: Text(l.searchResults(r.total)),
           subtitle: r.total > SearchScreen.maxShown
@@ -125,7 +132,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         final hit = hits[i - header.length];
         return ListTile(
           title: Text(
-            format(BibleRef(hit.book, hit.chapter, hit.verse, hit.verse)),
+            format(BibleRef(hit.book, hit.chapter, hit.verse, hit.verseEnd)),
           ),
           subtitle: Text.rich(highlightSpans(hit.snippet)),
           onTap: () => _open(ChapterPos(hit.book, hit.chapter), hit.verse),

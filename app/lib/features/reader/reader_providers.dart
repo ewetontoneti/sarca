@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bible/bible_ref.dart';
 import '../../core/bible/chapter_nav.dart';
 import '../../data/content/bible_repository.dart';
 import '../settings/reader_settings.dart';
@@ -58,4 +59,11 @@ final searchResultsProvider = FutureProvider.autoDispose
     .family<SearchResult, (String, String)>((ref, arg) async {
       final repo = await ref.watch(bibleRepositoryProvider.future);
       return repo.search(arg.$1, arg.$2);
+    });
+
+/// Se a referência existe na tradução (para avisar "Jo 3:99").
+final verseExistsProvider = FutureProvider.autoDispose
+    .family<bool, (String, BibleRef)>((ref, arg) async {
+      final repo = await ref.watch(bibleRepositoryProvider.future);
+      return repo.verseExists(arg.$1, arg.$2);
     });

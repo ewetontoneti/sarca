@@ -54,10 +54,10 @@ const _schema = '''
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE translations(id TEXT PRIMARY KEY, name TEXT NOT NULL, short_name TEXT NOT NULL,
   license TEXT NOT NULL, attribution TEXT NOT NULL, source_url TEXT NOT NULL, sort INTEGER NOT NULL);
-CREATE TABLE verses(translation TEXT NOT NULL, book INTEGER NOT NULL, chapter INTEGER NOT NULL,
-  verse INTEGER NOT NULL, verse_end INTEGER NOT NULL, text TEXT NOT NULL,
-  PRIMARY KEY(translation, book, chapter, verse));
-CREATE VIRTUAL TABLE verses_fts USING fts5(text, content='verses', content_rowid='rowid',
+CREATE TABLE verses(id INTEGER PRIMARY KEY, translation TEXT NOT NULL, book INTEGER NOT NULL,
+  chapter INTEGER NOT NULL, verse INTEGER NOT NULL, verse_end INTEGER NOT NULL, text TEXT NOT NULL,
+  UNIQUE(translation, book, chapter, verse));
+CREATE VIRTUAL TABLE verses_fts USING fts5(text, content='verses', content_rowid='id',
   tokenize='unicode61 remove_diacritics 2');
 ''';
 
@@ -72,13 +72,19 @@ void writeBibleDb(
   final db = sqlite3.open(path);
   try {
     db.execute(_schema);
+    // O app abre com drift (schemaVersion 1); já gravado aqui, o drift não
+    // precisa escrever no banco copiado.
+    db.execute('PRAGMA user_version = 1');
     db.execute('BEGIN');
     db.execute("INSERT INTO meta VALUES ('schema_version', '1')");
     db.execute("INSERT INTO meta VALUES ('content_version', ?)", [
       '$contentVersion',
     ]);
     final tStmt = db.prepare('INSERT INTO translations VALUES (?,?,?,?,?,?,?)');
-    final vStmt = db.prepare('INSERT INTO verses VALUES (?,?,?,?,?,?)');
+    final vStmt = db.prepare(
+      'INSERT INTO verses(translation, book, chapter, verse, verse_end, text) '
+      'VALUES (?,?,?,?,?,?)',
+    );
     for (final MapEntry(key: t, value: verses) in data.entries) {
       tStmt.execute([
         t.id,
@@ -95,8 +101,11 @@ void writeBibleDb(
     }
     tStmt.close();
     vStmt.close();
+    // `id INTEGER PRIMARY KEY` é fixo: o VACUUM não renumera e o FTS continua
+    // apontando para o versículo certo.
     db.execute("INSERT INTO verses_fts(verses_fts) VALUES('rebuild')");
     db.execute('COMMIT');
+    db.execute("INSERT INTO verses_fts(verses_fts) VALUES('optimize')");
     db.execute('VACUUM');
   } finally {
     db.close();

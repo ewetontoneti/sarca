@@ -381,6 +381,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Fonte: {url}'**
   String sourceLabel(String url);
+
+  /// No description provided for @verseNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este versículo não existe nesta tradução.'**
+  String get verseNotFound;
+
+  /// No description provided for @searchError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível buscar agora.'**
+  String get searchError;
 }
 
 class _AppLocalizationsDelegate
