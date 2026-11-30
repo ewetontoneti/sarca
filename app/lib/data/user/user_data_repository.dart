@@ -1,0 +1,432 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../core/bible/chapter_nav.dart';
+import '../../core/clock.dart';
+import 'user_database.dart';
+
+typedef VerseKey = ({int book, int chapter, int verse});
+
+const kMaxNoteLength = 2000;
+const kHighlightColorCount = 6;
+
+/// Marcas de um capítulo, chaveadas pelo número do versículo.
+class VerseMarks {
+  const VerseMarks({
+    this.colors = const {},
+    this.notes = const {},
+    this.favorites = const {},
+  });
+  final Map<int, int> colors;
+  final Set<int> notes;
+  final Set<int> favorites;
+}
+
+enum MarkKind { highlight, note, favorite }
+
+class MarkEntry {
+  const MarkEntry({
+    required this.ref,
+    required this.updatedAt,
+    this.color,
+    this.note,
+  });
+  final VerseKey ref;
+  final int? color;
+  final String? note;
+  final DateTime updatedAt;
+}
+
+/// Leitura e escrita dos dados do usuário. Uma linha por versículo (ou
+/// capítulo): marcar de novo reaproveita a linha e "remover" só grava
+/// deleted_at, para a sincronização futura saber o que foi apagado.
+class UserDataRepository {
+  UserDataRepository(this._db, this._clock);
+  final UserDatabase _db;
+  final Clock _clock;
+  static const _uuid = Uuid();
+
+  int get _now => _clock.now().toUtc().millisecondsSinceEpoch;
+
+  // ---------- Destaques ----------
+
+  Future<void> setHighlight(VerseKey v, int color) async {
+    if (color < 0 || color >= kHighlightColorCount) {
+      throw ArgumentError.value(color, 'color', 'deve estar entre 0 e 5');
+    }
+    final t = _db.highlights;
+    final row =
+        await (_db.select(t)..where(
+              (h) =>
+                  h.book.equals(v.book) &
+                  h.chapter.equals(v.chapter) &
+                  h.verse.equals(v.verse),
+            ))
+            .getSingleOrNull();
+    final now = _now;
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            HighlightsCompanion.insert(
+              id: _uuid.v4(),
+              book: v.book,
+              chapter: v.chapter,
+              verse: v.verse,
+              color: color,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+    } else {
+      await (_db.update(t)..where((h) => h.id.equals(row.id))).write(
+        HighlightsCompanion(
+          color: Value(color),
+          updatedAt: Value(now),
+          deletedAt: const Value(null),
+        ),
+      );
+    }
+  }
+
+  Future<void> removeHighlight(VerseKey v) async {
+    final t = _db.highlights;
+    await (_db.update(t)..where(
+          (h) =>
+              h.book.equals(v.book) &
+              h.chapter.equals(v.chapter) &
+              h.verse.equals(v.verse) &
+              h.deletedAt.isNull(),
+        ))
+        .write(
+          HighlightsCompanion(updatedAt: Value(_now), deletedAt: Value(_now)),
+        );
+  }
+
+  // ---------- Anotações ----------
+
+  /// Salva a anotação. Texto vazio (ou só espaços) remove.
+  Future<void> saveNote(VerseKey v, String body) async {
+    var text = body.trim();
+    if (text.length > kMaxNoteLength) text = text.substring(0, kMaxNoteLength);
+    final t = _db.notes;
+    final row =
+        await (_db.select(t)..where(
+              (n) =>
+                  n.book.equals(v.book) &
+                  n.chapter.equals(v.chapter) &
+                  n.verse.equals(v.verse),
+            ))
+            .getSingleOrNull();
+    final now = _now;
+    if (text.isEmpty) {
+      if (row != null && row.deletedAt == null) {
+        await (_db.update(t)..where((n) => n.id.equals(row.id))).write(
+          NotesCompanion(updatedAt: Value(now), deletedAt: Value(now)),
+        );
+      }
+      return;
+    }
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            NotesCompanion.insert(
+              id: _uuid.v4(),
+              book: v.book,
+              chapter: v.chapter,
+              verse: v.verse,
+              body: text,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+    } else {
+      await (_db.update(t)..where((n) => n.id.equals(row.id))).write(
+        NotesCompanion(
+          body: Value(text),
+          updatedAt: Value(now),
+          deletedAt: const Value(null),
+        ),
+      );
+    }
+  }
+
+  Future<String?> noteFor(VerseKey v) async {
+    final row =
+        await (_db.select(_db.notes)..where(
+              (n) =>
+                  n.book.equals(v.book) &
+                  n.chapter.equals(v.chapter) &
+                  n.verse.equals(v.verse) &
+                  n.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    return row?.body;
+  }
+
+  // ---------- Favoritos ----------
+
+  Future<void> toggleFavorite(VerseKey v) async {
+    final t = _db.favorites;
+    final row =
+        await (_db.select(t)..where(
+              (f) =>
+                  f.book.equals(v.book) &
+                  f.chapter.equals(v.chapter) &
+                  f.verse.equals(v.verse),
+            ))
+            .getSingleOrNull();
+    final now = _now;
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            FavoritesCompanion.insert(
+              id: _uuid.v4(),
+              book: v.book,
+              chapter: v.chapter,
+              verse: v.verse,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+    } else {
+      await (_db.update(t)..where((f) => f.id.equals(row.id))).write(
+        FavoritesCompanion(
+          updatedAt: Value(now),
+          deletedAt: Value(row.deletedAt == null ? now : null),
+        ),
+      );
+    }
+  }
+
+  // ---------- Marcas de um capítulo ----------
+
+  Stream<VerseMarks> watchChapterMarks(int book, int chapter) {
+    const where = 'book = ? AND chapter = ? AND deleted_at IS NULL';
+    return _db
+        .customSelect(
+          "SELECT 'h' AS k, verse, color AS c FROM highlights WHERE $where "
+          "UNION ALL SELECT 'n', verse, 0 FROM notes WHERE $where "
+          "UNION ALL SELECT 'f', verse, 0 FROM favorites WHERE $where",
+          variables: [
+            for (var i = 0; i < 3; i++) ...[
+              Variable.withInt(book),
+              Variable.withInt(chapter),
+            ],
+          ],
+          readsFrom: {_db.highlights, _db.notes, _db.favorites},
+        )
+        .watch()
+        .map((rows) {
+          final colors = <int, int>{};
+          final notes = <int>{}, favorites = <int>{};
+          for (final r in rows) {
+            final verse = r.read<int>('verse');
+            switch (r.read<String>('k')) {
+              case 'h':
+                colors[verse] = r.read<int>('c');
+              case 'n':
+                notes.add(verse);
+              default:
+                favorites.add(verse);
+            }
+          }
+          return VerseMarks(colors: colors, notes: notes, favorites: favorites);
+        });
+  }
+
+  // ---------- Capítulos lidos ----------
+
+  /// Marca ou desmarca o capítulo. Devolve true se algo mudou.
+  Future<bool> setChapterRead(int book, int chapter, bool read) async {
+    final t = _db.chapterReads;
+    final row =
+        await (_db.select(t)
+              ..where((c) => c.book.equals(book) & c.chapter.equals(chapter)))
+            .getSingleOrNull();
+    final isRead = row != null && row.deletedAt == null;
+    if (isRead == read) return false;
+    final now = _now;
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            ChapterReadsCompanion.insert(
+              id: _uuid.v4(),
+              book: book,
+              chapter: chapter,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+    } else {
+      await (_db.update(t)..where((c) => c.id.equals(row.id))).write(
+        ChapterReadsCompanion(
+          updatedAt: Value(now),
+          deletedAt: Value(read ? null : now),
+        ),
+      );
+    }
+    return true;
+  }
+
+  Stream<Set<int>> watchReadChapterIndexes() {
+    final t = _db.chapterReads;
+    return (_db.select(t)..where((c) => c.deletedAt.isNull())).watch().map(
+      (rows) => {
+        for (final r in rows)
+          if (isValidPos(ChapterPos(r.book, r.chapter)))
+            chapterIndex(ChapterPos(r.book, r.chapter)),
+      },
+    );
+  }
+
+  Stream<Set<int>> watchReadChaptersOfBook(int book) {
+    final t = _db.chapterReads;
+    return (_db.select(t)
+          ..where((c) => c.book.equals(book) & c.deletedAt.isNull()))
+        .watch()
+        .map((rows) => {for (final r in rows) r.chapter});
+  }
+
+  // ---------- Dias de atividade ----------
+
+  Future<void> addActivity(String day, String kind) async {
+    final t = _db.activityDays;
+    final row = await (_db.select(
+      t,
+    )..where((d) => d.day.equals(day))).getSingleOrNull();
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            ActivityDaysCompanion.insert(
+              day: day,
+              kinds: kind,
+              updatedAt: _now,
+            ),
+          );
+      return;
+    }
+    final kinds = row.kinds.split(',').toSet();
+    if (kinds.add(kind)) {
+      await (_db.update(t)..where((d) => d.day.equals(day))).write(
+        ActivityDaysCompanion(
+          kinds: Value(kinds.join(',')),
+          updatedAt: Value(_now),
+        ),
+      );
+    }
+  }
+
+  Stream<Set<String>> watchActiveDays() => _db
+      .select(_db.activityDays)
+      .watch()
+      .map((rows) => {for (final r in rows) r.day});
+
+  // ---------- Conquistas ----------
+
+  /// Libera a conquista. Devolve true só na primeira vez.
+  Future<bool> unlockAchievement(String code) async {
+    return _db.transaction(() async {
+      final t = _db.achievements;
+      final existing = await (_db.select(
+        t,
+      )..where((a) => a.code.equals(code))).getSingleOrNull();
+      if (existing != null) return false;
+      await _db
+          .into(t)
+          .insert(AchievementsCompanion.insert(code: code, unlockedAt: _now));
+      return true;
+    });
+  }
+
+  Stream<Map<String, DateTime>> watchAchievements() => _db
+      .select(_db.achievements)
+      .watch()
+      .map(
+        (rows) => {
+          for (final r in rows)
+            r.code: DateTime.fromMillisecondsSinceEpoch(
+              r.unlockedAt,
+              isUtc: true,
+            ),
+        },
+      );
+
+  // ---------- Listas ----------
+
+  Stream<List<MarkEntry>> watchMarks(MarkKind kind) {
+    DateTime at(int ms) => DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+    switch (kind) {
+      case MarkKind.highlight:
+        final t = _db.highlights;
+        return (_db.select(t)
+              ..where((h) => h.deletedAt.isNull())
+              ..orderBy([(h) => OrderingTerm.desc(h.updatedAt)]))
+            .watch()
+            .map(
+              (rows) => [
+                for (final r in rows)
+                  MarkEntry(
+                    ref: (book: r.book, chapter: r.chapter, verse: r.verse),
+                    color: r.color,
+                    updatedAt: at(r.updatedAt),
+                  ),
+              ],
+            );
+      case MarkKind.note:
+        final t = _db.notes;
+        return (_db.select(t)
+              ..where((n) => n.deletedAt.isNull())
+              ..orderBy([(n) => OrderingTerm.desc(n.updatedAt)]))
+            .watch()
+            .map(
+              (rows) => [
+                for (final r in rows)
+                  MarkEntry(
+                    ref: (book: r.book, chapter: r.chapter, verse: r.verse),
+                    note: r.body,
+                    updatedAt: at(r.updatedAt),
+                  ),
+              ],
+            );
+      case MarkKind.favorite:
+        final t = _db.favorites;
+        return (_db.select(t)
+              ..where((f) => f.deletedAt.isNull())
+              ..orderBy([(f) => OrderingTerm.desc(f.updatedAt)]))
+            .watch()
+            .map(
+              (rows) => [
+                for (final r in rows)
+                  MarkEntry(
+                    ref: (book: r.book, chapter: r.chapter, verse: r.verse),
+                    updatedAt: at(r.updatedAt),
+                  ),
+              ],
+            );
+    }
+  }
+}
+
+/// Abre `user.sqlite` na pasta de suporte do app (incluída no Backup automático).
+final userDatabaseProvider = FutureProvider<UserDatabase>((ref) async {
+  final dir = await getApplicationSupportDirectory();
+  final db = UserDatabase.open(File('${dir.path}/user.sqlite'));
+  ref.onDispose(db.close);
+  return db;
+});
+
+final userDataRepositoryProvider = FutureProvider<UserDataRepository>(
+  (ref) async => UserDataRepository(
+    await ref.watch(userDatabaseProvider.future),
+    ref.watch(clockProvider),
+  ),
+);
