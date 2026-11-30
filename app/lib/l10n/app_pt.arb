@@ -7,5 +7,15 @@
   "tabMe": "Eu",
   "comingSoon": "Em breve",
   "readingSettings": "Leitura",
-  "creditsTitle": "Créditos e licenças"
+  "creditsTitle": "Créditos e licenças",
+  "fontSize": "Tamanho da letra",
+  "background": "Fundo",
+  "bgLight": "Claro",
+  "bgSepia": "Sépia",
+  "bgDarkGray": "Cinza-escuro",
+  "bgBlack": "Preto",
+  "increaseFont": "Aumentar letra",
+  "decreaseFont": "Diminuir letra",
+  "previewVerse": "No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.",
+  "previewReference": "João 1:1"
 }

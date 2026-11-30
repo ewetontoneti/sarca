@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/settings/reader_settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/shell/plans_placeholder.dart';
@@ -25,7 +26,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: '/planos', builder: (_, _) => const PlansPlaceholder()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/eu', builder: (_, _) => const MeScreen()),
+            GoRoute(
+              path: '/eu',
+              builder: (_, _) => const MeScreen(),
+              routes: [
+                GoRoute(
+                    path: 'leitura',
+                    builder: (_, _) => const ReaderSettingsScreen()),
+              ],
+            ),
           ]),
         ],
       ),

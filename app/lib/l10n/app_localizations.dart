@@ -141,6 +141,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Créditos e licenças'**
   String get creditsTitle;
+
+  /// No description provided for @fontSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho da letra'**
+  String get fontSize;
+
+  /// No description provided for @background.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo'**
+  String get background;
+
+  /// No description provided for @bgLight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Claro'**
+  String get bgLight;
+
+  /// No description provided for @bgSepia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sépia'**
+  String get bgSepia;
+
+  /// No description provided for @bgDarkGray.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cinza-escuro'**
+  String get bgDarkGray;
+
+  /// No description provided for @bgBlack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preto'**
+  String get bgBlack;
+
+  /// No description provided for @increaseFont.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aumentar letra'**
+  String get increaseFont;
+
+  /// No description provided for @decreaseFont.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diminuir letra'**
+  String get decreaseFont;
+
+  /// No description provided for @previewVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.'**
+  String get previewVerse;
+
+  /// No description provided for @previewReference.
+  ///
+  /// In pt, this message translates to:
+  /// **'João 1:1'**
+  String get previewReference;
 }
 
 class _AppLocalizationsDelegate

@@ -31,4 +31,35 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get creditsTitle => 'Créditos e licenças';
+
+  @override
+  String get fontSize => 'Tamanho da letra';
+
+  @override
+  String get background => 'Fundo';
+
+  @override
+  String get bgLight => 'Claro';
+
+  @override
+  String get bgSepia => 'Sépia';
+
+  @override
+  String get bgDarkGray => 'Cinza-escuro';
+
+  @override
+  String get bgBlack => 'Preto';
+
+  @override
+  String get increaseFont => 'Aumentar letra';
+
+  @override
+  String get decreaseFont => 'Diminuir letra';
+
+  @override
+  String get previewVerse =>
+      'No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.';
+
+  @override
+  String get previewReference => 'João 1:1';
 }

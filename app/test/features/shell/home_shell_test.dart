@@ -23,4 +23,14 @@ void main() {
     expect(find.text('Leitura'), findsOneWidget);
     expect(find.text('Créditos e licenças'), findsOneWidget);
   });
+
+  testWidgets('Eu → Leitura abre os ajustes de leitura', (t) async {
+    await t.pumpWidget(ProviderScope(overrides: await testOverrides(), child: const SarcaApp()));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Eu'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Leitura'));
+    await t.pumpAndSettle();
+    expect(find.text('Tamanho da letra'), findsOneWidget);
+  });
 }
