@@ -1,0 +1,7 @@
+# Sarça
+app/tool/sources/
+*.jks
+*.keystore
+key.properties
+.env
+.superpowers/
