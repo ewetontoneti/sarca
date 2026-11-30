@@ -22,7 +22,7 @@ const kFakeNbv = Translation(
 );
 
 /// Repositório falso: todo capítulo tem [versesPerChapter] versículos com texto
-/// "<Livro> <cap>:<v> <tradução>". Pode ser trocado por capítulos específicos.
+/// `Livro cap:v tradução`. Pode ser trocado por capítulos específicos.
 class FakeBibleRepository implements BibleRepository {
   FakeBibleRepository({
     this.translationList = const [kFakeBlivre, kFakeNbv],
