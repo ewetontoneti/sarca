@@ -20,11 +20,15 @@ final todayKeyProvider = Provider<String>(
   (ref) => ref.watch(currentDayProvider).substring(5),
 );
 
+/// Devocional do dia 'MM-DD', ou null se o dia ainda não tem texto.
+final devotionalForDayProvider = FutureProvider.family<Devotional?, String>(
+  (ref, mmdd) => ref.watch(contentRepositoryProvider).devotional(mmdd),
+);
+
 /// Devocional de hoje, ou null se o dia ainda não tem texto.
 final todayDevotionalProvider = FutureProvider<Devotional?>(
-  (ref) => ref
-      .watch(contentRepositoryProvider)
-      .devotional(ref.watch(todayKeyProvider)),
+  (ref) =>
+      ref.watch(devotionalForDayProvider(ref.watch(todayKeyProvider)).future),
 );
 
 typedef VerseOfDay = ({BibleRef ref, String text, String translationShort});
@@ -67,6 +71,15 @@ final verseOfDayProvider = FutureProvider<VerseOfDay>((ref) async {
     text: await textIn(blivre.id) ?? '',
     translationShort: blivre.shortName,
   );
+});
+
+/// Se o devocional do dia 'AAAA-MM-DD' já foi lido.
+final devotionalReadOnProvider = StreamProvider.family<bool, String>((
+  ref,
+  dayKey,
+) async* {
+  final repo = await ref.watch(userDataRepositoryProvider.future);
+  yield* repo.watchDevotionalRead(dayKey);
 });
 
 /// Se o devocional de hoje já foi lido.

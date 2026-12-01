@@ -91,7 +91,7 @@ class _DevotionalCard extends ConsumerWidget {
                       FilledButton(
                         onPressed: () => context.go('/hoje/devocional'),
                         style: FilledButton.styleFrom(
-                          minimumSize: const Size(120, 48),
+                          minimumSize: const Size(120, 56),
                         ),
                         child: Text(l.readNow),
                       ),
@@ -156,7 +156,7 @@ class _PlanCard extends ConsumerWidget {
                     ? '/planos/${planId.name}'
                     : '/planos/${planId.name}/dia/$next',
               ),
-              style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
+              style: FilledButton.styleFrom(minimumSize: const Size(120, 56)),
               child: Text(
                 next == null ? planTitle(l, planId) : l.readPlanDay(next),
               ),

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/bible/bible_ref.dart';
-import '../../core/clock.dart';
 import '../../core/current_day.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -15,7 +14,8 @@ import 'today_providers.dart';
 import 'verse_of_day_card.dart';
 
 /// Devocional de hoje: data, título, versículo-chave, reflexão, aplicação,
-/// oração e "Concluí o devocional" (conta o dia na sequência).
+/// oração e "Concluí o devocional" (conta o dia na sequência). O dia fica
+/// preso ao da abertura: quem lê às 23:58 não vê o texto trocar à meia-noite.
 class DevotionalScreen extends ConsumerStatefulWidget {
   const DevotionalScreen({super.key});
 
@@ -26,6 +26,9 @@ class DevotionalScreen extends ConsumerStatefulWidget {
 class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
   bool _busy = false;
 
+  /// Dia da abertura ('AAAA-MM-DD').
+  late final String _dayKey = ref.read(currentDayProvider);
+
   Future<void> _complete() async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -33,7 +36,7 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final repo = await ref.read(userDataRepositoryProvider.future);
-      await repo.markDevotionalRead(ref.read(currentDayProvider));
+      await repo.markDevotionalRead(_dayKey);
       final service = await ref.read(progressServiceProvider.future);
       final unlocked = await service.recordActivity(ActivityKind.devotional);
       for (final a in unlocked) {
@@ -54,12 +57,15 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final d = ref.watch(todayDevotionalProvider).value;
-    final read = ref.watch(devotionalReadTodayProvider).value ?? false;
+    final devotional = ref.watch(
+      devotionalForDayProvider(_dayKey.substring(5)),
+    );
+    final d = devotional.value;
+    final read = ref.watch(devotionalReadOnProvider(_dayKey)).value ?? false;
     final fontSize = ref.watch(
       readerSettingsProvider.select((s) => s.fontSize),
     );
-    final now = ref.watch(clockProvider).now();
+    final day = DateTime.parse(_dayKey);
     final locale = Localizations.localeOf(context).toString();
     final body = theme.textTheme.bodyLarge?.copyWith(
       fontSize: fontSize,
@@ -69,12 +75,23 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.devotionalOfDay)),
       body: d == null
-          ? const SizedBox.shrink()
+          ? (devotional.isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Text(
+                        l.devotionalComingSoon,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                  ))
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               children: [
                 Text(
-                  DateFormat("d 'de' MMMM", locale).format(now),
+                  DateFormat("d 'de' MMMM", locale).format(day),
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: theme.colorScheme.primary,
                   ),

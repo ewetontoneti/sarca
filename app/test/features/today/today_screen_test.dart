@@ -1,4 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sarca/core/current_day.dart';
+import 'package:sarca/core/router.dart';
+import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/features/reader/verse_list.dart';
 import 'package:sarca/features/today/devotional_screen.dart';
 import 'package:sarca/features/today/today_screen.dart';
@@ -8,7 +13,7 @@ import '../../helpers/fixed_clock.dart';
 import '../../helpers/user_app.dart';
 
 // O conteúdo é o real (assets/content/pt): 25/12 tem devocional e o
-// versículo do dia é Lc 2:11; 01/12 não tem devocional.
+// versículo do dia é Lc 2:11; 30/11 não tem devocional.
 final natal = DateTime(2026, 12, 25, 9);
 
 Future<void> openToday(WidgetTester t, DateTime now) async {
@@ -41,7 +46,7 @@ void main() {
   });
 
   testWidgets('dia sem devocional mostra o aviso', (t) async {
-    await openToday(t, DateTime(2026, 12, 1, 9));
+    await openToday(t, DateTime(2026, 11, 30, 9));
     expect(
       find.text('O devocional de hoje chega na próxima atualização.'),
       findsOneWidget,
@@ -106,5 +111,58 @@ void main() {
     await t.scrollUntilVisible(find.text('Dia 1 de 31'), 300);
     expect(find.text('Salmos e Provérbios em 31 dias'), findsOneWidget);
     expect(find.text('Ler o dia 1'), findsOneWidget);
+  });
+
+  testWidgets('devocional aberto às 23:58 não troca à meia-noite e conclui o dia em que foi aberto', (
+    t,
+  ) async {
+    final clock = FixedClock(DateTime(2026, 12, 31, 23, 58));
+    final db = await pumpUserApp(
+      t,
+      clock: clock,
+      repo: FakeBibleRepository(versesPerChapter: 40),
+    );
+    await t.tap(find.text('Até aqui nos ajudou o Senhor'));
+    await t.pumpAndSettle();
+    clock.value = DateTime(2027, 1, 1, 0, 1);
+    ProviderScope.containerOf(
+      t.element(find.byType(DevotionalScreen)),
+    ).read(currentDayProvider.notifier).refresh();
+    await t.pumpAndSettle();
+    expect(find.text('Até aqui nos ajudou o Senhor'), findsOneWidget);
+    expect(find.text('31 de dezembro'), findsOneWidget);
+    await t.scrollUntilVisible(find.text('Concluí o devocional'), 300);
+    await tapAndFlush(t, find.text('Concluí o devocional'));
+    final repo = UserDataRepository(db, clock);
+    expect(
+      await t.runAsync(() => repo.watchDevotionalRead('2026-12-31').first),
+      isTrue,
+    );
+    expect(
+      await t.runAsync(() => repo.watchDevotionalRead('2027-01-01').first),
+      isFalse,
+    );
+  });
+
+  testWidgets('devocional num dia sem texto mostra o aviso, nunca tela vazia', (
+    t,
+  ) async {
+    await openToday(t, DateTime(2026, 11, 30, 9));
+    ProviderScope.containerOf(
+      t.element(find.byType(TodayScreen)),
+    ).read(routerProvider).go('/hoje/devocional');
+    await t.pumpAndSettle();
+    expect(find.byType(DevotionalScreen), findsOneWidget);
+    expect(
+      find.text('O devocional de hoje chega na próxima atualização.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('botões Ler da aba Hoje têm pelo menos 56 de altura', (t) async {
+    await openToday(t, natal);
+    for (final f in [find.widgetWithText(FilledButton, 'Ler')]) {
+      expect(t.getSize(f).height, greaterThanOrEqualTo(56));
+    }
   });
 }
