@@ -261,5 +261,49 @@
   "planBibleYearDesc": "De Gênesis a Apocalipse, de 3 a 4 capítulos por dia.",
   "planNewTestament90Desc": "De Mateus a Apocalipse, cerca de 3 capítulos por dia.",
   "planPsalmsProverbs31Desc": "Um capítulo de Provérbios e alguns Salmos por dia, em um mês.",
-  "planGospels30Desc": "A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia."
+  "planGospels30Desc": "A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.",
+  "planDays": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@planDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startToday": "Começar hoje",
+  "planProgress": "Dia {day} de {total} · {percent}% concluído",
+  "@planProgress": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "leavePlan": "Sair do plano",
+  "leavePlanConfirm": "Sair deste plano?",
+  "leavePlanKeeps": "Seu progresso de leitura nos capítulos continua salvo.",
+  "markPlanDayDone": "Concluí o dia {day}",
+  "@markPlanDayDone": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "planDayDone": "Dia concluído",
+  "planFinished": "Plano concluído! 🎉",
+  "dayN": "Dia {day}",
+  "@dayN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  }
 }

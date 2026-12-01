@@ -963,6 +963,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.'**
   String get planGospels30Desc;
+
+  /// No description provided for @planDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia} other{{count} dias}}'**
+  String planDays(int count);
+
+  /// No description provided for @startToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar hoje'**
+  String get startToday;
+
+  /// No description provided for @planProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia {day} de {total} · {percent}% concluído'**
+  String planProgress(int day, int total, int percent);
+
+  /// No description provided for @leavePlan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair do plano'**
+  String get leavePlan;
+
+  /// No description provided for @leavePlanConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair deste plano?'**
+  String get leavePlanConfirm;
+
+  /// No description provided for @leavePlanKeeps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu progresso de leitura nos capítulos continua salvo.'**
+  String get leavePlanKeeps;
+
+  /// No description provided for @markPlanDayDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluí o dia {day}'**
+  String markPlanDayDone(int day);
+
+  /// No description provided for @planDayDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia concluído'**
+  String get planDayDone;
+
+  /// No description provided for @planFinished.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano concluído! 🎉'**
+  String get planFinished;
+
+  /// No description provided for @dayN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia {day}'**
+  String dayN(int day);
 }
 
 class _AppLocalizationsDelegate

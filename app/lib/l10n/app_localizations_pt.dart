@@ -501,4 +501,49 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get planGospels30Desc =>
       'A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.';
+
+  @override
+  String planDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startToday => 'Começar hoje';
+
+  @override
+  String planProgress(int day, int total, int percent) {
+    return 'Dia $day de $total · $percent% concluído';
+  }
+
+  @override
+  String get leavePlan => 'Sair do plano';
+
+  @override
+  String get leavePlanConfirm => 'Sair deste plano?';
+
+  @override
+  String get leavePlanKeeps =>
+      'Seu progresso de leitura nos capítulos continua salvo.';
+
+  @override
+  String markPlanDayDone(int day) {
+    return 'Concluí o dia $day';
+  }
+
+  @override
+  String get planDayDone => 'Dia concluído';
+
+  @override
+  String get planFinished => 'Plano concluído! 🎉';
+
+  @override
+  String dayN(int day) {
+    return 'Dia $day';
+  }
 }
