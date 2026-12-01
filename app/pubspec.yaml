@@ -77,6 +77,7 @@ flutter:
   assets:
     - assets/db/
     - assets/legal/
+    - assets/content/pt/
     - assets/fonts/OFL-Atkinson.txt
     - assets/fonts/OFL-Bricolage.txt
 

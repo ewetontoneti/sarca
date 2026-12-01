@@ -43,3 +43,13 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// O conteúdo editorial (devocionais, versículo do dia) é conferido contra a
+// Bíblia embutida antes de cada geração do app: referência inexistente ou
+// citação que não bate faz a geração falhar (spec 8.3).
+val validateContent by tasks.registering(Exec::class) {
+    workingDir = rootProject.file("..")
+    val dart = if (System.getProperty("os.name").startsWith("Windows")) "dart.bat" else "dart"
+    commandLine(dart, "run", "tool/validate_content.dart")
+}
+tasks.named("preBuild") { dependsOn(validateContent) }
