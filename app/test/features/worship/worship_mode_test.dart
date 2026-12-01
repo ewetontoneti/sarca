@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sarca/features/reader/book_picker_screen.dart';
 import 'package:sarca/app.dart';
 import 'package:sarca/features/reader/verse_list.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
@@ -89,6 +90,16 @@ void main() {
     final awake = await openWorship(t);
     await t.tap(find.byTooltip('Escolher livro e capítulo'));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.text('Sl'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(BookPickerScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await t.tap(find.text('Sl'));
     await t.pumpAndSettle();
     await t.tap(find.text('23'));

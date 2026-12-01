@@ -699,6 +699,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar.'**
   String get emptyMarks;
+
+  /// No description provided for @groupLaw.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lei'**
+  String get groupLaw;
+
+  /// No description provided for @groupHistory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Históricos'**
+  String get groupHistory;
+
+  /// No description provided for @groupPoetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Poéticos'**
+  String get groupPoetry;
+
+  /// No description provided for @groupMajorProphets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Profetas maiores'**
+  String get groupMajorProphets;
+
+  /// No description provided for @groupMinorProphets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Profetas menores'**
+  String get groupMinorProphets;
+
+  /// No description provided for @groupGospels.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evangelhos'**
+  String get groupGospels;
+
+  /// No description provided for @groupActs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atos'**
+  String get groupActs;
+
+  /// No description provided for @groupPaul.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cartas de Paulo'**
+  String get groupPaul;
+
+  /// No description provided for @groupGeneral.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cartas gerais'**
+  String get groupGeneral;
+
+  /// No description provided for @groupRevelation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apocalipse'**
+  String get groupRevelation;
 }
 
 class _AppLocalizationsDelegate

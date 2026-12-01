@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sarca/features/reader/book_picker_screen.dart';
 import 'package:sarca/app.dart';
 import 'package:sarca/core/clock.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
@@ -87,6 +88,16 @@ void main() {
     expect(find.bySemanticsLabel('Obadias, lido'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^João, lido')), findsNothing);
 
+    await t.scrollUntilVisible(
+      find.text('Jo'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(BookPickerScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await t.tap(find.text('Jo'));
     await t.pumpAndSettle();
     expect(find.bySemanticsLabel('1, lido'), findsOneWidget);

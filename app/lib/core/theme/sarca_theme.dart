@@ -28,8 +28,39 @@ const _silent = ButtonStyle(enableFeedback: false);
 
 ThemeData _theme(ColorScheme scheme) {
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
+  final text = _textTheme(base.textTheme);
   return base.copyWith(
-    textTheme: _textTheme(base.textTheme),
+    // Barra de baixo: rótulos com a cor do texto (nada de cinza fraco) e o
+    // item atual em negrito.
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: scheme.surfaceContainer,
+      indicatorColor: scheme.primaryContainer,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => text.labelMedium?.copyWith(
+          color: scheme.onSurface,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w700
+              : FontWeight.w500,
+        ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? scheme.onPrimaryContainer
+              : scheme.onSurface,
+        ),
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: scheme.primary,
+      linearTrackColor: scheme.surfaceContainerHighest,
+    ),
+    cardTheme: CardThemeData(
+      color: scheme.surfaceContainerLow,
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    textTheme: text,
     scaffoldBackgroundColor: scheme.surface,
     splashFactory: NoSplash.splashFactory,
     tooltipTheme: const TooltipThemeData(enableFeedback: false),
@@ -56,6 +87,19 @@ ThemeData sarcaLightTheme() => _theme(
     onTertiary: SarcaColors.vinho,
     surface: SarcaColors.cinzaClara,
     onSurface: SarcaColors.vinho,
+    onSurfaceVariant: SarcaColors.terra,
+    outline: const Color(0xFF8A6A5E),
+    outlineVariant: const Color(0xFFD9C0AF),
+    // Tons de areia (não salmão) para cartões, botões da grade e barras.
+    surfaceContainerLowest: const Color(0xFFFFF8F2),
+    surfaceContainerLow: const Color(0xFFF8E7D9),
+    surfaceContainer: const Color(0xFFF4E1D1),
+    surfaceContainerHigh: const Color(0xFFEFD9C6),
+    surfaceContainerHighest: const Color(0xFFE9D0BB),
+    primaryContainer: const Color(0xFFFFD9C2),
+    onPrimaryContainer: SarcaColors.vinho,
+    secondaryContainer: const Color(0xFFFFE3B0),
+    onSecondaryContainer: SarcaColors.vinho,
   ),
 );
 
@@ -72,5 +116,17 @@ ThemeData sarcaDarkTheme() => _theme(
     onTertiary: SarcaColors.vinho,
     surface: SarcaColors.vinho,
     onSurface: SarcaColors.cinzaClara,
+    onSurfaceVariant: const Color(0xFFE8CFC4),
+    outline: const Color(0xFFA88A80),
+    outlineVariant: const Color(0xFF5A3036),
+    surfaceContainerLowest: const Color(0xFF220A0E),
+    surfaceContainerLow: const Color(0xFF34161B),
+    surfaceContainer: const Color(0xFF3A1A20),
+    surfaceContainerHigh: const Color(0xFF452026),
+    surfaceContainerHighest: const Color(0xFF50272D),
+    primaryContainer: const Color(0xFF7A2E14),
+    onPrimaryContainer: SarcaColors.chama,
+    secondaryContainer: const Color(0xFF6B4A12),
+    onSecondaryContainer: SarcaColors.chama,
   ),
 );

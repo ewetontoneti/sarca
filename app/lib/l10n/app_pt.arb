@@ -193,5 +193,15 @@
   "highlightsTitle": "Destaques",
   "notesTitle": "Anotações",
   "favoritesTitle": "Favoritos",
-  "emptyMarks": "Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar."
+  "emptyMarks": "Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar.",
+  "groupLaw": "Lei",
+  "groupHistory": "Históricos",
+  "groupPoetry": "Poéticos",
+  "groupMajorProphets": "Profetas maiores",
+  "groupMinorProphets": "Profetas menores",
+  "groupGospels": "Evangelhos",
+  "groupActs": "Atos",
+  "groupPaul": "Cartas de Paulo",
+  "groupGeneral": "Cartas gerais",
+  "groupRevelation": "Apocalipse"
 }

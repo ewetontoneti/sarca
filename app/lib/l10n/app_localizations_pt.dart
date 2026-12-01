@@ -358,4 +358,34 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get emptyMarks =>
       'Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar.';
+
+  @override
+  String get groupLaw => 'Lei';
+
+  @override
+  String get groupHistory => 'Históricos';
+
+  @override
+  String get groupPoetry => 'Poéticos';
+
+  @override
+  String get groupMajorProphets => 'Profetas maiores';
+
+  @override
+  String get groupMinorProphets => 'Profetas menores';
+
+  @override
+  String get groupGospels => 'Evangelhos';
+
+  @override
+  String get groupActs => 'Atos';
+
+  @override
+  String get groupPaul => 'Cartas de Paulo';
+
+  @override
+  String get groupGeneral => 'Cartas gerais';
+
+  @override
+  String get groupRevelation => 'Apocalipse';
 }

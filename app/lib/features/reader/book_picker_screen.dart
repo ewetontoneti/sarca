@@ -30,36 +30,81 @@ class BookPickerScreen extends ConsumerWidget {
     void tap(Book b) => onBook != null
         ? onBook!(context, b)
         : context.go('/biblia/livros/${b.number}');
+    final groups = [
+      (l.groupLaw, 1, 5),
+      (l.groupHistory, 6, 17),
+      (l.groupPoetry, 18, 22),
+      (l.groupMajorProphets, 23, 27),
+      (l.groupMinorProphets, 28, 39),
+      (l.groupGospels, 40, 43),
+      (l.groupActs, 44, 44),
+      (l.groupPaul, 45, 57),
+      (l.groupGeneral, 58, 65),
+      (l.groupRevelation, 66, 66),
+    ];
+    Widget group(int g) {
+      final (name, first, last) = groups[g];
+      final books = kBooks.sublist(first - 1, last);
+      final tint = bookGroupTint(context, g % 5);
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(name, style: Theme.of(context).textTheme.titleSmall),
+            ),
+            PickerGrid(
+              labels: [for (final b in books) b.abbrev],
+              tooltips: [for (final b in books) b.name],
+              done: {
+                for (var i = 0; i < books.length; i++)
+                  if (done.contains(first - 1 + i)) i,
+              },
+              color: tint,
+              onTap: (i) => tap(books[i]),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(l.chooseBook)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _Section(l.oldTestament),
-          PickerGrid(
-            labels: [for (final b in kBooks.take(39)) b.abbrev],
-            tooltips: [for (final b in kBooks.take(39)) b.name],
-            done: {
-              for (final i in done)
-                if (i < 39) i,
-            },
-            onTap: (i) => tap(kBooks[i]),
-          ),
-          const SizedBox(height: 24),
+          for (var g = 0; g < 5; g++) group(g),
+          const SizedBox(height: 8),
           _Section(l.newTestament),
-          PickerGrid(
-            labels: [for (final b in kBooks.skip(39)) b.abbrev],
-            tooltips: [for (final b in kBooks.skip(39)) b.name],
-            done: {
-              for (final i in done)
-                if (i >= 39) i - 39,
-            },
-            onTap: (i) => tap(kBooks[39 + i]),
-          ),
+          for (var g = 5; g < groups.length; g++) group(g),
         ],
       ),
     );
   }
+}
+
+/// Tom de fundo de cada grupo de livros (5 tons que se repetem nos dois
+/// Testamentos). Todos mantêm o texto vinho com contraste alto.
+Color bookGroupTint(BuildContext context, int i) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  const light = [
+    Color(0xFFF3D3BC), // pêssego
+    Color(0xFFEEDDB2), // mel
+    Color(0xFFE4D6C3), // areia
+    Color(0xFFEFCDC6), // argila
+    Color(0xFFDCE0C8), // oliva clara
+  ];
+  const darkTints = [
+    Color(0xFF55291E),
+    Color(0xFF4D3A1A),
+    Color(0xFF443528),
+    Color(0xFF552A2E),
+    Color(0xFF3B4028),
+  ];
+  return (dark ? darkTints : light)[i];
 }
 
 class _Section extends StatelessWidget {
@@ -81,6 +126,7 @@ class PickerGrid extends StatelessWidget {
     required this.onTap,
     this.tooltips,
     this.done = const {},
+    this.color,
     this.minTile = 64,
   });
 
@@ -88,8 +134,11 @@ class PickerGrid extends StatelessWidget {
   final List<String>? tooltips;
   final void Function(int index) onTap;
 
-  /// Índices já lidos: ✓, fundo secondaryContainer e "lido" no TalkBack.
+  /// Índices já lidos: ✓, fundo na cor principal e "lido" no TalkBack.
   final Set<int> done;
+
+  /// Fundo dos botões não lidos (padrão: surfaceContainerHighest).
+  final Color? color;
   final double minTile;
 
   @override
@@ -112,12 +161,12 @@ class PickerGrid extends StatelessWidget {
             final isDone = done.contains(i);
             final textStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
-              color: isDone ? scheme.onSecondaryContainer : null,
+              color: isDone ? scheme.onPrimary : scheme.onSurface,
             );
             final tile = Material(
               color: isDone
-                  ? scheme.secondaryContainer
-                  : scheme.surfaceContainerHighest,
+                  ? scheme.primary
+                  : color ?? scheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
@@ -133,7 +182,7 @@ class PickerGrid extends StatelessWidget {
                         child: Icon(
                           Icons.check,
                           size: 16,
-                          color: scheme.onSecondaryContainer,
+                          color: scheme.onPrimary,
                         ),
                       ),
                   ],
