@@ -29,6 +29,8 @@ class VerseMarks {
 
 enum MarkKind { highlight, note, favorite }
 
+typedef PlanEnrollmentRow = ({String id, String planId, String startDay});
+
 class MarkEntry {
   const MarkEntry({
     required this.ref,
@@ -346,6 +348,142 @@ class UserDataRepository {
       .select(_db.activityDays)
       .watch()
       .map((rows) => {for (final r in rows) r.day});
+
+  // ---------- Devocional ----------
+
+  /// Marca o devocional da data [dayKey] ('AAAA-MM-DD') como lido.
+  Future<void> markDevotionalRead(String dayKey) => _db.transaction(() async {
+    final t = _db.devotionalReads;
+    final row = (await (_db.select(
+      t,
+    )..where((d) => d.dayKey.equals(dayKey))).get()).firstOrNull;
+    final now = _now;
+    if (row == null) {
+      await _db
+          .into(t)
+          .insert(
+            DevotionalReadsCompanion.insert(
+              id: _uuid.v4(),
+              dayKey: dayKey,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+    } else if (row.deletedAt != null) {
+      await (_db.update(t)..where((d) => d.id.equals(row.id))).write(
+        DevotionalReadsCompanion(
+          updatedAt: Value(now),
+          deletedAt: const Value(null),
+        ),
+      );
+    }
+  });
+
+  Stream<bool> watchDevotionalRead(String dayKey) =>
+      (_db.select(_db.devotionalReads)
+            ..where((d) => d.dayKey.equals(dayKey) & d.deletedAt.isNull()))
+          .watch()
+          .map((rows) => rows.isNotEmpty);
+
+  // ---------- Planos de leitura ----------
+
+  /// Começa o plano [planId] em [startDay]. Se já houver uma inscrição ativa
+  /// do mesmo plano, devolve o id dela.
+  Future<String> startPlan(String planId, String startDay) =>
+      _db.transaction(() async {
+        final t = _db.planEnrollments;
+        final active =
+            (await (_db.select(t)..where(
+                      (e) => e.planId.equals(planId) & e.deletedAt.isNull(),
+                    ))
+                    .get())
+                .firstOrNull;
+        if (active != null) return active.id;
+        final id = _uuid.v4();
+        final now = _now;
+        await _db
+            .into(t)
+            .insert(
+              PlanEnrollmentsCompanion.insert(
+                id: id,
+                planId: planId,
+                startDay: startDay,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+        return id;
+      });
+
+  /// Sai do plano (exclusão lógica; os capítulos lidos continuam lidos).
+  Future<void> leavePlan(String enrollmentId) async {
+    final now = _now;
+    await (_db.update(
+      _db.planEnrollments,
+    )..where((e) => e.id.equals(enrollmentId) & e.deletedAt.isNull())).write(
+      PlanEnrollmentsCompanion(updatedAt: Value(now), deletedAt: Value(now)),
+    );
+  }
+
+  /// Inscrições ativas, a mais recente primeiro.
+  Stream<List<PlanEnrollmentRow>> watchActiveEnrollments() =>
+      (_db.select(_db.planEnrollments)
+            ..where((e) => e.deletedAt.isNull())
+            ..orderBy([
+              (e) => OrderingTerm.desc(e.createdAt),
+              (e) => OrderingTerm.desc(e.startDay),
+            ]))
+          .watch()
+          .map(
+            (rows) => [
+              for (final r in rows)
+                (id: r.id, planId: r.planId, startDay: r.startDay),
+            ],
+          );
+
+  /// Marca ou desmarca o dia [day] da inscrição (idempotente).
+  Future<void> setPlanDayDone(String enrollmentId, int day, bool done) =>
+      _db.transaction(() async {
+        final t = _db.planDayCompletions;
+        final row =
+            (await (_db.select(t)..where(
+                      (c) =>
+                          c.enrollmentId.equals(enrollmentId) &
+                          c.day.equals(day),
+                    ))
+                    .get())
+                .firstOrNull;
+        final isDone = row != null && row.deletedAt == null;
+        if (isDone == done) return;
+        final now = _now;
+        if (row == null) {
+          await _db
+              .into(t)
+              .insert(
+                PlanDayCompletionsCompanion.insert(
+                  id: _uuid.v4(),
+                  enrollmentId: enrollmentId,
+                  day: day,
+                  createdAt: now,
+                  updatedAt: now,
+                ),
+              );
+        } else {
+          await (_db.update(t)..where((c) => c.id.equals(row.id))).write(
+            PlanDayCompletionsCompanion(
+              updatedAt: Value(now),
+              deletedAt: Value(done ? null : now),
+            ),
+          );
+        }
+      });
+
+  Stream<Set<int>> watchPlanDaysDone(String enrollmentId) =>
+      (_db.select(_db.planDayCompletions)..where(
+            (c) => c.enrollmentId.equals(enrollmentId) & c.deletedAt.isNull(),
+          ))
+          .watch()
+          .map((rows) => {for (final r in rows) r.day});
 
   // ---------- Conquistas ----------
 

@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -235,6 +236,112 @@ void main() {
         expect(await all(newDb.chapterReads, 'id'), expectedReads);
         expect(await all(newDb.activityDays, 'day'), expectedDays);
         expect(await all(newDb.achievements, 'code'), expectedAchievements);
+      },
+    );
+  });
+
+  test('v2 → v3 mantém todos os dados e cria as tabelas de planos', () async {
+    const app = 'biblia';
+    final hl = [
+      const v2.HighlightsData(
+        id: 'h1',
+        book: 43,
+        chapter: 3,
+        verse: 16,
+        color: 2,
+        createdAt: 1,
+        updatedAt: 5,
+        app: app,
+      ),
+    ];
+    final notes = [
+      const v2.NotesData(
+        id: 'n1',
+        book: 19,
+        chapter: 23,
+        verse: 1,
+        body: 'Meu pastor',
+        createdAt: 1,
+        updatedAt: 2,
+        app: app,
+      ),
+    ];
+    final favs = [
+      const v2.FavoritesData(
+        id: 'f1',
+        book: 45,
+        chapter: 8,
+        verse: 28,
+        createdAt: 1,
+        updatedAt: 9,
+        deletedAt: 9,
+        app: app,
+      ),
+    ];
+    final reads = [
+      const v2.ChapterReadsData(
+        id: 'c1',
+        book: 43,
+        chapter: 1,
+        createdAt: 1,
+        updatedAt: 1,
+        app: app,
+      ),
+    ];
+    final days = [
+      const v2.ActivityDaysData(
+        day: '2026-12-01',
+        kinds: 'chapter',
+        updatedAt: 1,
+        app: app,
+      ),
+    ];
+    final ach = [
+      const v2.AchievementsData(code: 'firstChapter', unlockedAt: 1, app: app),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: UserDatabase.new,
+      createItems: (batch, oldDb) {
+        batch.insertAll(oldDb.highlights, hl);
+        batch.insertAll(oldDb.notes, notes);
+        batch.insertAll(oldDb.favorites, favs);
+        batch.insertAll(oldDb.chapterReads, reads);
+        batch.insertAll(oldDb.activityDays, days);
+        batch.insertAll(oldDb.achievements, ach);
+      },
+      validateItems: (newDb) async {
+        expect(
+          (await newDb.select(newDb.highlights).get()).single.toJson(),
+          hl.single.toJson(),
+        );
+        expect(
+          (await newDb.select(newDb.notes).get()).single.toJson(),
+          notes.single.toJson(),
+        );
+        expect(
+          (await newDb.select(newDb.favorites).get()).single.toJson(),
+          favs.single.toJson(),
+        );
+        expect(
+          (await newDb.select(newDb.chapterReads).get()).single.toJson(),
+          reads.single.toJson(),
+        );
+        expect(
+          (await newDb.select(newDb.activityDays).get()).single.toJson(),
+          days.single.toJson(),
+        );
+        expect(
+          (await newDb.select(newDb.achievements).get()).single.toJson(),
+          ach.single.toJson(),
+        );
+        expect(await newDb.select(newDb.devotionalReads).get(), isEmpty);
+        expect(await newDb.select(newDb.planEnrollments).get(), isEmpty);
+        expect(await newDb.select(newDb.planDayCompletions).get(), isEmpty);
       },
     );
   });

@@ -114,6 +114,55 @@ class Achievements extends Table {
   Set<Column> get primaryKey => {code};
 }
 
+/// Devocional lido numa data local ('AAAA-MM-DD'): uma linha por data.
+@TableIndex(name: 'devotional_reads_day', columns: {#dayKey}, unique: true)
+class DevotionalReads extends Table {
+  TextColumn get id => text()();
+  TextColumn get dayKey => text()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  TextColumn get app => text().withDefault(const Constant('biblia'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Inscrição num plano de leitura. Sair do plano grava deleted_at; começar
+/// de novo cria outra inscrição (a antiga fica no histórico).
+@TableIndex(name: 'plan_enrollments_plan', columns: {#planId})
+class PlanEnrollments extends Table {
+  TextColumn get id => text()();
+  TextColumn get planId => text()();
+  TextColumn get startDay => text()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  TextColumn get app => text().withDefault(const Constant('biblia'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Dia de plano concluído: uma linha por (inscrição, dia).
+@TableIndex(
+  name: 'plan_day_completions_day',
+  columns: {#enrollmentId, #day},
+  unique: true,
+)
+class PlanDayCompletions extends Table {
+  TextColumn get id => text()();
+  TextColumn get enrollmentId => text()();
+  IntColumn get day => integer()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  TextColumn get app => text().withDefault(const Constant('biblia'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Highlights,
@@ -122,6 +171,9 @@ class Achievements extends Table {
     ChapterReads,
     ActivityDays,
     Achievements,
+    DevotionalReads,
+    PlanEnrollments,
+    PlanDayCompletions,
   ],
 )
 class UserDatabase extends _$UserDatabase {
@@ -138,7 +190,7 @@ class UserDatabase extends _$UserDatabase {
       UserDatabase(NativeDatabase.createInBackground(file));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   // Cada mudança de esquema: subir schemaVersion, rodar
   // `dart run drift_dev make-migrations` e escrever o passo abaixo. O teste
@@ -170,6 +222,15 @@ class UserDatabase extends _$UserDatabase {
         await m.create(schema.favoritesVerseUnique);
         await m.addColumn(schema.activityDays, schema.activityDays.app);
         await m.addColumn(schema.achievements, schema.achievements.app);
+      },
+      from2To3: (m, schema) async {
+        // Plano 3: devocional lido e planos de leitura (só tabelas novas).
+        await m.createTable(schema.devotionalReads);
+        await m.createTable(schema.planEnrollments);
+        await m.createTable(schema.planDayCompletions);
+        await m.create(schema.devotionalReadsDay);
+        await m.create(schema.planEnrollmentsPlan);
+        await m.create(schema.planDayCompletionsDay);
       },
     ),
   );

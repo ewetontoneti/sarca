@@ -2632,6 +2632,1321 @@ class AchievementsCompanion extends UpdateCompanion<Achievement> {
   }
 }
 
+class $DevotionalReadsTable extends DevotionalReads
+    with TableInfo<$DevotionalReadsTable, DevotionalRead> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DevotionalReadsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayKeyMeta = const VerificationMeta('dayKey');
+  @override
+  late final GeneratedColumn<String> dayKey = GeneratedColumn<String>(
+    'day_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _appMeta = const VerificationMeta('app');
+  @override
+  late final GeneratedColumn<String> app = GeneratedColumn<String>(
+    'app',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('biblia'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    dayKey,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    app,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'devotional_reads';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DevotionalRead> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('day_key')) {
+      context.handle(
+        _dayKeyMeta,
+        dayKey.isAcceptableOrUnknown(data['day_key']!, _dayKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayKeyMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('app')) {
+      context.handle(
+        _appMeta,
+        app.isAcceptableOrUnknown(data['app']!, _appMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DevotionalRead map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DevotionalRead(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      dayKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_key'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      app: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app'],
+      )!,
+    );
+  }
+
+  @override
+  $DevotionalReadsTable createAlias(String alias) {
+    return $DevotionalReadsTable(attachedDatabase, alias);
+  }
+}
+
+class DevotionalRead extends DataClass implements Insertable<DevotionalRead> {
+  final String id;
+  final String dayKey;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  final String app;
+  const DevotionalRead({
+    required this.id,
+    required this.dayKey,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.app,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['day_key'] = Variable<String>(dayKey);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['app'] = Variable<String>(app);
+    return map;
+  }
+
+  DevotionalReadsCompanion toCompanion(bool nullToAbsent) {
+    return DevotionalReadsCompanion(
+      id: Value(id),
+      dayKey: Value(dayKey),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      app: Value(app),
+    );
+  }
+
+  factory DevotionalRead.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DevotionalRead(
+      id: serializer.fromJson<String>(json['id']),
+      dayKey: serializer.fromJson<String>(json['dayKey']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      app: serializer.fromJson<String>(json['app']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'dayKey': serializer.toJson<String>(dayKey),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'app': serializer.toJson<String>(app),
+    };
+  }
+
+  DevotionalRead copyWith({
+    String? id,
+    String? dayKey,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? app,
+  }) => DevotionalRead(
+    id: id ?? this.id,
+    dayKey: dayKey ?? this.dayKey,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    app: app ?? this.app,
+  );
+  DevotionalRead copyWithCompanion(DevotionalReadsCompanion data) {
+    return DevotionalRead(
+      id: data.id.present ? data.id.value : this.id,
+      dayKey: data.dayKey.present ? data.dayKey.value : this.dayKey,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      app: data.app.present ? data.app.value : this.app,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DevotionalRead(')
+          ..write('id: $id, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, dayKey, createdAt, updatedAt, deletedAt, app);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DevotionalRead &&
+          other.id == this.id &&
+          other.dayKey == this.dayKey &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.app == this.app);
+}
+
+class DevotionalReadsCompanion extends UpdateCompanion<DevotionalRead> {
+  final Value<String> id;
+  final Value<String> dayKey;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> app;
+  final Value<int> rowid;
+  const DevotionalReadsCompanion({
+    this.id = const Value.absent(),
+    this.dayKey = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DevotionalReadsCompanion.insert({
+    required String id,
+    required String dayKey,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       dayKey = Value(dayKey),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<DevotionalRead> custom({
+    Expression<String>? id,
+    Expression<String>? dayKey,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? app,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (dayKey != null) 'day_key': dayKey,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (app != null) 'app': app,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DevotionalReadsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? dayKey,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? app,
+    Value<int>? rowid,
+  }) {
+    return DevotionalReadsCompanion(
+      id: id ?? this.id,
+      dayKey: dayKey ?? this.dayKey,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      app: app ?? this.app,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (dayKey.present) {
+      map['day_key'] = Variable<String>(dayKey.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (app.present) {
+      map['app'] = Variable<String>(app.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DevotionalReadsCompanion(')
+          ..write('id: $id, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanEnrollmentsTable extends PlanEnrollments
+    with TableInfo<$PlanEnrollmentsTable, PlanEnrollment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanEnrollmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<String> planId = GeneratedColumn<String>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDayMeta = const VerificationMeta(
+    'startDay',
+  );
+  @override
+  late final GeneratedColumn<String> startDay = GeneratedColumn<String>(
+    'start_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _appMeta = const VerificationMeta('app');
+  @override
+  late final GeneratedColumn<String> app = GeneratedColumn<String>(
+    'app',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('biblia'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    planId,
+    startDay,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    app,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_enrollments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanEnrollment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(
+        _planIdMeta,
+        planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('start_day')) {
+      context.handle(
+        _startDayMeta,
+        startDay.isAcceptableOrUnknown(data['start_day']!, _startDayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDayMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('app')) {
+      context.handle(
+        _appMeta,
+        app.isAcceptableOrUnknown(data['app']!, _appMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanEnrollment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanEnrollment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      startDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_day'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      app: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanEnrollmentsTable createAlias(String alias) {
+    return $PlanEnrollmentsTable(attachedDatabase, alias);
+  }
+}
+
+class PlanEnrollment extends DataClass implements Insertable<PlanEnrollment> {
+  final String id;
+  final String planId;
+  final String startDay;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  final String app;
+  const PlanEnrollment({
+    required this.id,
+    required this.planId,
+    required this.startDay,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.app,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['plan_id'] = Variable<String>(planId);
+    map['start_day'] = Variable<String>(startDay);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['app'] = Variable<String>(app);
+    return map;
+  }
+
+  PlanEnrollmentsCompanion toCompanion(bool nullToAbsent) {
+    return PlanEnrollmentsCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      startDay: Value(startDay),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      app: Value(app),
+    );
+  }
+
+  factory PlanEnrollment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanEnrollment(
+      id: serializer.fromJson<String>(json['id']),
+      planId: serializer.fromJson<String>(json['planId']),
+      startDay: serializer.fromJson<String>(json['startDay']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      app: serializer.fromJson<String>(json['app']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'planId': serializer.toJson<String>(planId),
+      'startDay': serializer.toJson<String>(startDay),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'app': serializer.toJson<String>(app),
+    };
+  }
+
+  PlanEnrollment copyWith({
+    String? id,
+    String? planId,
+    String? startDay,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? app,
+  }) => PlanEnrollment(
+    id: id ?? this.id,
+    planId: planId ?? this.planId,
+    startDay: startDay ?? this.startDay,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    app: app ?? this.app,
+  );
+  PlanEnrollment copyWithCompanion(PlanEnrollmentsCompanion data) {
+    return PlanEnrollment(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      startDay: data.startDay.present ? data.startDay.value : this.startDay,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      app: data.app.present ? data.app.value : this.app,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEnrollment(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('startDay: $startDay, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, planId, startDay, createdAt, updatedAt, deletedAt, app);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanEnrollment &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.startDay == this.startDay &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.app == this.app);
+}
+
+class PlanEnrollmentsCompanion extends UpdateCompanion<PlanEnrollment> {
+  final Value<String> id;
+  final Value<String> planId;
+  final Value<String> startDay;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> app;
+  final Value<int> rowid;
+  const PlanEnrollmentsCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.startDay = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanEnrollmentsCompanion.insert({
+    required String id,
+    required String planId,
+    required String startDay,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       planId = Value(planId),
+       startDay = Value(startDay),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PlanEnrollment> custom({
+    Expression<String>? id,
+    Expression<String>? planId,
+    Expression<String>? startDay,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? app,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (startDay != null) 'start_day': startDay,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (app != null) 'app': app,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanEnrollmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? planId,
+    Value<String>? startDay,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? app,
+    Value<int>? rowid,
+  }) {
+    return PlanEnrollmentsCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      startDay: startDay ?? this.startDay,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      app: app ?? this.app,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<String>(planId.value);
+    }
+    if (startDay.present) {
+      map['start_day'] = Variable<String>(startDay.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (app.present) {
+      map['app'] = Variable<String>(app.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEnrollmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('startDay: $startDay, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanDayCompletionsTable extends PlanDayCompletions
+    with TableInfo<$PlanDayCompletionsTable, PlanDayCompletion> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanDayCompletionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _enrollmentIdMeta = const VerificationMeta(
+    'enrollmentId',
+  );
+  @override
+  late final GeneratedColumn<String> enrollmentId = GeneratedColumn<String>(
+    'enrollment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<int> day = GeneratedColumn<int>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _appMeta = const VerificationMeta('app');
+  @override
+  late final GeneratedColumn<String> app = GeneratedColumn<String>(
+    'app',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('biblia'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    enrollmentId,
+    day,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    app,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_day_completions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanDayCompletion> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('enrollment_id')) {
+      context.handle(
+        _enrollmentIdMeta,
+        enrollmentId.isAcceptableOrUnknown(
+          data['enrollment_id']!,
+          _enrollmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_enrollmentIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('app')) {
+      context.handle(
+        _appMeta,
+        app.isAcceptableOrUnknown(data['app']!, _appMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanDayCompletion map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanDayCompletion(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      enrollmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}enrollment_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}day'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      app: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanDayCompletionsTable createAlias(String alias) {
+    return $PlanDayCompletionsTable(attachedDatabase, alias);
+  }
+}
+
+class PlanDayCompletion extends DataClass
+    implements Insertable<PlanDayCompletion> {
+  final String id;
+  final String enrollmentId;
+  final int day;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  final String app;
+  const PlanDayCompletion({
+    required this.id,
+    required this.enrollmentId,
+    required this.day,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.app,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['enrollment_id'] = Variable<String>(enrollmentId);
+    map['day'] = Variable<int>(day);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['app'] = Variable<String>(app);
+    return map;
+  }
+
+  PlanDayCompletionsCompanion toCompanion(bool nullToAbsent) {
+    return PlanDayCompletionsCompanion(
+      id: Value(id),
+      enrollmentId: Value(enrollmentId),
+      day: Value(day),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      app: Value(app),
+    );
+  }
+
+  factory PlanDayCompletion.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanDayCompletion(
+      id: serializer.fromJson<String>(json['id']),
+      enrollmentId: serializer.fromJson<String>(json['enrollmentId']),
+      day: serializer.fromJson<int>(json['day']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      app: serializer.fromJson<String>(json['app']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'enrollmentId': serializer.toJson<String>(enrollmentId),
+      'day': serializer.toJson<int>(day),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'app': serializer.toJson<String>(app),
+    };
+  }
+
+  PlanDayCompletion copyWith({
+    String? id,
+    String? enrollmentId,
+    int? day,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? app,
+  }) => PlanDayCompletion(
+    id: id ?? this.id,
+    enrollmentId: enrollmentId ?? this.enrollmentId,
+    day: day ?? this.day,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    app: app ?? this.app,
+  );
+  PlanDayCompletion copyWithCompanion(PlanDayCompletionsCompanion data) {
+    return PlanDayCompletion(
+      id: data.id.present ? data.id.value : this.id,
+      enrollmentId: data.enrollmentId.present
+          ? data.enrollmentId.value
+          : this.enrollmentId,
+      day: data.day.present ? data.day.value : this.day,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      app: data.app.present ? data.app.value : this.app,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanDayCompletion(')
+          ..write('id: $id, ')
+          ..write('enrollmentId: $enrollmentId, ')
+          ..write('day: $day, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, enrollmentId, day, createdAt, updatedAt, deletedAt, app);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanDayCompletion &&
+          other.id == this.id &&
+          other.enrollmentId == this.enrollmentId &&
+          other.day == this.day &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.app == this.app);
+}
+
+class PlanDayCompletionsCompanion extends UpdateCompanion<PlanDayCompletion> {
+  final Value<String> id;
+  final Value<String> enrollmentId;
+  final Value<int> day;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> app;
+  final Value<int> rowid;
+  const PlanDayCompletionsCompanion({
+    this.id = const Value.absent(),
+    this.enrollmentId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanDayCompletionsCompanion.insert({
+    required String id,
+    required String enrollmentId,
+    required int day,
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.app = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       enrollmentId = Value(enrollmentId),
+       day = Value(day),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PlanDayCompletion> custom({
+    Expression<String>? id,
+    Expression<String>? enrollmentId,
+    Expression<int>? day,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? app,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (enrollmentId != null) 'enrollment_id': enrollmentId,
+      if (day != null) 'day': day,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (app != null) 'app': app,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanDayCompletionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? enrollmentId,
+    Value<int>? day,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? app,
+    Value<int>? rowid,
+  }) {
+    return PlanDayCompletionsCompanion(
+      id: id ?? this.id,
+      enrollmentId: enrollmentId ?? this.enrollmentId,
+      day: day ?? this.day,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      app: app ?? this.app,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (enrollmentId.present) {
+      map['enrollment_id'] = Variable<String>(enrollmentId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<int>(day.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (app.present) {
+      map['app'] = Variable<String>(app.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanDayCompletionsCompanion(')
+          ..write('id: $id, ')
+          ..write('enrollmentId: $enrollmentId, ')
+          ..write('day: $day, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('app: $app, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$UserDatabase extends GeneratedDatabase {
   _$UserDatabase(QueryExecutor e) : super(e);
   $UserDatabaseManager get managers => $UserDatabaseManager(this);
@@ -2641,6 +3956,14 @@ abstract class _$UserDatabase extends GeneratedDatabase {
   late final $ChapterReadsTable chapterReads = $ChapterReadsTable(this);
   late final $ActivityDaysTable activityDays = $ActivityDaysTable(this);
   late final $AchievementsTable achievements = $AchievementsTable(this);
+  late final $DevotionalReadsTable devotionalReads = $DevotionalReadsTable(
+    this,
+  );
+  late final $PlanEnrollmentsTable planEnrollments = $PlanEnrollmentsTable(
+    this,
+  );
+  late final $PlanDayCompletionsTable planDayCompletions =
+      $PlanDayCompletionsTable(this);
   late final Index highlightsChapter = Index(
     'highlights_chapter',
     'CREATE INDEX highlights_chapter ON highlights (book, chapter)',
@@ -2669,6 +3992,18 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     'chapter_reads_chapter',
     'CREATE UNIQUE INDEX chapter_reads_chapter ON chapter_reads (book, chapter)',
   );
+  late final Index devotionalReadsDay = Index(
+    'devotional_reads_day',
+    'CREATE UNIQUE INDEX devotional_reads_day ON devotional_reads (day_key)',
+  );
+  late final Index planEnrollmentsPlan = Index(
+    'plan_enrollments_plan',
+    'CREATE INDEX plan_enrollments_plan ON plan_enrollments (plan_id)',
+  );
+  late final Index planDayCompletionsDay = Index(
+    'plan_day_completions_day',
+    'CREATE UNIQUE INDEX plan_day_completions_day ON plan_day_completions (enrollment_id, day)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2680,6 +4015,9 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     chapterReads,
     activityDays,
     achievements,
+    devotionalReads,
+    planEnrollments,
+    planDayCompletions,
     highlightsChapter,
     highlightsVerseUnique,
     notesChapter,
@@ -2687,6 +4025,9 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     favoritesChapter,
     favoritesVerseUnique,
     chapterReadsChapter,
+    devotionalReadsDay,
+    planEnrollmentsPlan,
+    planDayCompletionsDay,
   ];
 }
 
@@ -4120,6 +5461,757 @@ typedef $$AchievementsTableProcessedTableManager =
       Achievement,
       PrefetchHooks Function()
     >;
+typedef $$DevotionalReadsTableCreateCompanionBuilder =
+    DevotionalReadsCompanion Function({
+      required String id,
+      required String dayKey,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+typedef $$DevotionalReadsTableUpdateCompanionBuilder =
+    DevotionalReadsCompanion Function({
+      Value<String> id,
+      Value<String> dayKey,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+
+class $$DevotionalReadsTableFilterComposer
+    extends Composer<_$UserDatabase, $DevotionalReadsTable> {
+  $$DevotionalReadsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dayKey => $composableBuilder(
+    column: $table.dayKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DevotionalReadsTableOrderingComposer
+    extends Composer<_$UserDatabase, $DevotionalReadsTable> {
+  $$DevotionalReadsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dayKey => $composableBuilder(
+    column: $table.dayKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DevotionalReadsTableAnnotationComposer
+    extends Composer<_$UserDatabase, $DevotionalReadsTable> {
+  $$DevotionalReadsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dayKey =>
+      $composableBuilder(column: $table.dayKey, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get app =>
+      $composableBuilder(column: $table.app, builder: (column) => column);
+}
+
+class $$DevotionalReadsTableTableManager
+    extends
+        RootTableManager<
+          _$UserDatabase,
+          $DevotionalReadsTable,
+          DevotionalRead,
+          $$DevotionalReadsTableFilterComposer,
+          $$DevotionalReadsTableOrderingComposer,
+          $$DevotionalReadsTableAnnotationComposer,
+          $$DevotionalReadsTableCreateCompanionBuilder,
+          $$DevotionalReadsTableUpdateCompanionBuilder,
+          (
+            DevotionalRead,
+            BaseReferences<
+              _$UserDatabase,
+              $DevotionalReadsTable,
+              DevotionalRead
+            >,
+          ),
+          DevotionalRead,
+          PrefetchHooks Function()
+        > {
+  $$DevotionalReadsTableTableManager(
+    _$UserDatabase db,
+    $DevotionalReadsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DevotionalReadsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DevotionalReadsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DevotionalReadsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> dayKey = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DevotionalReadsCompanion(
+                id: id,
+                dayKey: dayKey,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String dayKey,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DevotionalReadsCompanion.insert(
+                id: id,
+                dayKey: dayKey,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DevotionalReadsTable, DevotionalRead>(table),
+                  BaseReferences<
+                    _$UserDatabase,
+                    $DevotionalReadsTable,
+                    DevotionalRead
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DevotionalReadsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UserDatabase,
+      $DevotionalReadsTable,
+      DevotionalRead,
+      $$DevotionalReadsTableFilterComposer,
+      $$DevotionalReadsTableOrderingComposer,
+      $$DevotionalReadsTableAnnotationComposer,
+      $$DevotionalReadsTableCreateCompanionBuilder,
+      $$DevotionalReadsTableUpdateCompanionBuilder,
+      (
+        DevotionalRead,
+        BaseReferences<_$UserDatabase, $DevotionalReadsTable, DevotionalRead>,
+      ),
+      DevotionalRead,
+      PrefetchHooks Function()
+    >;
+typedef $$PlanEnrollmentsTableCreateCompanionBuilder =
+    PlanEnrollmentsCompanion Function({
+      required String id,
+      required String planId,
+      required String startDay,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+typedef $$PlanEnrollmentsTableUpdateCompanionBuilder =
+    PlanEnrollmentsCompanion Function({
+      Value<String> id,
+      Value<String> planId,
+      Value<String> startDay,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+
+class $$PlanEnrollmentsTableFilterComposer
+    extends Composer<_$UserDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanEnrollmentsTableOrderingComposer
+    extends Composer<_$UserDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanEnrollmentsTableAnnotationComposer
+    extends Composer<_$UserDatabase, $PlanEnrollmentsTable> {
+  $$PlanEnrollmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get planId =>
+      $composableBuilder(column: $table.planId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDay =>
+      $composableBuilder(column: $table.startDay, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get app =>
+      $composableBuilder(column: $table.app, builder: (column) => column);
+}
+
+class $$PlanEnrollmentsTableTableManager
+    extends
+        RootTableManager<
+          _$UserDatabase,
+          $PlanEnrollmentsTable,
+          PlanEnrollment,
+          $$PlanEnrollmentsTableFilterComposer,
+          $$PlanEnrollmentsTableOrderingComposer,
+          $$PlanEnrollmentsTableAnnotationComposer,
+          $$PlanEnrollmentsTableCreateCompanionBuilder,
+          $$PlanEnrollmentsTableUpdateCompanionBuilder,
+          (
+            PlanEnrollment,
+            BaseReferences<
+              _$UserDatabase,
+              $PlanEnrollmentsTable,
+              PlanEnrollment
+            >,
+          ),
+          PlanEnrollment,
+          PrefetchHooks Function()
+        > {
+  $$PlanEnrollmentsTableTableManager(
+    _$UserDatabase db,
+    $PlanEnrollmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanEnrollmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanEnrollmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanEnrollmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> planId = const Value.absent(),
+                Value<String> startDay = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanEnrollmentsCompanion(
+                id: id,
+                planId: planId,
+                startDay: startDay,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String planId,
+                required String startDay,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanEnrollmentsCompanion.insert(
+                id: id,
+                planId: planId,
+                startDay: startDay,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlanEnrollmentsTable, PlanEnrollment>(table),
+                  BaseReferences<
+                    _$UserDatabase,
+                    $PlanEnrollmentsTable,
+                    PlanEnrollment
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanEnrollmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UserDatabase,
+      $PlanEnrollmentsTable,
+      PlanEnrollment,
+      $$PlanEnrollmentsTableFilterComposer,
+      $$PlanEnrollmentsTableOrderingComposer,
+      $$PlanEnrollmentsTableAnnotationComposer,
+      $$PlanEnrollmentsTableCreateCompanionBuilder,
+      $$PlanEnrollmentsTableUpdateCompanionBuilder,
+      (
+        PlanEnrollment,
+        BaseReferences<_$UserDatabase, $PlanEnrollmentsTable, PlanEnrollment>,
+      ),
+      PlanEnrollment,
+      PrefetchHooks Function()
+    >;
+typedef $$PlanDayCompletionsTableCreateCompanionBuilder =
+    PlanDayCompletionsCompanion Function({
+      required String id,
+      required String enrollmentId,
+      required int day,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+typedef $$PlanDayCompletionsTableUpdateCompanionBuilder =
+    PlanDayCompletionsCompanion Function({
+      Value<String> id,
+      Value<String> enrollmentId,
+      Value<int> day,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<String> app,
+      Value<int> rowid,
+    });
+
+class $$PlanDayCompletionsTableFilterComposer
+    extends Composer<_$UserDatabase, $PlanDayCompletionsTable> {
+  $$PlanDayCompletionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get enrollmentId => $composableBuilder(
+    column: $table.enrollmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanDayCompletionsTableOrderingComposer
+    extends Composer<_$UserDatabase, $PlanDayCompletionsTable> {
+  $$PlanDayCompletionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get enrollmentId => $composableBuilder(
+    column: $table.enrollmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanDayCompletionsTableAnnotationComposer
+    extends Composer<_$UserDatabase, $PlanDayCompletionsTable> {
+  $$PlanDayCompletionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get enrollmentId => $composableBuilder(
+    column: $table.enrollmentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get app =>
+      $composableBuilder(column: $table.app, builder: (column) => column);
+}
+
+class $$PlanDayCompletionsTableTableManager
+    extends
+        RootTableManager<
+          _$UserDatabase,
+          $PlanDayCompletionsTable,
+          PlanDayCompletion,
+          $$PlanDayCompletionsTableFilterComposer,
+          $$PlanDayCompletionsTableOrderingComposer,
+          $$PlanDayCompletionsTableAnnotationComposer,
+          $$PlanDayCompletionsTableCreateCompanionBuilder,
+          $$PlanDayCompletionsTableUpdateCompanionBuilder,
+          (
+            PlanDayCompletion,
+            BaseReferences<
+              _$UserDatabase,
+              $PlanDayCompletionsTable,
+              PlanDayCompletion
+            >,
+          ),
+          PlanDayCompletion,
+          PrefetchHooks Function()
+        > {
+  $$PlanDayCompletionsTableTableManager(
+    _$UserDatabase db,
+    $PlanDayCompletionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanDayCompletionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanDayCompletionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanDayCompletionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> enrollmentId = const Value.absent(),
+                Value<int> day = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanDayCompletionsCompanion(
+                id: id,
+                enrollmentId: enrollmentId,
+                day: day,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String enrollmentId,
+                required int day,
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanDayCompletionsCompanion.insert(
+                id: id,
+                enrollmentId: enrollmentId,
+                day: day,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                app: app,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlanDayCompletionsTable, PlanDayCompletion>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$UserDatabase,
+                    $PlanDayCompletionsTable,
+                    PlanDayCompletion
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanDayCompletionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UserDatabase,
+      $PlanDayCompletionsTable,
+      PlanDayCompletion,
+      $$PlanDayCompletionsTableFilterComposer,
+      $$PlanDayCompletionsTableOrderingComposer,
+      $$PlanDayCompletionsTableAnnotationComposer,
+      $$PlanDayCompletionsTableCreateCompanionBuilder,
+      $$PlanDayCompletionsTableUpdateCompanionBuilder,
+      (
+        PlanDayCompletion,
+        BaseReferences<
+          _$UserDatabase,
+          $PlanDayCompletionsTable,
+          PlanDayCompletion
+        >,
+      ),
+      PlanDayCompletion,
+      PrefetchHooks Function()
+    >;
 
 class $UserDatabaseManager {
   final _$UserDatabase _db;
@@ -4136,4 +6228,10 @@ class $UserDatabaseManager {
       $$ActivityDaysTableTableManager(_db, _db.activityDays);
   $$AchievementsTableTableManager get achievements =>
       $$AchievementsTableTableManager(_db, _db.achievements);
+  $$DevotionalReadsTableTableManager get devotionalReads =>
+      $$DevotionalReadsTableTableManager(_db, _db.devotionalReads);
+  $$PlanEnrollmentsTableTableManager get planEnrollments =>
+      $$PlanEnrollmentsTableTableManager(_db, _db.planEnrollments);
+  $$PlanDayCompletionsTableTableManager get planDayCompletions =>
+      $$PlanDayCompletionsTableTableManager(_db, _db.planDayCompletions);
 }

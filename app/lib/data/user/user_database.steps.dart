@@ -376,8 +376,329 @@ i1.GeneratedColumn<int> _column_13(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL',
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    highlights,
+    notes,
+    favorites,
+    chapterReads,
+    activityDays,
+    achievements,
+    devotionalReads,
+    planEnrollments,
+    planDayCompletions,
+    highlightsChapter,
+    highlightsVerseUnique,
+    notesChapter,
+    notesVerseUnique,
+    favoritesChapter,
+    favoritesVerseUnique,
+    chapterReadsChapter,
+    devotionalReadsDay,
+    planEnrollmentsPlan,
+    planDayCompletionsDay,
+  ];
+  late final Shape0 highlights = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'highlights',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 notes = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_9,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 favorites = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'favorites',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 chapterReads = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'chapter_reads',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 activityDays = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'activity_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(day)'],
+      columns: [_column_10, _column_11, _column_6, _column_8],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 achievements = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'achievements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(code)'],
+      columns: [_column_12, _column_13, _column_8],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 devotionalReads = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'devotional_reads',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_14,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 planEnrollments = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'plan_enrollments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_15,
+        _column_16,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 planDayCompletions = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'plan_day_completions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_17,
+        _column_18,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index highlightsChapter = i1.Index(
+    'highlights_chapter',
+    'CREATE INDEX highlights_chapter ON highlights (book, chapter)',
+  );
+  final i1.Index highlightsVerseUnique = i1.Index(
+    'highlights_verse_unique',
+    'CREATE UNIQUE INDEX highlights_verse_unique ON highlights (book, chapter, verse)',
+  );
+  final i1.Index notesChapter = i1.Index(
+    'notes_chapter',
+    'CREATE INDEX notes_chapter ON notes (book, chapter)',
+  );
+  final i1.Index notesVerseUnique = i1.Index(
+    'notes_verse_unique',
+    'CREATE UNIQUE INDEX notes_verse_unique ON notes (book, chapter, verse)',
+  );
+  final i1.Index favoritesChapter = i1.Index(
+    'favorites_chapter',
+    'CREATE INDEX favorites_chapter ON favorites (book, chapter)',
+  );
+  final i1.Index favoritesVerseUnique = i1.Index(
+    'favorites_verse_unique',
+    'CREATE UNIQUE INDEX favorites_verse_unique ON favorites (book, chapter, verse)',
+  );
+  final i1.Index chapterReadsChapter = i1.Index(
+    'chapter_reads_chapter',
+    'CREATE UNIQUE INDEX chapter_reads_chapter ON chapter_reads (book, chapter)',
+  );
+  final i1.Index devotionalReadsDay = i1.Index(
+    'devotional_reads_day',
+    'CREATE UNIQUE INDEX devotional_reads_day ON devotional_reads (day_key)',
+  );
+  final i1.Index planEnrollmentsPlan = i1.Index(
+    'plan_enrollments_plan',
+    'CREATE INDEX plan_enrollments_plan ON plan_enrollments (plan_id)',
+  );
+  final i1.Index planDayCompletionsDay = i1.Index(
+    'plan_day_completions_day',
+    'CREATE UNIQUE INDEX plan_day_completions_day ON plan_day_completions (enrollment_id, day)',
+  );
+}
+
+class Shape6 extends i0.VersionedTable {
+  Shape6({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get dayKey =>
+      columnsByName['day_key']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get app =>
+      columnsByName['app']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_14(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'day_key',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape7 extends i0.VersionedTable {
+  Shape7({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get planId =>
+      columnsByName['plan_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get startDay =>
+      columnsByName['start_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get app =>
+      columnsByName['app']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_15(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'plan_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_16(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'start_day',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape8 extends i0.VersionedTable {
+  Shape8({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get enrollmentId =>
+      columnsByName['enrollment_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get day =>
+      columnsByName['day']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get app =>
+      columnsByName['app']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_17(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'enrollment_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_18(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'day',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -386,6 +707,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -394,6 +720,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(from1To2: from1To2, from2To3: from2To3),
 );
