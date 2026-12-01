@@ -112,15 +112,18 @@ VerseText markedVerseText({
   VerseTapCallback? onVerseTap,
   String semanticsPrefix = '',
 }) {
-  final color = marks?.colors[verse.verse];
+  // Um bloco combinado (18-19) mostra a marca de qualquer versículo dele:
+  // a outra tradução pode ter os versículos separados.
+  final range = [for (var v = verse.verse; v <= verse.verseEnd; v++) v];
+  final color = range.map((v) => marks?.colors[v]).nonNulls.firstOrNull;
   return VerseText(
     verse: verse,
     fontSize: fontSize,
     background: background,
     semanticsPrefix: semanticsPrefix,
     highlightColor: color == null ? null : highlightFill(color, background),
-    hasNote: marks?.notes.contains(verse.verse) ?? false,
-    isFavorite: marks?.favorites.contains(verse.verse) ?? false,
+    hasNote: range.any((v) => marks?.notes.contains(v) ?? false),
+    isFavorite: range.any((v) => marks?.favorites.contains(v) ?? false),
     onTap: onVerseTap == null ? null : () => onVerseTap(verse),
   );
 }

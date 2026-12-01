@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/clock.dart';
-import '../../core/progress/day_key.dart';
+import '../../core/current_day.dart';
 import '../../core/progress/reading_progress.dart';
 import '../../core/progress/streak.dart';
 import '../../data/user/user_data_repository.dart';
@@ -19,10 +19,11 @@ final activeDaysProvider = StreamProvider<Set<String>>((ref) async* {
   yield* repo.watchActiveDays();
 });
 
-/// Sequência de hoje (recalculada a cada mudança nos dias de atividade).
+/// Sequência de hoje: recalculada quando os dias de atividade mudam e
+/// quando o dia vira (meia-noite ou volta do segundo plano).
 final streakProvider = FutureProvider<StreakInfo>((ref) async {
   final days = await ref.watch(activeDaysProvider.future);
-  return computeStreak(days, dayKey(ref.watch(clockProvider).now()));
+  return computeStreak(days, ref.watch(currentDayProvider));
 });
 
 /// Índices globais (0..1188) dos capítulos lidos.

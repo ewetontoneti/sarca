@@ -37,14 +37,20 @@ StreakInfo computeStreak(Set<String> activeDayKeys, String todayKey) {
   final todayDone = active.contains(today);
 
   // Sequência atual: anda para trás a partir de hoje (ou de ontem).
+  // Uma graça só conta como usada se salvou algo: precisa haver um dia
+  // com leitura antes dela. Até lá fica "pendente".
   var current = 0;
   final graceWeeks = <DateTime>{};
+  final pending = <DateTime>{};
   var d = todayDone ? today : today.subtract(_day);
   while (!d.isBefore(earliest)) {
+    final week = weekStart(d);
     if (active.contains(d)) {
       current++;
-    } else if (graceWeeks.add(weekStart(d))) {
-      // dia coberto pela graça da semana
+      graceWeeks.addAll(pending);
+      pending.clear();
+    } else if (!graceWeeks.contains(week) && pending.add(week)) {
+      // dia coberto pela graça da semana (se houver leitura antes)
     } else {
       break;
     }

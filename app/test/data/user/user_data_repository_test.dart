@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/core/bible/chapter_nav.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
@@ -126,4 +127,41 @@ void main() {
       expect(await repo.watchMarks(MarkKind.highlight).first, isEmpty);
     },
   );
+
+  test('toques rápidos ao mesmo tempo não duplicam nem quebram', () async {
+    await Future.wait([
+      repo.setHighlight(jo316, 1),
+      repo.setHighlight(jo316, 2),
+      repo.toggleFavorite(jo316),
+      repo.toggleFavorite(jo317),
+      repo.saveNote(jo316, 'a'),
+      repo.saveNote(jo316, 'b'),
+      repo.setChapterRead(43, 3, true),
+      repo.setChapterRead(43, 3, true),
+      repo.addActivity('2026-12-01', 'chapter'),
+      repo.addActivity('2026-12-01', 'devotional'),
+    ]);
+    expect(await db.select(db.highlights).get(), hasLength(1));
+    expect(await db.select(db.favorites).get(), hasLength(2));
+    expect(await db.select(db.notes).get(), hasLength(1));
+    expect(await db.select(db.chapterReads).get(), hasLength(1));
+    final day = (await db.select(db.activityDays).get()).single;
+    expect(day.kinds.split(',').toSet(), {'chapter', 'devotional'});
+    // Depois disso o versículo continua editável.
+    await repo.removeHighlight(jo316);
+    await repo.toggleFavorite(jo316);
+    await repo.saveNote(jo316, '');
+    final marks = await repo.watchChapterMarks(43, 3).first;
+    expect(marks.colors, isEmpty);
+    expect(marks.notes, isEmpty);
+    expect(marks.favorites, {17});
+  });
+
+  test('anotação longa com emoji é cortada sem quebrar caractere', () async {
+    final text = '${'a' * 1999}🙏🙏';
+    await repo.saveNote(jo316, text);
+    final body = (await repo.noteFor(jo316))!;
+    expect(body.characters.length, kMaxNoteLength);
+    expect(body.endsWith('🙏'), isTrue);
+  });
 }

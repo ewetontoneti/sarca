@@ -38,6 +38,8 @@ class _ChapterDoneFooterState extends ConsumerState<ChapterDoneFooter> {
           );
         }
       }
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.saveError)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

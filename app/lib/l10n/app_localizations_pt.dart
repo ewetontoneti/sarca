@@ -394,4 +394,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backToReading => 'Voltar à leitura';
+
+  @override
+  String get discardNoteTitle => 'Descartar a anotação?';
+
+  @override
+  String get discardNoteBody => 'O texto que você escreveu será perdido.';
+
+  @override
+  String get keepEditing => 'Continuar editando';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get saveError => 'Não foi possível salvar. Tente de novo.';
 }

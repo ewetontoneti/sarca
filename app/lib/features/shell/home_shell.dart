@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../reader/reader_providers.dart';
 
 /// Casca com a barra inferior: Hoje · Bíblia · Planos · Eu.
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerWidget {
   const HomeShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onDestinationSelected: (i) {
+          // Trocar de aba encerra o "voltar para a lista/busca" do leitor.
+          ref.read(readerReturnProvider.notifier).clear();
+          shell.goBranch(i, initialLocation: i == shell.currentIndex);
+        },
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.wb_sunny_outlined),

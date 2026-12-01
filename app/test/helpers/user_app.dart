@@ -17,10 +17,11 @@ Future<UserDatabase> pumpUserApp(
   WidgetTester t, {
   Map<String, Object> prefs = const {},
   Future<void> Function(UserDataRepository repo)? seed,
+  FixedClock? clock,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
-  final clock = FixedClock(kTestNow);
+  clock ??= FixedClock(kTestNow);
   if (seed != null) await seed(UserDataRepository(db, clock));
   await t.pumpWidget(
     ProviderScope(

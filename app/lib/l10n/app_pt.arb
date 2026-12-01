@@ -205,5 +205,10 @@
   "groupGeneral": "Cartas gerais",
   "groupRevelation": "Apocalipse",
   "back": "Voltar",
-  "backToReading": "Voltar à leitura"
+  "backToReading": "Voltar à leitura",
+  "discardNoteTitle": "Descartar a anotação?",
+  "discardNoteBody": "O texto que você escreveu será perdido.",
+  "keepEditing": "Continuar editando",
+  "discard": "Descartar",
+  "saveError": "Não foi possível salvar. Tente de novo."
 }

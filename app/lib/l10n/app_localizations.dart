@@ -771,6 +771,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Voltar à leitura'**
   String get backToReading;
+
+  /// No description provided for @discardNoteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descartar a anotação?'**
+  String get discardNoteTitle;
+
+  /// No description provided for @discardNoteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O texto que você escreveu será perdido.'**
+  String get discardNoteBody;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar editando'**
+  String get keepEditing;
+
+  /// No description provided for @discard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descartar'**
+  String get discard;
+
+  /// No description provided for @saveError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar. Tente de novo.'**
+  String get saveError;
 }
 
 class _AppLocalizationsDelegate

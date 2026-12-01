@@ -39,6 +39,13 @@ void main() {
       final s = computeStreak({'2026-12-09'}, today);
       expect((s.current, s.todayDone), (1, false));
     });
+    test('graça que não salvou nada não aparece como usada', () {
+      // Hoje é quinta 10/12; terça 8 e quarta 9 sem leitura; a última leitura
+      // antes foi na semana passada. A graça cobriria a quarta, mas a terça
+      // quebra a sequência: nada foi salvo.
+      final s = computeStreak({'2026-12-01', '2026-12-10'}, today);
+      expect((s.current, s.graceUsedThisWeek), (1, false));
+    });
     test('1 falta na semana é coberta e não soma', () {
       final s = computeStreak({'2026-12-08', '2026-12-10'}, today);
       expect((s.current, s.graceUsedThisWeek), (2, true));

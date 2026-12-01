@@ -12,6 +12,8 @@ Future<void> showNoteEditor(
 }) {
   return showDialog<void>(
     context: context,
+    // Toque fora não fecha: o texto digitado nunca some sem querer.
+    barrierDismissible: false,
     builder: (_) => _NoteEditorDialog(
       reference: reference,
       initial: initial,
@@ -53,9 +55,47 @@ class _NoteEditorDialogState extends State<_NoteEditorDialog> {
     if (mounted) Navigator.of(context).pop();
   }
 
+  bool get _changed => _controller.text.trim() != (widget.initial ?? '').trim();
+
+  Future<void> _confirmDiscard() async {
+    final l = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.discardNoteTitle),
+        content: Text(l.discardNoteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(l.keepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(l.discard),
+          ),
+        ],
+      ),
+    );
+    if ((discard ?? false) && mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // O voltar do Android pergunta antes de descartar um texto alterado.
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) => PopScope(
+        canPop: !_changed,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _confirmDiscard();
+        },
+        child: _dialog(context, l),
+      ),
+    );
+  }
+
+  Widget _dialog(BuildContext context, AppLocalizations l) {
     return AlertDialog(
       title: Text(widget.reference),
       content: TextField(

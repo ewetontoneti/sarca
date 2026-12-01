@@ -35,6 +35,8 @@ Future<void> showVerseActions(
     BibleRef(pos.book, pos.chapter, verse.verse, verse.verseEnd),
   );
   final messenger = ScaffoldMessenger.of(context);
+  // O editor de anotação abre a partir da página, não da folha (que fecha).
+  final pageContext = context;
 
   return showModalBottomSheet<void>(
     context: context,
@@ -51,7 +53,11 @@ Future<void> showVerseActions(
         final isFavorite = marks.favorites.contains(verse.verse);
         Future<UserDataRepository> repo() =>
             ref.read(userDataRepositoryProvider.future);
-        void close() => Navigator.of(sheet).pop();
+        // A folha pode ter sido arrastada para baixo durante a gravação.
+        void close() {
+          if (sheet.mounted) Navigator.of(sheet).pop();
+        }
+
         final names = highlightColorNames(l);
 
         return SafeArea(
@@ -81,8 +87,8 @@ Future<void> showVerseActions(
                             close();
                           },
                           child: Container(
-                            width: 48,
-                            height: 48,
+                            width: 56,
+                            height: 56,
                             decoration: BoxDecoration(
                               color: kHighlightBase[c],
                               shape: BoxShape.circle,
@@ -114,9 +120,9 @@ Future<void> showVerseActions(
                     final r = await repo();
                     final existing = await r.noteFor(key);
                     close();
-                    if (!context.mounted) return;
+                    if (!pageContext.mounted) return;
                     await showNoteEditor(
-                      context,
+                      pageContext,
                       reference: reference,
                       initial: existing,
                       onSave: (text) => r.saveNote(key, text),

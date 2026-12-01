@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 
+import 'user_database.steps.dart';
+
 part 'user_database.g.dart';
 
 // Dados do usuário (local-first). Toda linha tem id UUID, datas em ms UTC,
@@ -11,6 +13,11 @@ part 'user_database.g.dart';
 // Backup automático do Android leva este arquivo para o celular novo.
 
 @TableIndex(name: 'highlights_chapter', columns: {#book, #chapter})
+@TableIndex(
+  name: 'highlights_verse_unique',
+  columns: {#book, #chapter, #verse},
+  unique: true,
+)
 class Highlights extends Table {
   TextColumn get id => text()();
   IntColumn get book => integer()();
@@ -27,6 +34,11 @@ class Highlights extends Table {
 }
 
 @TableIndex(name: 'notes_chapter', columns: {#book, #chapter})
+@TableIndex(
+  name: 'notes_verse_unique',
+  columns: {#book, #chapter, #verse},
+  unique: true,
+)
 class Notes extends Table {
   TextColumn get id => text()();
   IntColumn get book => integer()();
@@ -43,6 +55,11 @@ class Notes extends Table {
 }
 
 @TableIndex(name: 'favorites_chapter', columns: {#book, #chapter})
+@TableIndex(
+  name: 'favorites_verse_unique',
+  columns: {#book, #chapter, #verse},
+  unique: true,
+)
 class Favorites extends Table {
   TextColumn get id => text()();
   IntColumn get book => integer()();
@@ -57,7 +74,11 @@ class Favorites extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@TableIndex(name: 'chapter_reads_chapter', columns: {#book, #chapter})
+@TableIndex(
+  name: 'chapter_reads_chapter',
+  columns: {#book, #chapter},
+  unique: true,
+)
 class ChapterReads extends Table {
   TextColumn get id => text()();
   IntColumn get book => integer()();
@@ -78,6 +99,7 @@ class ActivityDays extends Table {
   /// Tipos de atividade do dia, separados por vírgula (ex.: "chapter,devotional").
   TextColumn get kinds => text()();
   IntColumn get updatedAt => integer()();
+  TextColumn get app => text().withDefault(const Constant('biblia'))();
 
   @override
   Set<Column> get primaryKey => {day};
@@ -86,6 +108,7 @@ class ActivityDays extends Table {
 class Achievements extends Table {
   TextColumn get code => text()();
   IntColumn get unlockedAt => integer()();
+  TextColumn get app => text().withDefault(const Constant('biblia'))();
 
   @override
   Set<Column> get primaryKey => {code};
@@ -115,5 +138,39 @@ class UserDatabase extends _$UserDatabase {
       UserDatabase(NativeDatabase.createInBackground(file));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  // Cada mudança de esquema: subir schemaVersion, rodar
+  // `dart run drift_dev make-migrations` e escrever o passo abaixo. O teste
+  // gerado em test/drift/ confere que nenhum dado se perde.
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        // Uma linha por versículo/capítulo: antes de criar os índices únicos,
+        // junta duplicatas (deixadas por toques rápidos) na mais recente.
+        for (final (table, key) in [
+          ('highlights', 'book, chapter, verse'),
+          ('notes', 'book, chapter, verse'),
+          ('favorites', 'book, chapter, verse'),
+          ('chapter_reads', 'book, chapter'),
+        ]) {
+          await customStatement(
+            'DELETE FROM $table WHERE id NOT IN ('
+            'SELECT id FROM ('
+            'SELECT id, ROW_NUMBER() OVER (PARTITION BY $key '
+            'ORDER BY updated_at DESC, id) AS n FROM $table'
+            ') WHERE n = 1)',
+          );
+        }
+        await m.drop(schema.chapterReadsChapter);
+        await m.create(schema.chapterReadsChapter);
+        await m.create(schema.highlightsVerseUnique);
+        await m.create(schema.notesVerseUnique);
+        await m.create(schema.favoritesVerseUnique);
+        await m.addColumn(schema.activityDays, schema.activityDays.app);
+        await m.addColumn(schema.achievements, schema.achievements.app);
+      },
+    ),
+  );
 }

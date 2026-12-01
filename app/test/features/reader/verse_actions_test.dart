@@ -9,6 +9,7 @@ import 'package:sarca/app.dart';
 import 'package:sarca/core/bible/chapter_nav.dart';
 import 'package:sarca/core/theme/reader_palette.dart';
 import 'package:sarca/data/content/bible_repository.dart';
+import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/user/user_database.dart';
 import 'package:sarca/features/reader/highlight_colors.dart';
 import 'package:sarca/features/reader/verse_list.dart';
@@ -177,5 +178,49 @@ void main() {
         .where((w) => w.verse.verse == 2);
     expect(cells, hasLength(2));
     expect(cells.every((w) => w.highlightColor != null), isTrue);
+  });
+
+  testWidgets('anotação: tocar fora não fecha; voltar pergunta antes', (
+    t,
+  ) async {
+    await openReader(t);
+    await tapVerse(t, 'João 1:3 blivre');
+    await t.tap(find.text('Anotar'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), 'Texto importante');
+    await t.pump();
+
+    // Toque fora da janela: continua aberta.
+    await t.tapAt(const Offset(5, 5));
+    await t.pumpAndSettle();
+    expect(find.text('Texto importante'), findsOneWidget);
+
+    // Voltar do Android: pergunta; "Continuar editando" mantém o texto.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Descartar a anotação?'), findsOneWidget);
+    await t.tap(find.text('Continuar editando'));
+    await t.pumpAndSettle();
+    expect(find.text('Texto importante'), findsOneWidget);
+
+    // "Descartar" fecha sem salvar.
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Descartar'));
+    await t.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(verseText(t, 3).hasNote, isFalse);
+  });
+
+  test('bloco combinado 18-19 mostra marca feita no 19 (outra tradução)', () {
+    final v = markedVerseText(
+      verse: const Verse(18, 19, 'bloco'),
+      fontSize: 20,
+      background: ReaderBackground.sepia,
+      marks: const VerseMarks(colors: {19: 2}, notes: {19}, favorites: {19}),
+    );
+    expect(v.highlightColor, highlightFill(2, ReaderBackground.sepia));
+    expect(v.hasNote, isTrue);
+    expect(v.isFavorite, isTrue);
   });
 }

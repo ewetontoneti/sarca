@@ -2096,8 +2096,18 @@ class $ActivityDaysTable extends ActivityDays
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _appMeta = const VerificationMeta('app');
   @override
-  List<GeneratedColumn> get $columns => [day, kinds, updatedAt];
+  late final GeneratedColumn<String> app = GeneratedColumn<String>(
+    'app',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('biblia'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [day, kinds, updatedAt, app];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2134,6 +2144,12 @@ class $ActivityDaysTable extends ActivityDays
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('app')) {
+      context.handle(
+        _appMeta,
+        app.isAcceptableOrUnknown(data['app']!, _appMeta),
+      );
+    }
     return context;
   }
 
@@ -2155,6 +2171,10 @@ class $ActivityDaysTable extends ActivityDays
         DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
+      app: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app'],
+      )!,
     );
   }
 
@@ -2170,10 +2190,12 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
   /// Tipos de atividade do dia, separados por vírgula (ex.: "chapter,devotional").
   final String kinds;
   final int updatedAt;
+  final String app;
   const ActivityDay({
     required this.day,
     required this.kinds,
     required this.updatedAt,
+    required this.app,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2181,6 +2203,7 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
     map['day'] = Variable<String>(day);
     map['kinds'] = Variable<String>(kinds);
     map['updated_at'] = Variable<int>(updatedAt);
+    map['app'] = Variable<String>(app);
     return map;
   }
 
@@ -2189,6 +2212,7 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
       day: Value(day),
       kinds: Value(kinds),
       updatedAt: Value(updatedAt),
+      app: Value(app),
     );
   }
 
@@ -2201,6 +2225,7 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
       day: serializer.fromJson<String>(json['day']),
       kinds: serializer.fromJson<String>(json['kinds']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      app: serializer.fromJson<String>(json['app']),
     );
   }
   @override
@@ -2210,20 +2235,27 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
       'day': serializer.toJson<String>(day),
       'kinds': serializer.toJson<String>(kinds),
       'updatedAt': serializer.toJson<int>(updatedAt),
+      'app': serializer.toJson<String>(app),
     };
   }
 
-  ActivityDay copyWith({String? day, String? kinds, int? updatedAt}) =>
-      ActivityDay(
-        day: day ?? this.day,
-        kinds: kinds ?? this.kinds,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+  ActivityDay copyWith({
+    String? day,
+    String? kinds,
+    int? updatedAt,
+    String? app,
+  }) => ActivityDay(
+    day: day ?? this.day,
+    kinds: kinds ?? this.kinds,
+    updatedAt: updatedAt ?? this.updatedAt,
+    app: app ?? this.app,
+  );
   ActivityDay copyWithCompanion(ActivityDaysCompanion data) {
     return ActivityDay(
       day: data.day.present ? data.day.value : this.day,
       kinds: data.kinds.present ? data.kinds.value : this.kinds,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      app: data.app.present ? data.app.value : this.app,
     );
   }
 
@@ -2232,37 +2264,42 @@ class ActivityDay extends DataClass implements Insertable<ActivityDay> {
     return (StringBuffer('ActivityDay(')
           ..write('day: $day, ')
           ..write('kinds: $kinds, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('app: $app')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(day, kinds, updatedAt);
+  int get hashCode => Object.hash(day, kinds, updatedAt, app);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ActivityDay &&
           other.day == this.day &&
           other.kinds == this.kinds &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.app == this.app);
 }
 
 class ActivityDaysCompanion extends UpdateCompanion<ActivityDay> {
   final Value<String> day;
   final Value<String> kinds;
   final Value<int> updatedAt;
+  final Value<String> app;
   final Value<int> rowid;
   const ActivityDaysCompanion({
     this.day = const Value.absent(),
     this.kinds = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.app = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ActivityDaysCompanion.insert({
     required String day,
     required String kinds,
     required int updatedAt,
+    this.app = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : day = Value(day),
        kinds = Value(kinds),
@@ -2271,12 +2308,14 @@ class ActivityDaysCompanion extends UpdateCompanion<ActivityDay> {
     Expression<String>? day,
     Expression<String>? kinds,
     Expression<int>? updatedAt,
+    Expression<String>? app,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (day != null) 'day': day,
       if (kinds != null) 'kinds': kinds,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (app != null) 'app': app,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2285,12 +2324,14 @@ class ActivityDaysCompanion extends UpdateCompanion<ActivityDay> {
     Value<String>? day,
     Value<String>? kinds,
     Value<int>? updatedAt,
+    Value<String>? app,
     Value<int>? rowid,
   }) {
     return ActivityDaysCompanion(
       day: day ?? this.day,
       kinds: kinds ?? this.kinds,
       updatedAt: updatedAt ?? this.updatedAt,
+      app: app ?? this.app,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2307,6 +2348,9 @@ class ActivityDaysCompanion extends UpdateCompanion<ActivityDay> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
+    if (app.present) {
+      map['app'] = Variable<String>(app.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2319,6 +2363,7 @@ class ActivityDaysCompanion extends UpdateCompanion<ActivityDay> {
           ..write('day: $day, ')
           ..write('kinds: $kinds, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('app: $app, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2351,8 +2396,18 @@ class $AchievementsTable extends Achievements
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _appMeta = const VerificationMeta('app');
   @override
-  List<GeneratedColumn> get $columns => [code, unlockedAt];
+  late final GeneratedColumn<String> app = GeneratedColumn<String>(
+    'app',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('biblia'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [code, unlockedAt, app];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2381,6 +2436,12 @@ class $AchievementsTable extends Achievements
     } else if (isInserting) {
       context.missing(_unlockedAtMeta);
     }
+    if (data.containsKey('app')) {
+      context.handle(
+        _appMeta,
+        app.isAcceptableOrUnknown(data['app']!, _appMeta),
+      );
+    }
     return context;
   }
 
@@ -2398,6 +2459,10 @@ class $AchievementsTable extends Achievements
         DriftSqlType.int,
         data['${effectivePrefix}unlocked_at'],
       )!,
+      app: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app'],
+      )!,
     );
   }
 
@@ -2410,12 +2475,18 @@ class $AchievementsTable extends Achievements
 class Achievement extends DataClass implements Insertable<Achievement> {
   final String code;
   final int unlockedAt;
-  const Achievement({required this.code, required this.unlockedAt});
+  final String app;
+  const Achievement({
+    required this.code,
+    required this.unlockedAt,
+    required this.app,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['code'] = Variable<String>(code);
     map['unlocked_at'] = Variable<int>(unlockedAt);
+    map['app'] = Variable<String>(app);
     return map;
   }
 
@@ -2423,6 +2494,7 @@ class Achievement extends DataClass implements Insertable<Achievement> {
     return AchievementsCompanion(
       code: Value(code),
       unlockedAt: Value(unlockedAt),
+      app: Value(app),
     );
   }
 
@@ -2434,6 +2506,7 @@ class Achievement extends DataClass implements Insertable<Achievement> {
     return Achievement(
       code: serializer.fromJson<String>(json['code']),
       unlockedAt: serializer.fromJson<int>(json['unlockedAt']),
+      app: serializer.fromJson<String>(json['app']),
     );
   }
   @override
@@ -2442,19 +2515,23 @@ class Achievement extends DataClass implements Insertable<Achievement> {
     return <String, dynamic>{
       'code': serializer.toJson<String>(code),
       'unlockedAt': serializer.toJson<int>(unlockedAt),
+      'app': serializer.toJson<String>(app),
     };
   }
 
-  Achievement copyWith({String? code, int? unlockedAt}) => Achievement(
-    code: code ?? this.code,
-    unlockedAt: unlockedAt ?? this.unlockedAt,
-  );
+  Achievement copyWith({String? code, int? unlockedAt, String? app}) =>
+      Achievement(
+        code: code ?? this.code,
+        unlockedAt: unlockedAt ?? this.unlockedAt,
+        app: app ?? this.app,
+      );
   Achievement copyWithCompanion(AchievementsCompanion data) {
     return Achievement(
       code: data.code.present ? data.code.value : this.code,
       unlockedAt: data.unlockedAt.present
           ? data.unlockedAt.value
           : this.unlockedAt,
+      app: data.app.present ? data.app.value : this.app,
     );
   }
 
@@ -2462,44 +2539,51 @@ class Achievement extends DataClass implements Insertable<Achievement> {
   String toString() {
     return (StringBuffer('Achievement(')
           ..write('code: $code, ')
-          ..write('unlockedAt: $unlockedAt')
+          ..write('unlockedAt: $unlockedAt, ')
+          ..write('app: $app')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(code, unlockedAt);
+  int get hashCode => Object.hash(code, unlockedAt, app);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Achievement &&
           other.code == this.code &&
-          other.unlockedAt == this.unlockedAt);
+          other.unlockedAt == this.unlockedAt &&
+          other.app == this.app);
 }
 
 class AchievementsCompanion extends UpdateCompanion<Achievement> {
   final Value<String> code;
   final Value<int> unlockedAt;
+  final Value<String> app;
   final Value<int> rowid;
   const AchievementsCompanion({
     this.code = const Value.absent(),
     this.unlockedAt = const Value.absent(),
+    this.app = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AchievementsCompanion.insert({
     required String code,
     required int unlockedAt,
+    this.app = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : code = Value(code),
        unlockedAt = Value(unlockedAt);
   static Insertable<Achievement> custom({
     Expression<String>? code,
     Expression<int>? unlockedAt,
+    Expression<String>? app,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (code != null) 'code': code,
       if (unlockedAt != null) 'unlocked_at': unlockedAt,
+      if (app != null) 'app': app,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2507,11 +2591,13 @@ class AchievementsCompanion extends UpdateCompanion<Achievement> {
   AchievementsCompanion copyWith({
     Value<String>? code,
     Value<int>? unlockedAt,
+    Value<String>? app,
     Value<int>? rowid,
   }) {
     return AchievementsCompanion(
       code: code ?? this.code,
       unlockedAt: unlockedAt ?? this.unlockedAt,
+      app: app ?? this.app,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2525,6 +2611,9 @@ class AchievementsCompanion extends UpdateCompanion<Achievement> {
     if (unlockedAt.present) {
       map['unlocked_at'] = Variable<int>(unlockedAt.value);
     }
+    if (app.present) {
+      map['app'] = Variable<String>(app.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2536,6 +2625,7 @@ class AchievementsCompanion extends UpdateCompanion<Achievement> {
     return (StringBuffer('AchievementsCompanion(')
           ..write('code: $code, ')
           ..write('unlockedAt: $unlockedAt, ')
+          ..write('app: $app, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2555,17 +2645,29 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     'highlights_chapter',
     'CREATE INDEX highlights_chapter ON highlights (book, chapter)',
   );
+  late final Index highlightsVerseUnique = Index(
+    'highlights_verse_unique',
+    'CREATE UNIQUE INDEX highlights_verse_unique ON highlights (book, chapter, verse)',
+  );
   late final Index notesChapter = Index(
     'notes_chapter',
     'CREATE INDEX notes_chapter ON notes (book, chapter)',
+  );
+  late final Index notesVerseUnique = Index(
+    'notes_verse_unique',
+    'CREATE UNIQUE INDEX notes_verse_unique ON notes (book, chapter, verse)',
   );
   late final Index favoritesChapter = Index(
     'favorites_chapter',
     'CREATE INDEX favorites_chapter ON favorites (book, chapter)',
   );
+  late final Index favoritesVerseUnique = Index(
+    'favorites_verse_unique',
+    'CREATE UNIQUE INDEX favorites_verse_unique ON favorites (book, chapter, verse)',
+  );
   late final Index chapterReadsChapter = Index(
     'chapter_reads_chapter',
-    'CREATE INDEX chapter_reads_chapter ON chapter_reads (book, chapter)',
+    'CREATE UNIQUE INDEX chapter_reads_chapter ON chapter_reads (book, chapter)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -2579,8 +2681,11 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     activityDays,
     achievements,
     highlightsChapter,
+    highlightsVerseUnique,
     notesChapter,
+    notesVerseUnique,
     favoritesChapter,
+    favoritesVerseUnique,
     chapterReadsChapter,
   ];
 }
@@ -3657,6 +3762,7 @@ typedef $$ActivityDaysTableCreateCompanionBuilder =
       required String day,
       required String kinds,
       required int updatedAt,
+      Value<String> app,
       Value<int> rowid,
     });
 typedef $$ActivityDaysTableUpdateCompanionBuilder =
@@ -3664,6 +3770,7 @@ typedef $$ActivityDaysTableUpdateCompanionBuilder =
       Value<String> day,
       Value<String> kinds,
       Value<int> updatedAt,
+      Value<String> app,
       Value<int> rowid,
     });
 
@@ -3688,6 +3795,11 @@ class $$ActivityDaysTableFilterComposer
 
   ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get app => $composableBuilder(
+    column: $table.app,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3715,6 +3827,11 @@ class $$ActivityDaysTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ActivityDaysTableAnnotationComposer
@@ -3734,6 +3851,9 @@ class $$ActivityDaysTableAnnotationComposer
 
   GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get app =>
+      $composableBuilder(column: $table.app, builder: (column) => column);
 }
 
 class $$ActivityDaysTableTableManager
@@ -3770,11 +3890,13 @@ class $$ActivityDaysTableTableManager
                 Value<String> day = const Value.absent(),
                 Value<String> kinds = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivityDaysCompanion(
                 day: day,
                 kinds: kinds,
                 updatedAt: updatedAt,
+                app: app,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3782,11 +3904,13 @@ class $$ActivityDaysTableTableManager
                 required String day,
                 required String kinds,
                 required int updatedAt,
+                Value<String> app = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivityDaysCompanion.insert(
                 day: day,
                 kinds: kinds,
                 updatedAt: updatedAt,
+                app: app,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3827,12 +3951,14 @@ typedef $$AchievementsTableCreateCompanionBuilder =
     AchievementsCompanion Function({
       required String code,
       required int unlockedAt,
+      Value<String> app,
       Value<int> rowid,
     });
 typedef $$AchievementsTableUpdateCompanionBuilder =
     AchievementsCompanion Function({
       Value<String> code,
       Value<int> unlockedAt,
+      Value<String> app,
       Value<int> rowid,
     });
 
@@ -3852,6 +3978,11 @@ class $$AchievementsTableFilterComposer
 
   ColumnFilters<int> get unlockedAt => $composableBuilder(
     column: $table.unlockedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get app => $composableBuilder(
+    column: $table.app,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3874,6 +4005,11 @@ class $$AchievementsTableOrderingComposer
     column: $table.unlockedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get app => $composableBuilder(
+    column: $table.app,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AchievementsTableAnnotationComposer
@@ -3892,6 +4028,9 @@ class $$AchievementsTableAnnotationComposer
     column: $table.unlockedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get app =>
+      $composableBuilder(column: $table.app, builder: (column) => column);
 }
 
 class $$AchievementsTableTableManager
@@ -3927,20 +4066,24 @@ class $$AchievementsTableTableManager
               ({
                 Value<String> code = const Value.absent(),
                 Value<int> unlockedAt = const Value.absent(),
+                Value<String> app = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AchievementsCompanion(
                 code: code,
                 unlockedAt: unlockedAt,
+                app: app,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String code,
                 required int unlockedAt,
+                Value<String> app = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AchievementsCompanion.insert(
                 code: code,
                 unlockedAt: unlockedAt,
+                app: app,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

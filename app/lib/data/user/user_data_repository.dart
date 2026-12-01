@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:characters/characters.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -55,42 +56,45 @@ class UserDataRepository {
   // ---------- Destaques ----------
 
   Future<void> setHighlight(VerseKey v, int color) async {
-    if (color < 0 || color >= kHighlightColorCount) {
-      throw ArgumentError.value(color, 'color', 'deve estar entre 0 e 5');
-    }
-    final t = _db.highlights;
-    final row =
-        await (_db.select(t)..where(
-              (h) =>
-                  h.book.equals(v.book) &
-                  h.chapter.equals(v.chapter) &
-                  h.verse.equals(v.verse),
-            ))
-            .getSingleOrNull();
-    final now = _now;
-    if (row == null) {
-      await _db
-          .into(t)
-          .insert(
-            HighlightsCompanion.insert(
-              id: _uuid.v4(),
-              book: v.book,
-              chapter: v.chapter,
-              verse: v.verse,
-              color: color,
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-    } else {
-      await (_db.update(t)..where((h) => h.id.equals(row.id))).write(
-        HighlightsCompanion(
-          color: Value(color),
-          updatedAt: Value(now),
-          deletedAt: const Value(null),
-        ),
-      );
-    }
+    return _db.transaction(() async {
+      if (color < 0 || color >= kHighlightColorCount) {
+        throw ArgumentError.value(color, 'color', 'deve estar entre 0 e 5');
+      }
+      final t = _db.highlights;
+      final row =
+          (await (_db.select(t)..where(
+                    (h) =>
+                        h.book.equals(v.book) &
+                        h.chapter.equals(v.chapter) &
+                        h.verse.equals(v.verse),
+                  ))
+                  .get())
+              .firstOrNull;
+      final now = _now;
+      if (row == null) {
+        await _db
+            .into(t)
+            .insert(
+              HighlightsCompanion.insert(
+                id: _uuid.v4(),
+                book: v.book,
+                chapter: v.chapter,
+                verse: v.verse,
+                color: color,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      } else {
+        await (_db.update(t)..where((h) => h.id.equals(row.id))).write(
+          HighlightsCompanion(
+            color: Value(color),
+            updatedAt: Value(now),
+            deletedAt: const Value(null),
+          ),
+        );
+      }
+    });
   }
 
   Future<void> removeHighlight(VerseKey v) async {
@@ -111,49 +115,55 @@ class UserDataRepository {
 
   /// Salva a anotação. Texto vazio (ou só espaços) remove.
   Future<void> saveNote(VerseKey v, String body) async {
-    var text = body.trim();
-    if (text.length > kMaxNoteLength) text = text.substring(0, kMaxNoteLength);
-    final t = _db.notes;
-    final row =
-        await (_db.select(t)..where(
-              (n) =>
-                  n.book.equals(v.book) &
-                  n.chapter.equals(v.chapter) &
-                  n.verse.equals(v.verse),
-            ))
-            .getSingleOrNull();
-    final now = _now;
-    if (text.isEmpty) {
-      if (row != null && row.deletedAt == null) {
+    return _db.transaction(() async {
+      var text = body.trim();
+      // Conta caracteres de verdade (emoji = 1), como o campo de texto conta.
+      if (text.characters.length > kMaxNoteLength) {
+        text = text.characters.take(kMaxNoteLength).toString();
+      }
+      final t = _db.notes;
+      final row =
+          (await (_db.select(t)..where(
+                    (n) =>
+                        n.book.equals(v.book) &
+                        n.chapter.equals(v.chapter) &
+                        n.verse.equals(v.verse),
+                  ))
+                  .get())
+              .firstOrNull;
+      final now = _now;
+      if (text.isEmpty) {
+        if (row != null && row.deletedAt == null) {
+          await (_db.update(t)..where((n) => n.id.equals(row.id))).write(
+            NotesCompanion(updatedAt: Value(now), deletedAt: Value(now)),
+          );
+        }
+        return;
+      }
+      if (row == null) {
+        await _db
+            .into(t)
+            .insert(
+              NotesCompanion.insert(
+                id: _uuid.v4(),
+                book: v.book,
+                chapter: v.chapter,
+                verse: v.verse,
+                body: text,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      } else {
         await (_db.update(t)..where((n) => n.id.equals(row.id))).write(
-          NotesCompanion(updatedAt: Value(now), deletedAt: Value(now)),
+          NotesCompanion(
+            body: Value(text),
+            updatedAt: Value(now),
+            deletedAt: const Value(null),
+          ),
         );
       }
-      return;
-    }
-    if (row == null) {
-      await _db
-          .into(t)
-          .insert(
-            NotesCompanion.insert(
-              id: _uuid.v4(),
-              book: v.book,
-              chapter: v.chapter,
-              verse: v.verse,
-              body: text,
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-    } else {
-      await (_db.update(t)..where((n) => n.id.equals(row.id))).write(
-        NotesCompanion(
-          body: Value(text),
-          updatedAt: Value(now),
-          deletedAt: const Value(null),
-        ),
-      );
-    }
+    });
   }
 
   Future<String?> noteFor(VerseKey v) async {
@@ -165,44 +175,47 @@ class UserDataRepository {
                   n.verse.equals(v.verse) &
                   n.deletedAt.isNull(),
             ))
-            .getSingleOrNull();
-    return row?.body;
+            .get();
+    return row.firstOrNull?.body;
   }
 
   // ---------- Favoritos ----------
 
   Future<void> toggleFavorite(VerseKey v) async {
-    final t = _db.favorites;
-    final row =
-        await (_db.select(t)..where(
-              (f) =>
-                  f.book.equals(v.book) &
-                  f.chapter.equals(v.chapter) &
-                  f.verse.equals(v.verse),
-            ))
-            .getSingleOrNull();
-    final now = _now;
-    if (row == null) {
-      await _db
-          .into(t)
-          .insert(
-            FavoritesCompanion.insert(
-              id: _uuid.v4(),
-              book: v.book,
-              chapter: v.chapter,
-              verse: v.verse,
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-    } else {
-      await (_db.update(t)..where((f) => f.id.equals(row.id))).write(
-        FavoritesCompanion(
-          updatedAt: Value(now),
-          deletedAt: Value(row.deletedAt == null ? now : null),
-        ),
-      );
-    }
+    return _db.transaction(() async {
+      final t = _db.favorites;
+      final row =
+          (await (_db.select(t)..where(
+                    (f) =>
+                        f.book.equals(v.book) &
+                        f.chapter.equals(v.chapter) &
+                        f.verse.equals(v.verse),
+                  ))
+                  .get())
+              .firstOrNull;
+      final now = _now;
+      if (row == null) {
+        await _db
+            .into(t)
+            .insert(
+              FavoritesCompanion.insert(
+                id: _uuid.v4(),
+                book: v.book,
+                chapter: v.chapter,
+                verse: v.verse,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      } else {
+        await (_db.update(t)..where((f) => f.id.equals(row.id))).write(
+          FavoritesCompanion(
+            updatedAt: Value(now),
+            deletedAt: Value(row.deletedAt == null ? now : null),
+          ),
+        );
+      }
+    });
   }
 
   // ---------- Marcas de um capítulo ----------
@@ -245,35 +258,37 @@ class UserDataRepository {
 
   /// Marca ou desmarca o capítulo. Devolve true se algo mudou.
   Future<bool> setChapterRead(int book, int chapter, bool read) async {
-    final t = _db.chapterReads;
-    final row =
-        await (_db.select(t)
-              ..where((c) => c.book.equals(book) & c.chapter.equals(chapter)))
-            .getSingleOrNull();
-    final isRead = row != null && row.deletedAt == null;
-    if (isRead == read) return false;
-    final now = _now;
-    if (row == null) {
-      await _db
-          .into(t)
-          .insert(
-            ChapterReadsCompanion.insert(
-              id: _uuid.v4(),
-              book: book,
-              chapter: chapter,
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-    } else {
-      await (_db.update(t)..where((c) => c.id.equals(row.id))).write(
-        ChapterReadsCompanion(
-          updatedAt: Value(now),
-          deletedAt: Value(read ? null : now),
-        ),
-      );
-    }
-    return true;
+    return _db.transaction(() async {
+      final t = _db.chapterReads;
+      final row =
+          await (_db.select(t)
+                ..where((c) => c.book.equals(book) & c.chapter.equals(chapter)))
+              .getSingleOrNull();
+      final isRead = row != null && row.deletedAt == null;
+      if (isRead == read) return false;
+      final now = _now;
+      if (row == null) {
+        await _db
+            .into(t)
+            .insert(
+              ChapterReadsCompanion.insert(
+                id: _uuid.v4(),
+                book: book,
+                chapter: chapter,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      } else {
+        await (_db.update(t)..where((c) => c.id.equals(row.id))).write(
+          ChapterReadsCompanion(
+            updatedAt: Value(now),
+            deletedAt: Value(read ? null : now),
+          ),
+        );
+      }
+      return true;
+    });
   }
 
   Stream<Set<int>> watchReadChapterIndexes() {
@@ -298,31 +313,33 @@ class UserDataRepository {
   // ---------- Dias de atividade ----------
 
   Future<void> addActivity(String day, String kind) async {
-    final t = _db.activityDays;
-    final row = await (_db.select(
-      t,
-    )..where((d) => d.day.equals(day))).getSingleOrNull();
-    if (row == null) {
-      await _db
-          .into(t)
-          .insert(
-            ActivityDaysCompanion.insert(
-              day: day,
-              kinds: kind,
-              updatedAt: _now,
-            ),
-          );
-      return;
-    }
-    final kinds = row.kinds.split(',').toSet();
-    if (kinds.add(kind)) {
-      await (_db.update(t)..where((d) => d.day.equals(day))).write(
-        ActivityDaysCompanion(
-          kinds: Value(kinds.join(',')),
-          updatedAt: Value(_now),
-        ),
-      );
-    }
+    return _db.transaction(() async {
+      final t = _db.activityDays;
+      final row = await (_db.select(
+        t,
+      )..where((d) => d.day.equals(day))).getSingleOrNull();
+      if (row == null) {
+        await _db
+            .into(t)
+            .insert(
+              ActivityDaysCompanion.insert(
+                day: day,
+                kinds: kind,
+                updatedAt: _now,
+              ),
+            );
+        return;
+      }
+      final kinds = row.kinds.split(',').toSet();
+      if (kinds.add(kind)) {
+        await (_db.update(t)..where((d) => d.day.equals(day))).write(
+          ActivityDaysCompanion(
+            kinds: Value(kinds.join(',')),
+            updatedAt: Value(_now),
+          ),
+        );
+      }
+    });
   }
 
   Stream<Set<String>> watchActiveDays() => _db
