@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/app.dart';
 import 'package:sarca/features/shell/me_screen.dart';
+import 'package:sarca/features/today/today_screen.dart';
 
 import '../../helpers/app_harness.dart';
 
@@ -17,7 +18,7 @@ void main() {
         .map((d) => d.label)
         .toList();
     expect(labels, ['Hoje', 'Bíblia', 'Planos', 'Eu']);
-    expect(find.text('Em breve'), findsOneWidget);
+    expect(find.byType(TodayScreen), findsOneWidget);
 
     await t.tap(find.text('Eu'));
     await t.pumpAndSettle();

@@ -6,6 +6,7 @@ import '../../core/content/devotional.dart';
 import '../../core/current_day.dart';
 import '../../data/content/bible_repository.dart';
 import '../../data/content/content_repository.dart';
+import '../../data/user/user_data_repository.dart';
 import '../about/credits_screen.dart';
 import '../reader/reader_providers.dart';
 import '../reader/verse_list.dart';
@@ -66,4 +67,10 @@ final verseOfDayProvider = FutureProvider<VerseOfDay>((ref) async {
     text: await textIn(blivre.id) ?? '',
     translationShort: blivre.shortName,
   );
+});
+
+/// Se o devocional de hoje já foi lido.
+final devotionalReadTodayProvider = StreamProvider<bool>((ref) async* {
+  final repo = await ref.watch(userDataRepositoryProvider.future);
+  yield* repo.watchDevotionalRead(ref.watch(currentDayProvider));
 });

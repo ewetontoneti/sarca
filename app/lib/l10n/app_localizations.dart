@@ -801,6 +801,168 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível salvar. Tente de novo.'**
   String get saveError;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bom dia'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boa tarde'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boa noite'**
+  String get goodEvening;
+
+  /// No description provided for @verseOfDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículo do dia'**
+  String get verseOfDay;
+
+  /// No description provided for @devotionalOfDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Devocional de hoje'**
+  String get devotionalOfDay;
+
+  /// No description provided for @readNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler'**
+  String get readNow;
+
+  /// No description provided for @readToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lido hoje'**
+  String get readToday;
+
+  /// No description provided for @devotionalComingSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'O devocional de hoje chega na próxima atualização.'**
+  String get devotionalComingSoon;
+
+  /// No description provided for @currentPlan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano atual'**
+  String get currentPlan;
+
+  /// No description provided for @planDayOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia {day} de {total}'**
+  String planDayOf(int day, int total);
+
+  /// No description provided for @readPlanDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler o dia {day}'**
+  String readPlanDay(int day);
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha um plano de leitura'**
+  String get choosePlan;
+
+  /// No description provided for @choosePlanHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler a Bíblia aos poucos, um dia de cada vez.'**
+  String get choosePlanHint;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar leitura: {ref}'**
+  String continueReading(String ref);
+
+  /// No description provided for @application.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicação'**
+  String get application;
+
+  /// No description provided for @prayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Oração'**
+  String get prayer;
+
+  /// No description provided for @markDevotionalDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluí o devocional'**
+  String get markDevotionalDone;
+
+  /// No description provided for @devotionalDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Devocional lido'**
+  String get devotionalDone;
+
+  /// No description provided for @planFinishedShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano concluído'**
+  String get planFinishedShort;
+
+  /// No description provided for @planBibleYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bíblia em 1 ano'**
+  String get planBibleYear;
+
+  /// No description provided for @planNewTestament90.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Testamento em 90 dias'**
+  String get planNewTestament90;
+
+  /// No description provided for @planPsalmsProverbs31.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salmos e Provérbios em 31 dias'**
+  String get planPsalmsProverbs31;
+
+  /// No description provided for @planGospels30.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evangelhos em 30 dias'**
+  String get planGospels30;
+
+  /// No description provided for @planBibleYearDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'De Gênesis a Apocalipse, de 3 a 4 capítulos por dia.'**
+  String get planBibleYearDesc;
+
+  /// No description provided for @planNewTestament90Desc.
+  ///
+  /// In pt, this message translates to:
+  /// **'De Mateus a Apocalipse, cerca de 3 capítulos por dia.'**
+  String get planNewTestament90Desc;
+
+  /// No description provided for @planPsalmsProverbs31Desc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um capítulo de Provérbios e alguns Salmos por dia, em um mês.'**
+  String get planPsalmsProverbs31Desc;
+
+  /// No description provided for @planGospels30Desc.
+  ///
+  /// In pt, this message translates to:
+  /// **'A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.'**
+  String get planGospels30Desc;
 }
 
 class _AppLocalizationsDelegate

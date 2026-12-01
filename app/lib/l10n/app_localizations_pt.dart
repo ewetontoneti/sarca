@@ -409,4 +409,96 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get saveError => 'Não foi possível salvar. Tente de novo.';
+
+  @override
+  String get goodMorning => 'Bom dia';
+
+  @override
+  String get goodAfternoon => 'Boa tarde';
+
+  @override
+  String get goodEvening => 'Boa noite';
+
+  @override
+  String get verseOfDay => 'Versículo do dia';
+
+  @override
+  String get devotionalOfDay => 'Devocional de hoje';
+
+  @override
+  String get readNow => 'Ler';
+
+  @override
+  String get readToday => 'Lido hoje';
+
+  @override
+  String get devotionalComingSoon =>
+      'O devocional de hoje chega na próxima atualização.';
+
+  @override
+  String get currentPlan => 'Plano atual';
+
+  @override
+  String planDayOf(int day, int total) {
+    return 'Dia $day de $total';
+  }
+
+  @override
+  String readPlanDay(int day) {
+    return 'Ler o dia $day';
+  }
+
+  @override
+  String get choosePlan => 'Escolha um plano de leitura';
+
+  @override
+  String get choosePlanHint => 'Ler a Bíblia aos poucos, um dia de cada vez.';
+
+  @override
+  String continueReading(String ref) {
+    return 'Continuar leitura: $ref';
+  }
+
+  @override
+  String get application => 'Aplicação';
+
+  @override
+  String get prayer => 'Oração';
+
+  @override
+  String get markDevotionalDone => 'Concluí o devocional';
+
+  @override
+  String get devotionalDone => 'Devocional lido';
+
+  @override
+  String get planFinishedShort => 'Plano concluído';
+
+  @override
+  String get planBibleYear => 'Bíblia em 1 ano';
+
+  @override
+  String get planNewTestament90 => 'Novo Testamento em 90 dias';
+
+  @override
+  String get planPsalmsProverbs31 => 'Salmos e Provérbios em 31 dias';
+
+  @override
+  String get planGospels30 => 'Evangelhos em 30 dias';
+
+  @override
+  String get planBibleYearDesc =>
+      'De Gênesis a Apocalipse, de 3 a 4 capítulos por dia.';
+
+  @override
+  String get planNewTestament90Desc =>
+      'De Mateus a Apocalipse, cerca de 3 capítulos por dia.';
+
+  @override
+  String get planPsalmsProverbs31Desc =>
+      'Um capítulo de Provérbios e alguns Salmos por dia, em um mês.';
+
+  @override
+  String get planGospels30Desc =>
+      'A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.';
 }

@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../core/bible/bible_ref.dart';
+import '../../core/clock.dart';
+import '../../core/current_day.dart';
+import '../../data/user/user_data_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../progress/progress_providers.dart';
+import '../progress/progress_service.dart';
+import '../progress/progress_texts.dart';
+import '../settings/reader_settings.dart';
+import 'today_providers.dart';
+import 'verse_of_day_card.dart';
+
+/// Devocional de hoje: data, título, versículo-chave, reflexão, aplicação,
+/// oração e "Concluí o devocional" (conta o dia na sequência).
+class DevotionalScreen extends ConsumerStatefulWidget {
+  const DevotionalScreen({super.key});
+
+  @override
+  ConsumerState<DevotionalScreen> createState() => _DevotionalScreenState();
+}
+
+class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
+  bool _busy = false;
+
+  Future<void> _complete() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final repo = await ref.read(userDataRepositoryProvider.future);
+      await repo.markDevotionalRead(ref.read(currentDayProvider));
+      final service = await ref.read(progressServiceProvider.future);
+      final unlocked = await service.recordActivity(ActivityKind.devotional);
+      for (final a in unlocked) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(l.achievementUnlocked(achievementTitle(l, a))),
+          ),
+        );
+      }
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.saveError)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final d = ref.watch(todayDevotionalProvider).value;
+    final read = ref.watch(devotionalReadTodayProvider).value ?? false;
+    final fontSize = ref.watch(
+      readerSettingsProvider.select((s) => s.fontSize),
+    );
+    final now = ref.watch(clockProvider).now();
+    final locale = Localizations.localeOf(context).toString();
+    final body = theme.textTheme.bodyLarge?.copyWith(
+      fontSize: fontSize,
+      height: 1.5,
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.devotionalOfDay)),
+      body: d == null
+          ? const SizedBox.shrink()
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              children: [
+                Text(
+                  DateFormat("d 'de' MMMM", locale).format(now),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(d.title, style: theme.textTheme.headlineMedium),
+                const SizedBox(height: 16),
+                // Versículo-chave: toque abre o leitor, com volta.
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () {
+                      final r = parseReference(d.verse.ref);
+                      if (r != null) {
+                        openVerseInReader(context, ref, r, '/hoje/devocional');
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(d.verse.text, style: body),
+                          const SizedBox(height: 8),
+                          Text(
+                            '${_refLabel(d.verse.ref)} · '
+                            '${d.verse.translation.toUpperCase()}',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                for (final p in d.body) ...[
+                  Text(p, style: body),
+                  const SizedBox(height: 14),
+                ],
+                const SizedBox(height: 8),
+                Text(l.application, style: theme.textTheme.titleLarge),
+                const SizedBox(height: 6),
+                Text(d.application, style: body),
+                const SizedBox(height: 20),
+                Text(l.prayer, style: theme.textTheme.titleLarge),
+                const SizedBox(height: 6),
+                Text(
+                  d.prayer,
+                  style: body?.copyWith(fontStyle: FontStyle.italic),
+                ),
+                const SizedBox(height: 28),
+                Center(
+                  child: read
+                      ? FilledButton.tonalIcon(
+                          onPressed: null,
+                          style: _style,
+                          icon: const Icon(Icons.check),
+                          label: Text(l.devotionalDone),
+                        )
+                      : FilledButton(
+                          onPressed: _busy ? null : _complete,
+                          style: _style,
+                          child: Text(l.markDevotionalDone),
+                        ),
+                ),
+              ],
+            ),
+    );
+  }
+
+  /// "Lc 2:11" → "Lucas 2:11".
+  static String _refLabel(String ref) {
+    final r = parseReference(ref);
+    return r == null ? ref : format(r);
+  }
+
+  static final _style = FilledButton.styleFrom(
+    minimumSize: const Size(240, 56),
+    textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+    enableFeedback: false,
+  );
+}

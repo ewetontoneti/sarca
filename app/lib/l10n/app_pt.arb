@@ -210,5 +210,56 @@
   "discardNoteBody": "O texto que você escreveu será perdido.",
   "keepEditing": "Continuar editando",
   "discard": "Descartar",
-  "saveError": "Não foi possível salvar. Tente de novo."
+  "saveError": "Não foi possível salvar. Tente de novo.",
+  "goodMorning": "Bom dia",
+  "goodAfternoon": "Boa tarde",
+  "goodEvening": "Boa noite",
+  "verseOfDay": "Versículo do dia",
+  "devotionalOfDay": "Devocional de hoje",
+  "readNow": "Ler",
+  "readToday": "Lido hoje",
+  "devotionalComingSoon": "O devocional de hoje chega na próxima atualização.",
+  "currentPlan": "Plano atual",
+  "planDayOf": "Dia {day} de {total}",
+  "@planDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readPlanDay": "Ler o dia {day}",
+  "@readPlanDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "choosePlan": "Escolha um plano de leitura",
+  "choosePlanHint": "Ler a Bíblia aos poucos, um dia de cada vez.",
+  "continueReading": "Continuar leitura: {ref}",
+  "@continueReading": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "application": "Aplicação",
+  "prayer": "Oração",
+  "markDevotionalDone": "Concluí o devocional",
+  "devotionalDone": "Devocional lido",
+  "planFinishedShort": "Plano concluído",
+  "planBibleYear": "Bíblia em 1 ano",
+  "planNewTestament90": "Novo Testamento em 90 dias",
+  "planPsalmsProverbs31": "Salmos e Provérbios em 31 dias",
+  "planGospels30": "Evangelhos em 30 dias",
+  "planBibleYearDesc": "De Gênesis a Apocalipse, de 3 a 4 capítulos por dia.",
+  "planNewTestament90Desc": "De Mateus a Apocalipse, cerca de 3 capítulos por dia.",
+  "planPsalmsProverbs31Desc": "Um capítulo de Provérbios e alguns Salmos por dia, em um mês.",
+  "planGospels30Desc": "A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia."
 }

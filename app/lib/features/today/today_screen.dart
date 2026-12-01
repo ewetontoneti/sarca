@@ -1,0 +1,193 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/bible/bible_ref.dart';
+import '../../core/clock.dart';
+import '../../core/plans/basic_plans.dart';
+import '../../core/plans/plan_progress.dart';
+import '../../l10n/app_localizations.dart';
+import '../plans/plan_providers.dart';
+import '../plans/plan_texts.dart';
+import '../progress/streak_card.dart';
+import '../settings/reader_settings.dart';
+import 'today_providers.dart';
+import 'verse_of_day_card.dart';
+
+/// "Bom dia" (5–11h), "Boa tarde" (12–17h) ou "Boa noite", pela hora local.
+String greeting(AppLocalizations l, DateTime now) {
+  if (now.hour >= 5 && now.hour < 12) return l.goodMorning;
+  if (now.hour >= 12 && now.hour < 18) return l.goodAfternoon;
+  return l.goodEvening;
+}
+
+/// Aba Hoje: saudação, sequência, versículo do dia, devocional, plano atual
+/// e "continuar leitura".
+class TodayScreen extends ConsumerWidget {
+  const TodayScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final now = ref.watch(clockProvider).now();
+    return Scaffold(
+      appBar: AppBar(title: Text(greeting(l, now))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          StreakCard(onTap: () => context.go('/eu/progresso')),
+          const SizedBox(height: 12),
+          const VerseOfDayCard(),
+          const SizedBox(height: 12),
+          const _DevotionalCard(),
+          const SizedBox(height: 12),
+          const _PlanCard(),
+          const SizedBox(height: 12),
+          const _ContinueReadingCard(),
+        ],
+      ),
+    );
+  }
+}
+
+class _DevotionalCard extends ConsumerWidget {
+  const _DevotionalCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final devotional = ref.watch(todayDevotionalProvider);
+    final read = ref.watch(devotionalReadTodayProvider).value ?? false;
+    final d = devotional.value;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: d == null ? null : () => context.go('/hoje/devocional'),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.devotionalOfDay, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              if (devotional.isLoading)
+                const SizedBox(height: 32)
+              else if (d == null)
+                Text(l.devotionalComingSoon)
+              else ...[
+                Text(d.title, style: theme.textTheme.headlineSmall),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    if (read) ...[
+                      Icon(
+                        Icons.check_circle,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(l.readToday, style: theme.textTheme.titleSmall),
+                    ] else
+                      FilledButton(
+                        onPressed: () => context.go('/hoje/devocional'),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(120, 48),
+                        ),
+                        child: Text(l.readNow),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlanCard extends ConsumerWidget {
+  const _PlanCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final enrollments = ref.watch(activeEnrollmentsProvider).value;
+    final current = enrollments?.firstOrNull;
+    final planId = current == null ? null : planIdFromName(current.planId);
+
+    if (current == null || planId == null) {
+      return Card(
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 8,
+          ),
+          leading: const Icon(Icons.event_note),
+          title: Text(l.choosePlan),
+          subtitle: Text(l.choosePlanHint),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go('/planos'),
+        ),
+      );
+    }
+    final plan = planById(planId);
+    final done = ref.watch(planDaysDoneProvider(current.id)).value ?? const {};
+    final next = nextDayToRead(done, plan.days);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.currentPlan, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text(planTitle(l, planId), style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 4),
+            Text(
+              next == null ? l.planFinishedShort : l.planDayOf(next, plan.days),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => context.go(
+                next == null
+                    ? '/planos/${planId.name}'
+                    : '/planos/${planId.name}/dia/$next',
+              ),
+              style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
+              child: Text(
+                next == null ? planTitle(l, planId) : l.readPlanDay(next),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinueReadingCard extends ConsumerWidget {
+  const _ContinueReadingCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final pos = ref.watch(readerSettingsProvider.select((s) => s.lastPosition));
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        leading: const Icon(Icons.menu_book),
+        title: Text(
+          l.continueReading(
+            format(BibleRef(pos.book, pos.chapter, null, null)),
+          ),
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.go('/biblia'),
+      ),
+    );
+  }
+}

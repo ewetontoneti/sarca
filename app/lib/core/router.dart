@@ -13,7 +13,8 @@ import '../features/settings/reader_settings_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/shell/plans_placeholder.dart';
-import '../features/shell/today_placeholder.dart';
+import '../features/today/devotional_screen.dart';
+import '../features/today/today_screen.dart';
 import '../features/worship/worship_mode_screen.dart';
 import 'bible/books.dart';
 import 'theme/sarca_theme.dart';
@@ -58,7 +59,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/hoje',
-                builder: (_, _) => const TodayPlaceholder(),
+                builder: (_, _) => const TodayScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'devocional',
+                    builder: (_, _) => const DevotionalScreen(),
+                  ),
+                ],
               ),
             ],
           ),

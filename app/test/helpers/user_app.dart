@@ -7,6 +7,7 @@ import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/user/user_database.dart';
 
 import 'app_harness.dart';
+import 'fake_bible_repository.dart';
 import 'fixed_clock.dart';
 
 /// Hoje nos testes: terça, 1º/12/2026, 10h.
@@ -18,6 +19,7 @@ Future<UserDatabase> pumpUserApp(
   Map<String, Object> prefs = const {},
   Future<void> Function(UserDataRepository repo)? seed,
   FixedClock? clock,
+  FakeBibleRepository? repo,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
@@ -26,7 +28,7 @@ Future<UserDatabase> pumpUserApp(
   await t.pumpWidget(
     ProviderScope(
       overrides: [
-        ...await testOverrides(prefs: prefs, userDb: db),
+        ...await testOverrides(repo: repo, prefs: prefs, userDb: db),
         clockProvider.overrideWithValue(clock),
       ],
       child: const SarcaApp(),
