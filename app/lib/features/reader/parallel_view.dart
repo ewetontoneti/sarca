@@ -32,6 +32,7 @@ class ParallelView extends StatelessWidget {
     this.marks,
     this.onLeftTap,
     this.onRightTap,
+    this.footer,
   });
 
   final List<AlignedRow> rows;
@@ -44,6 +45,9 @@ class ParallelView extends StatelessWidget {
   /// Marcas do capítulo (valem para as duas colunas: mesma numeração).
   final VerseMarks? marks;
   final VerseTapCallback? onLeftTap, onRightTap;
+
+  /// Depois da última linha (ex.: "Concluí este capítulo").
+  final Widget? footer;
 
   static const wideBreakpoint = 600.0;
 
@@ -85,6 +89,7 @@ class ParallelView extends StatelessWidget {
           itemSpacing: fontSize * (wide ? 0.45 : 0.7),
           highlightIndex: h == null ? null : _rowIndexOf(h),
           onHighlightDone: onHighlightDone,
+          footer: footer,
           itemBuilder: (context, i) {
             if (i == 0) {
               return wide

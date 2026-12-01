@@ -12,8 +12,11 @@ Future<void> showNoteEditor(
 }) {
   return showDialog<void>(
     context: context,
-    builder: (_) =>
-        _NoteEditorDialog(reference: reference, initial: initial, onSave: onSave),
+    builder: (_) => _NoteEditorDialog(
+      reference: reference,
+      initial: initial,
+      onSave: onSave,
+    ),
   );
 }
 

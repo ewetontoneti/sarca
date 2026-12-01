@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/bible/books.dart';
 import '../../core/bible/chapter_nav.dart';
+import '../progress/progress_providers.dart';
 import '../settings/reader_settings.dart';
 import 'book_picker_screen.dart';
 
@@ -19,6 +20,8 @@ class ChapterPickerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final read =
+        ref.watch(readChaptersOfBookProvider(book.number)).value ?? const {};
     return Scaffold(
       appBar: AppBar(title: Text(book.name)),
       body: ListView(
@@ -26,6 +29,7 @@ class ChapterPickerScreen extends ConsumerWidget {
         children: [
           PickerGrid(
             labels: [for (var c = 1; c <= book.chapters; c++) '$c'],
+            done: {for (final c in read) c - 1},
             onTap: (i) {
               ref
                   .read(readerSettingsProvider.notifier)

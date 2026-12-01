@@ -126,5 +126,23 @@
   "copyVerse": "Copiar",
   "copied": "Versículo copiado",
   "hasNoteSemantics": "com anotação",
-  "favoriteSemantics": "favorito"
+  "favoriteSemantics": "favorito",
+  "markChapterDone": "Concluí este capítulo",
+  "chapterDone": "Capítulo lido",
+  "achievementUnlocked": "Conquista: {title}",
+  "@achievementUnlocked": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "readSemantics": "lido",
+  "achFirstChapter": "Primeiro capítulo",
+  "achStreak7": "7 dias seguidos",
+  "achStreak30": "30 dias seguidos",
+  "achGospels": "Os quatro Evangelhos",
+  "achPsalms": "Todos os Salmos",
+  "achNewTestament": "Novo Testamento completo",
+  "achWholeBible": "A Bíblia inteira"
 }

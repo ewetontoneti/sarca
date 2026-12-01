@@ -507,6 +507,72 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'favorito'**
   String get favoriteSemantics;
+
+  /// No description provided for @markChapterDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluí este capítulo'**
+  String get markChapterDone;
+
+  /// No description provided for @chapterDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capítulo lido'**
+  String get chapterDone;
+
+  /// No description provided for @achievementUnlocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conquista: {title}'**
+  String achievementUnlocked(String title);
+
+  /// No description provided for @readSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'lido'**
+  String get readSemantics;
+
+  /// No description provided for @achFirstChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Primeiro capítulo'**
+  String get achFirstChapter;
+
+  /// No description provided for @achStreak7.
+  ///
+  /// In pt, this message translates to:
+  /// **'7 dias seguidos'**
+  String get achStreak7;
+
+  /// No description provided for @achStreak30.
+  ///
+  /// In pt, this message translates to:
+  /// **'30 dias seguidos'**
+  String get achStreak30;
+
+  /// No description provided for @achGospels.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os quatro Evangelhos'**
+  String get achGospels;
+
+  /// No description provided for @achPsalms.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os Salmos'**
+  String get achPsalms;
+
+  /// No description provided for @achNewTestament.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Testamento completo'**
+  String get achNewTestament;
+
+  /// No description provided for @achWholeBible.
+  ///
+  /// In pt, this message translates to:
+  /// **'A Bíblia inteira'**
+  String get achWholeBible;
 }
 
 class _AppLocalizationsDelegate

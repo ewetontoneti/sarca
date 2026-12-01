@@ -236,4 +236,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get favoriteSemantics => 'favorito';
+
+  @override
+  String get markChapterDone => 'Concluí este capítulo';
+
+  @override
+  String get chapterDone => 'Capítulo lido';
+
+  @override
+  String achievementUnlocked(String title) {
+    return 'Conquista: $title';
+  }
+
+  @override
+  String get readSemantics => 'lido';
+
+  @override
+  String get achFirstChapter => 'Primeiro capítulo';
+
+  @override
+  String get achStreak7 => '7 dias seguidos';
+
+  @override
+  String get achStreak30 => '30 dias seguidos';
+
+  @override
+  String get achGospels => 'Os quatro Evangelhos';
+
+  @override
+  String get achPsalms => 'Todos os Salmos';
+
+  @override
+  String get achNewTestament => 'Novo Testamento completo';
+
+  @override
+  String get achWholeBible => 'A Bíblia inteira';
 }

@@ -9,6 +9,7 @@ import '../../data/content/bible_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/progress_providers.dart';
 import '../settings/reader_settings.dart';
+import 'chapter_done_footer.dart';
 import 'parallel_view.dart';
 import 'reader_providers.dart';
 import 'translation_sheet.dart';
@@ -166,6 +167,7 @@ class _ChapterPage extends ConsumerWidget {
               ref.read(pendingVerseProvider.notifier).clear(),
           marks: marks,
           onVerseTap: tapFor(main?.shortName ?? ''),
+          footer: ChapterDoneFooter(pos: pos),
         ),
       );
     }
@@ -186,6 +188,7 @@ class _ChapterPage extends ConsumerWidget {
       marks: marks,
       onLeftTap: tapFor(main.shortName),
       onRightTap: tapFor(parallel.shortName),
+      footer: ChapterDoneFooter(pos: pos),
     );
   }
 }
