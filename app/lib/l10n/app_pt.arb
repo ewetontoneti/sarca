@@ -144,5 +144,54 @@
   "achGospels": "Os quatro Evangelhos",
   "achPsalms": "Todos os Salmos",
   "achNewTestament": "Novo Testamento completo",
-  "achWholeBible": "A Bíblia inteira"
+  "achWholeBible": "A Bíblia inteira",
+  "myProgress": "Meu progresso",
+  "streakDays": "{count, plural, =0{Nenhum dia seguido} =1{1 dia seguido} other{{count} dias seguidos}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bestStreak": "Melhor sequência: {count}",
+  "@bestStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "graceUsed": "Dia de graça usado esta semana",
+  "graceExplain": "Se um dia passar sem leitura, a sequência não se perde: cada semana tem um dia de graça automático.",
+  "percentRead": "{percent}% da Bíblia",
+  "@percentRead": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "chaptersRead": "{count, plural, =0{Nenhum capítulo lido} =1{1 capítulo lido} other{{count} capítulos lidos}}",
+  "@chaptersRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementsTitle": "Conquistas",
+  "achievementDone": "conquistada",
+  "achievementLocked": "bloqueada",
+  "achFirstChapterDesc": "Conclua o seu primeiro capítulo.",
+  "achStreak7Desc": "Leia 7 dias seguidos.",
+  "achStreak30Desc": "Leia 30 dias seguidos.",
+  "achGospelsDesc": "Leia Mateus, Marcos, Lucas e João inteiros.",
+  "achPsalmsDesc": "Leia os 150 Salmos.",
+  "achNewTestamentDesc": "Leia de Mateus a Apocalipse.",
+  "achWholeBibleDesc": "Leia todos os 1.189 capítulos.",
+  "highlightsTitle": "Destaques",
+  "notesTitle": "Anotações",
+  "favoritesTitle": "Favoritos",
+  "emptyMarks": "Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar."
 }

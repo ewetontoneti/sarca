@@ -271,4 +271,91 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get achWholeBible => 'A Bíblia inteira';
+
+  @override
+  String get myProgress => 'Meu progresso';
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias seguidos',
+      one: '1 dia seguido',
+      zero: 'Nenhum dia seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bestStreak(int count) {
+    return 'Melhor sequência: $count';
+  }
+
+  @override
+  String get graceUsed => 'Dia de graça usado esta semana';
+
+  @override
+  String get graceExplain =>
+      'Se um dia passar sem leitura, a sequência não se perde: cada semana tem um dia de graça automático.';
+
+  @override
+  String percentRead(String percent) {
+    return '$percent% da Bíblia';
+  }
+
+  @override
+  String chaptersRead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count capítulos lidos',
+      one: '1 capítulo lido',
+      zero: 'Nenhum capítulo lido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsTitle => 'Conquistas';
+
+  @override
+  String get achievementDone => 'conquistada';
+
+  @override
+  String get achievementLocked => 'bloqueada';
+
+  @override
+  String get achFirstChapterDesc => 'Conclua o seu primeiro capítulo.';
+
+  @override
+  String get achStreak7Desc => 'Leia 7 dias seguidos.';
+
+  @override
+  String get achStreak30Desc => 'Leia 30 dias seguidos.';
+
+  @override
+  String get achGospelsDesc => 'Leia Mateus, Marcos, Lucas e João inteiros.';
+
+  @override
+  String get achPsalmsDesc => 'Leia os 150 Salmos.';
+
+  @override
+  String get achNewTestamentDesc => 'Leia de Mateus a Apocalipse.';
+
+  @override
+  String get achWholeBibleDesc => 'Leia todos os 1.189 capítulos.';
+
+  @override
+  String get highlightsTitle => 'Destaques';
+
+  @override
+  String get notesTitle => 'Anotações';
+
+  @override
+  String get favoritesTitle => 'Favoritos';
+
+  @override
+  String get emptyMarks =>
+      'Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar.';
 }

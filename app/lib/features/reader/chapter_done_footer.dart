@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/bible/chapter_nav.dart';
 import '../../l10n/app_localizations.dart';
-import '../progress/achievement_texts.dart';
+import '../progress/progress_texts.dart';
 import '../progress/progress_providers.dart';
 
 /// Rodapé do capítulo: "Concluí este capítulo" ↔ "Capítulo lido" (desmarca).

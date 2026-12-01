@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/about/credits_screen.dart';
+import '../features/progress/marks_list_screen.dart';
+import '../features/progress/progress_screen.dart';
 import '../features/reader/book_picker_screen.dart';
 import '../features/reader/chapter_picker_screen.dart';
 import '../features/reader/reader_screen.dart';
@@ -105,6 +107,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'creditos',
                     builder: (_, _) => const CreditsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'progresso',
+                    builder: (_, _) => const ProgressScreen(),
+                  ),
+                  GoRoute(
+                    path: 'marcas/:kind',
+                    redirect: (_, state) =>
+                        markKindFromPath(state.pathParameters['kind']) == null
+                        ? '/eu'
+                        : null,
+                    builder: (_, state) => MarksListScreen(
+                      kind: markKindFromPath(state.pathParameters['kind'])!,
+                    ),
                   ),
                 ],
               ),

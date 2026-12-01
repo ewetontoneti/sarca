@@ -573,6 +573,132 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'A Bíblia inteira'**
   String get achWholeBible;
+
+  /// No description provided for @myProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu progresso'**
+  String get myProgress;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum dia seguido} =1{1 dia seguido} other{{count} dias seguidos}}'**
+  String streakDays(int count);
+
+  /// No description provided for @bestStreak.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor sequência: {count}'**
+  String bestStreak(int count);
+
+  /// No description provided for @graceUsed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia de graça usado esta semana'**
+  String get graceUsed;
+
+  /// No description provided for @graceExplain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se um dia passar sem leitura, a sequência não se perde: cada semana tem um dia de graça automático.'**
+  String get graceExplain;
+
+  /// No description provided for @percentRead.
+  ///
+  /// In pt, this message translates to:
+  /// **'{percent}% da Bíblia'**
+  String percentRead(String percent);
+
+  /// No description provided for @chaptersRead.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum capítulo lido} =1{1 capítulo lido} other{{count} capítulos lidos}}'**
+  String chaptersRead(int count);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conquistas'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'conquistada'**
+  String get achievementDone;
+
+  /// No description provided for @achievementLocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'bloqueada'**
+  String get achievementLocked;
+
+  /// No description provided for @achFirstChapterDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conclua o seu primeiro capítulo.'**
+  String get achFirstChapterDesc;
+
+  /// No description provided for @achStreak7Desc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia 7 dias seguidos.'**
+  String get achStreak7Desc;
+
+  /// No description provided for @achStreak30Desc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia 30 dias seguidos.'**
+  String get achStreak30Desc;
+
+  /// No description provided for @achGospelsDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia Mateus, Marcos, Lucas e João inteiros.'**
+  String get achGospelsDesc;
+
+  /// No description provided for @achPsalmsDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia os 150 Salmos.'**
+  String get achPsalmsDesc;
+
+  /// No description provided for @achNewTestamentDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia de Mateus a Apocalipse.'**
+  String get achNewTestamentDesc;
+
+  /// No description provided for @achWholeBibleDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leia todos os 1.189 capítulos.'**
+  String get achWholeBibleDesc;
+
+  /// No description provided for @highlightsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Destaques'**
+  String get highlightsTitle;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anotações'**
+  String get notesTitle;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritos'**
+  String get favoritesTitle;
+
+  /// No description provided for @emptyMarks.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada por aqui ainda. No leitor, toque num versículo para destacar, anotar ou favoritar.'**
+  String get emptyMarks;
 }
 
 class _AppLocalizationsDelegate

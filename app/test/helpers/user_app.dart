@@ -1,0 +1,46 @@
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sarca/app.dart';
+import 'package:sarca/core/clock.dart';
+import 'package:sarca/data/user/user_data_repository.dart';
+import 'package:sarca/data/user/user_database.dart';
+
+import 'app_harness.dart';
+import 'fixed_clock.dart';
+
+/// Hoje nos testes: terça, 1º/12/2026, 10h.
+final kTestNow = DateTime(2026, 12, 1, 10);
+
+/// Monta o app com um banco do usuário em memória, já preenchido por [seed].
+Future<UserDatabase> pumpUserApp(
+  WidgetTester t, {
+  Map<String, Object> prefs = const {},
+  Future<void> Function(UserDataRepository repo)? seed,
+}) async {
+  final db = UserDatabase.forTesting(NativeDatabase.memory());
+  addTearDown(db.close);
+  final clock = FixedClock(kTestNow);
+  if (seed != null) await seed(UserDataRepository(db, clock));
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...await testOverrides(prefs: prefs, userDb: db),
+        clockProvider.overrideWithValue(clock),
+      ],
+      child: const SarcaApp(),
+    ),
+  );
+  await t.pumpAndSettle();
+  return db;
+}
+
+/// Toca e deixa o banco terminar todas as etapas no relógio falso.
+Future<void> tapAndFlush(WidgetTester t, Finder f) async {
+  await t.tap(f);
+  for (var i = 0; i < 5; i++) {
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump(const Duration(milliseconds: 20));
+  }
+  await t.pumpAndSettle();
+}
