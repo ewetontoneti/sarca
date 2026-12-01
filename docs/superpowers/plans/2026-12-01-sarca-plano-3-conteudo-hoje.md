@@ -281,6 +281,6 @@ testWidgets('sair do plano pede confirmação e mantém os capítulos lidos', ..
 
 ### Task 8: Verificação final
 
-- [ ] **Step 1:** `flutter test --concurrency=1` (suíte inteira) e `flutter analyze`: tudo passa, sem avisos.
-- [ ] **Step 2:** `flutter build apk --debug` (a tarefa `validateContent` precisa aparecer e passar), copiar para `C:\appbiblia\apk-teste\Sarca-teste.apk` e rodar `gradlew --stop`.
+- [x] **Step 1:** `flutter test --concurrency=1` (suíte inteira) e `flutter analyze`: tudo passa, sem avisos.
+- [x] **Step 2:** `flutter build apk --debug` (a tarefa `validateContent` precisa aparecer e passar), copiar para `C:\appbiblia\apk-teste\Sarca-teste.apk` e rodar `gradlew --stop`.
 - [ ] **Step 3: Commit + `git push`.** No celular (pelo dono): abrir a aba Hoje, ler o devocional e concluir, tocar no versículo do dia, começar "Salmos e Provérbios", concluir o dia 1, fechar e reabrir o app e conferir se tudo ficou.
