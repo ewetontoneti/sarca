@@ -14,6 +14,8 @@ const _bible = {
   ('blivre', 45, 8, 28): 'E sabemos que todas as coisas contribuem.',
   ('blivre', 25, 3, 22): 'As misericórdias do Senhor.',
   ('blivre', 25, 3, 23): 'Novas são a cada manhã.',
+  // Só na NBV: a referência do versículo-chave precisa existir na BLIVRE.
+  ('nbv', 19, 23, 1): 'O Senhor é o meu pastor.',
 };
 
 ({int verse, String text})? lookup(String tr, int b, int c, int v) {
@@ -116,6 +118,23 @@ void main() {
       devotionals: {'12-02': devo(application: 'Vamos rezar juntos.')},
     );
     expect(e.single.message, contains('rezar'));
+  });
+
+  test('outras formas de "rezar" também falham', () {
+    for (final w in ['rezava', 'reze', 'rezei', 'rezemos', 'Rezaram']) {
+      final e = run(devotionals: {'12-02': devo(application: 'Ele $w ali.')});
+      expect(e, isNotEmpty, reason: w);
+    }
+  });
+
+  test('versículo-chave que não existe na BLIVRE falha', () {
+    final e = run(
+      devotionals: {
+        '12-02': devo(ref: 'Sl 23:1', text: 'O Senhor é o meu pastor.'),
+      },
+    );
+    expect(e, isNotEmpty);
+    expect(e.first.message, contains('Sl 23:1'));
   });
 
   test('"você" na oração falha; na reflexão passa', () {

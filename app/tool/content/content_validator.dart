@@ -26,7 +26,7 @@ class ContentError {
 const _translations = {'blivre': 'BLIVRE', 'nbv': 'NBV'};
 final _keyPattern = RegExp(r'^\d\d-\d\d$');
 final _banned = RegExp(
-  r'(?<!\p{L})(rezar|reza|rezas|rezou|rezando|rezo|rezem|rezamos)(?!\p{L})',
+  r'(?<!\p{L})rez[aeioáé]\p{L}*',
   caseSensitive: false,
   unicode: true,
 );
@@ -131,6 +131,8 @@ List<ContentError> validateContent({
         ContentError(where, 'tradução desconhecida: ${d.verse.translation}'),
       );
     } else {
+      // A referência precisa existir na BLIVRE (regra a) e na tradução citada.
+      if (d.verse.translation != 'blivre') blocks(where, d.verse.ref, 'blivre');
       final found = blocks(where, d.verse.ref, d.verse.translation);
       if (found != null) {
         final expected = normalizeQuote(found.map((b) => b.text).join(' '));
