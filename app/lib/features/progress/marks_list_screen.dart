@@ -106,6 +106,9 @@ class _MarkTile extends ConsumerWidget {
       onTap: () {
         ref.read(readerSettingsProvider.notifier).setLastPosition(pos);
         ref.read(pendingVerseProvider.notifier).set(pos, r.verse);
+        ref
+            .read(readerReturnProvider.notifier)
+            .set(GoRouterState.of(context).uri.toString());
         context.go('/biblia');
       },
     );

@@ -21,7 +21,7 @@
   "oldTestament": "Antigo Testamento",
   "newTestament": "Novo Testamento",
   "chooseBook": "Livros",
-  "chooseChapter": "Capítulos",
+  "chooseChapter": "Escolha o capítulo",
   "chooseBookAndChapter": "Escolher livro e capítulo",
   "translation": "Tradução",
   "sideBySide": "Lado a lado",
@@ -203,5 +203,7 @@
   "groupActs": "Atos",
   "groupPaul": "Cartas de Paulo",
   "groupGeneral": "Cartas gerais",
-  "groupRevelation": "Apocalipse"
+  "groupRevelation": "Apocalipse",
+  "back": "Voltar",
+  "backToReading": "Voltar à leitura"
 }

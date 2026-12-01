@@ -91,7 +91,7 @@ void main() {
     await t.tap(find.byTooltip('Escolher livro e capítulo'));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(
-      find.text('Sl'),
+      find.text('Salmos'),
       300,
       scrollable: find
           .descendant(
@@ -100,7 +100,9 @@ void main() {
           )
           .first,
     );
-    await t.tap(find.text('Sl'));
+    await t.ensureVisible(find.text('Salmos'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Salmos'));
     await t.pumpAndSettle();
     await t.tap(find.text('23'));
     await t.pumpAndSettle();

@@ -33,6 +33,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               data: sarcaDarkTheme(),
               child: BookPickerScreen(
                 onBook: (context, b) => context.go('/culto/livros/${b.number}'),
+                closeTo: '/culto',
               ),
             ),
             routes: [

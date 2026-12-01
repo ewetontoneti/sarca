@@ -67,3 +67,29 @@ final verseExistsProvider = FutureProvider.autoDispose
       final repo = await ref.watch(bibleRepositoryProvider.future);
       return repo.verseExists(arg.$1, arg.$2);
     });
+
+/// De onde o leitor foi aberto (busca ou lista de marcas): o leitor mostra
+/// uma seta para voltar a essa rota. Nulo quando aberto pela aba.
+class ReaderReturnNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void set(String route) => state = route;
+  void clear() => state = null;
+}
+
+final readerReturnProvider = NotifierProvider<ReaderReturnNotifier, String?>(
+  ReaderReturnNotifier.new,
+);
+
+/// Último texto buscado: ao voltar do leitor, a busca reaparece igual.
+class LastSearchNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+
+  void set(String q) => state = q;
+}
+
+final lastSearchProvider = NotifierProvider<LastSearchNotifier, String>(
+  LastSearchNotifier.new,
+);

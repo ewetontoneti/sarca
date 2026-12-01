@@ -12,8 +12,11 @@ import '../progress/progress_providers.dart';
 /// Grade de livros (abreviações), separada em Antigo e Novo Testamento.
 /// [onBook] decide o que acontece ao tocar; o padrão abre os capítulos.
 class BookPickerScreen extends ConsumerWidget {
-  const BookPickerScreen({super.key, this.onBook});
+  const BookPickerScreen({super.key, this.onBook, this.closeTo = '/biblia'});
   final void Function(BuildContext context, Book book)? onBook;
+
+  /// Para onde o X ("Voltar à leitura") leva.
+  final String closeTo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,8 +59,10 @@ class BookPickerScreen extends ConsumerWidget {
               child: Text(name, style: Theme.of(context).textTheme.titleSmall),
             ),
             PickerGrid(
-              labels: [for (final b in books) b.abbrev],
-              tooltips: [for (final b in books) b.name],
+              labels: [for (final b in books) b.name],
+              minTile: 170,
+              minColumns: 2,
+              aspectRatio: 2.8,
               done: {
                 for (var i = 0; i < books.length; i++)
                   if (done.contains(first - 1 + i)) i,
@@ -71,7 +76,16 @@ class BookPickerScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.chooseBook)),
+      appBar: AppBar(
+        title: Text(l.chooseBook),
+        actions: [
+          IconButton(
+            tooltip: l.backToReading,
+            icon: const Icon(Icons.close),
+            onPressed: () => context.go(closeTo),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -128,6 +142,8 @@ class PickerGrid extends StatelessWidget {
     this.done = const {},
     this.color,
     this.minTile = 64,
+    this.minColumns = 4,
+    this.aspectRatio = 1.1,
   });
 
   final List<String> labels;
@@ -140,13 +156,17 @@ class PickerGrid extends StatelessWidget {
   /// Fundo dos botões não lidos (padrão: surfaceContainerHighest).
   final Color? color;
   final double minTile;
+  final int minColumns;
+
+  /// Largura ÷ altura de cada botão.
+  final double aspectRatio;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, c) {
-        final columns = max(4, c.maxWidth ~/ minTile);
+        final columns = max(minColumns, c.maxWidth ~/ minTile);
         return GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -154,7 +174,7 @@ class PickerGrid extends StatelessWidget {
             crossAxisCount: columns,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            childAspectRatio: 1.1,
+            childAspectRatio: aspectRatio,
           ),
           itemCount: labels.length,
           itemBuilder: (context, i) {
@@ -174,7 +194,19 @@ class PickerGrid extends StatelessWidget {
                 onTap: () => onTap(i),
                 child: Stack(
                   children: [
-                    Center(child: Text(labels[i], style: textStyle)),
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            labels[i],
+                            style: textStyle,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ),
                     if (isDone)
                       Positioned(
                         top: 4,

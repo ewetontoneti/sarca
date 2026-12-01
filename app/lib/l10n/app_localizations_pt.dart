@@ -73,7 +73,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chooseBook => 'Livros';
 
   @override
-  String get chooseChapter => 'Capítulos';
+  String get chooseChapter => 'Escolha o capítulo';
 
   @override
   String get chooseBookAndChapter => 'Escolher livro e capítulo';
@@ -388,4 +388,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get groupRevelation => 'Apocalipse';
+
+  @override
+  String get back => 'Voltar';
+
+  @override
+  String get backToReading => 'Voltar à leitura';
 }

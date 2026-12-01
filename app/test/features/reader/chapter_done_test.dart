@@ -85,20 +85,20 @@ void main() {
     );
     await t.tap(find.text('João 1'));
     await t.pumpAndSettle();
+    final books = find
+        .descendant(
+          of: find.byType(BookPickerScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await t.scrollUntilVisible(find.text('Obadias'), 300, scrollable: books);
     expect(find.bySemanticsLabel('Obadias, lido'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^João, lido')), findsNothing);
 
-    await t.scrollUntilVisible(
-      find.text('Jo'),
-      300,
-      scrollable: find
-          .descendant(
-            of: find.byType(BookPickerScreen),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await t.tap(find.text('Jo'));
+    await t.scrollUntilVisible(find.text('João'), 300, scrollable: books);
+    expect(find.bySemanticsLabel(RegExp(r'^João, lido')), findsNothing);
+    await t.ensureVisible(find.text('João'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('João'));
     await t.pumpAndSettle();
     expect(find.bySemanticsLabel('1, lido'), findsOneWidget);
     expect(find.bySemanticsLabel('2, lido'), findsNothing);

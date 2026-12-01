@@ -23,9 +23,9 @@ class SearchScreen extends ConsumerStatefulWidget {
 }
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
-  final _text = TextEditingController();
+  late final _text = TextEditingController(text: ref.read(lastSearchProvider));
   Timer? _debounce;
-  String _query = '';
+  late String _query = ref.read(lastSearchProvider).trim();
 
   @override
   void dispose() {
@@ -37,13 +37,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   void _onChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(SearchScreen.debounce, () {
-      if (mounted) setState(() => _query = value.trim());
+      if (!mounted) return;
+      ref.read(lastSearchProvider.notifier).set(value);
+      setState(() => _query = value.trim());
     });
   }
 
   void _open(ChapterPos pos, int? verse) {
     ref.read(readerSettingsProvider.notifier).setLastPosition(pos);
     if (verse != null) ref.read(pendingVerseProvider.notifier).set(pos, verse);
+    ref.read(readerReturnProvider.notifier).set('/biblia/busca');
     context.go('/biblia');
   }
 

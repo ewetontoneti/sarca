@@ -53,70 +53,96 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
 
     final pos = settings.lastPosition;
     final book = bookByNumber(pos.book);
+    final returnTo = ref.watch(readerReturnProvider);
 
-    return Scaffold(
-      backgroundColor: palette.background,
-      appBar: AppBar(
-        title: Tooltip(
-          message: l.chooseBookAndChapter,
-          child: InkWell(
-            onTap: () => context.go('/biblia/livros'),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      '${book.name} ${pos.chapter}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+    void goBack() {
+      ref.read(readerReturnProvider.notifier).clear();
+      context.go(returnTo!);
+    }
+
+    // O voltar do Android faz o mesmo que a seta.
+    return PopScope(
+      canPop: returnTo == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && returnTo != null) goBack();
+      },
+      child: Scaffold(
+        backgroundColor: palette.background,
+        appBar: AppBar(
+          leading: returnTo == null
+              ? null
+              : IconButton(
+                  tooltip: l.back,
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: goBack,
+                ),
+          title: Tooltip(
+            message: l.chooseBookAndChapter,
+            child: InkWell(
+              onTap: () {
+                ref.read(readerReturnProvider.notifier).clear();
+                context.go('/biblia/livros');
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        '${book.name} ${pos.chapter}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  if (translation.value case final t?)
-                    Text(
-                      t.shortName,
-                      style: Theme.of(context).textTheme.labelMedium,
-                    ),
-                  const Icon(Icons.arrow_drop_down),
-                ],
+                    const SizedBox(width: 8),
+                    if (translation.value case final t?)
+                      Text(
+                        t.shortName,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                    const Icon(Icons.arrow_drop_down),
+                  ],
+                ),
               ),
             ),
           ),
+          actions: [
+            IconButton(
+              tooltip: l.search,
+              icon: const Icon(Icons.search),
+              onPressed: () {
+                ref.read(readerReturnProvider.notifier).clear();
+                context.go('/biblia/busca');
+              },
+            ),
+            _ReaderMenu(),
+          ],
         ),
-        actions: [
-          IconButton(
-            tooltip: l.search,
-            icon: const Icon(Icons.search),
-            onPressed: () => context.go('/biblia/busca'),
+        body: translation.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          // Refaz desde a instalação do banco (ex.: falta de espaço na 1ª vez).
+          error: (_, _) => _LoadError(
+            onRetry: () {
+              ref.invalidate(contentDatabaseProvider);
+              ref.invalidate(bibleRepositoryProvider);
+            },
           ),
-          _ReaderMenu(),
-        ],
-      ),
-      body: translation.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        // Refaz desde a instalação do banco (ex.: falta de espaço na 1ª vez).
-        error: (_, _) => _LoadError(
-          onRetry: () {
-            ref.invalidate(contentDatabaseProvider);
-            ref.invalidate(bibleRepositoryProvider);
-          },
-        ),
-        data: (t) => PageView.builder(
-          controller: _controllerFor(pos),
-          itemCount: kTotalChapters,
-          onPageChanged: (i) {
-            final pos = chapterAt(i);
-            ref.read(readerSettingsProvider.notifier).setLastPosition(pos);
-            // Saiu do capítulo destacado: o destaque não volta depois.
-            final pending = ref.read(pendingVerseProvider);
-            if (pending != null && pending.pos != pos) {
-              ref.read(pendingVerseProvider.notifier).clear();
-            }
-          },
-          itemBuilder: (_, i) =>
-              _ChapterPage(translationId: t.id, pos: chapterAt(i)),
+          data: (t) => PageView.builder(
+            controller: _controllerFor(pos),
+            itemCount: kTotalChapters,
+            onPageChanged: (i) {
+              final pos = chapterAt(i);
+              ref.read(readerSettingsProvider.notifier).setLastPosition(pos);
+              // Saiu do capítulo destacado: o destaque não volta depois.
+              final pending = ref.read(pendingVerseProvider);
+              if (pending != null && pending.pos != pos) {
+                ref.read(pendingVerseProvider.notifier).clear();
+              }
+            },
+            itemBuilder: (_, i) =>
+                _ChapterPage(translationId: t.id, pos: chapterAt(i)),
+          ),
         ),
       ),
     );

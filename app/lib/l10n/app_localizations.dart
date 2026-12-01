@@ -223,7 +223,7 @@ abstract class AppLocalizations {
   /// No description provided for @chooseChapter.
   ///
   /// In pt, this message translates to:
-  /// **'Capítulos'**
+  /// **'Escolha o capítulo'**
   String get chooseChapter;
 
   /// No description provided for @chooseBookAndChapter.
@@ -759,6 +759,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Apocalipse'**
   String get groupRevelation;
+
+  /// No description provided for @back.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get back;
+
+  /// No description provided for @backToReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar à leitura'**
+  String get backToReading;
 }
 
 class _AppLocalizationsDelegate
