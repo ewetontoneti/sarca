@@ -104,7 +104,11 @@ class Achievements extends Table {
 class UserDatabase extends _$UserDatabase {
   UserDatabase(super.executor);
 
-  UserDatabase.forTesting(super.executor);
+  /// Para testes: fecha os streams na hora em que o último ouvinte sai, sem o
+  /// timer de uma volta do event loop que o drift usa por padrão (que os
+  /// testes de widget acusam como "Timer still pending").
+  UserDatabase.forTesting(QueryExecutor executor)
+    : super(DatabaseConnection(executor, closeStreamsSynchronously: true));
 
   /// Abre (ou cria) o arquivo num isolate separado.
   factory UserDatabase.open(File file) =>

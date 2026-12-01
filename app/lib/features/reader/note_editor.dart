@@ -10,44 +10,75 @@ Future<void> showNoteEditor(
   required String? initial,
   required Future<void> Function(String text) onSave,
 }) {
-  final controller = TextEditingController(text: initial ?? '');
   return showDialog<void>(
     context: context,
-    builder: (dialog) {
-      final l = AppLocalizations.of(dialog);
-      return AlertDialog(
-        title: Text(reference),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          minLines: 3,
-          maxLines: 8,
-          maxLength: kMaxNoteLength,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(hintText: l.notePlaceholder),
-        ),
-        actions: [
-          if (initial != null)
-            TextButton(
-              onPressed: () async {
-                await onSave('');
-                if (dialog.mounted) Navigator.of(dialog).pop();
-              },
-              child: Text(l.deleteNote),
-            ),
+    builder: (_) =>
+        _NoteEditorDialog(reference: reference, initial: initial, onSave: onSave),
+  );
+}
+
+/// O diálogo é dono do controlador e só o descarta quando sai da árvore
+/// (depois da animação de fechamento), nunca antes.
+class _NoteEditorDialog extends StatefulWidget {
+  const _NoteEditorDialog({
+    required this.reference,
+    required this.initial,
+    required this.onSave,
+  });
+
+  final String reference;
+  final String? initial;
+  final Future<void> Function(String text) onSave;
+
+  @override
+  State<_NoteEditorDialog> createState() => _NoteEditorDialogState();
+}
+
+class _NoteEditorDialogState extends State<_NoteEditorDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial ?? '',
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveAndClose(String text) async {
+    await widget.onSave(text);
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(widget.reference),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        minLines: 3,
+        maxLines: 8,
+        maxLength: kMaxNoteLength,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(hintText: l.notePlaceholder),
+      ),
+      actions: [
+        if (widget.initial != null)
           TextButton(
-            onPressed: () => Navigator.of(dialog).pop(),
-            child: Text(l.cancel),
+            onPressed: () => _saveAndClose(''),
+            child: Text(l.deleteNote),
           ),
-          FilledButton(
-            onPressed: () async {
-              await onSave(controller.text);
-              if (dialog.mounted) Navigator.of(dialog).pop();
-            },
-            child: Text(l.save),
-          ),
-        ],
-      );
-    },
-  ).whenComplete(controller.dispose);
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.cancel),
+        ),
+        FilledButton(
+          onPressed: () => _saveAndClose(_controller.text),
+          child: Text(l.save),
+        ),
+      ],
+    );
+  }
 }
