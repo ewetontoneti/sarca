@@ -78,9 +78,10 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final previewHeight = min(MediaQuery.sizeOf(context).height * 0.4, 360.0);
+    final previewHeight = min(MediaQuery.sizeOf(context).height * 0.32, 360.0);
+    // Rola se não couber (tela pequena ou letra do aparelho grande).
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,

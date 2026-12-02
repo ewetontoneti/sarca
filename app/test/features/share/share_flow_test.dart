@@ -23,6 +23,14 @@ Future<void> open(WidgetTester t, {DateTime? now}) async {
 final shareButton = find.widgetWithText(FilledButton, 'Compartilhar');
 Finder template(String id) => find.byKey(ValueKey('template-$id'));
 
+/// Toca no Compartilhar da folha (rola até ele se preciso).
+Future<void> tapShare(WidgetTester t) async {
+  await t.ensureVisible(shareButton);
+  await t.pumpAndSettle();
+  await t.tap(shareButton);
+  await t.pumpAndSettle();
+}
+
 /// Abre a folha pelo botão Compartilhar do cartão do versículo do dia.
 Future<void> shareFromCard(WidgetTester t) async {
   final button = find.widgetWithText(TextButton, 'Compartilhar');
@@ -44,24 +52,13 @@ void main() {
     await t.tap(find.text('Compartilhar imagem'));
     await t.pumpAndSettle();
     expect(find.byType(ShareSheet), findsOneWidget);
-    for (final id in ['brasa', 'areia', 'sepia', 'noite', 'chama']) {
+    // As 6 miniaturas cabem lado a lado.
+    for (final id in ['brasa', 'areia', 'sepia', 'noite', 'chama', 'simples']) {
       expect(template(id), findsOneWidget, reason: id);
     }
-    await t.scrollUntilVisible(
-      template('simples'),
-      80,
-      scrollable: find
-          .descendant(
-            of: find.byType(ShareSheet),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(template('simples'), findsOneWidget);
     await t.tap(template('noite'));
     await t.pumpAndSettle();
-    await t.tap(shareButton);
-    await t.pumpAndSettle();
+    await tapShare(t);
     expect(share.calls, hasLength(1));
     expect(share.calls.single.template.id, 'noite');
     expect(share.calls.single.text, 'João 1:2 blivre');
@@ -72,8 +69,7 @@ void main() {
       'cartão', (t) async {
     await open(t, now: DateTime(2026, 12, 25, 9));
     await shareFromCard(t);
-    await t.tap(shareButton);
-    await t.pumpAndSettle();
+    await tapShare(t);
     expect(share.calls.single.text, 'Lucas 2:11 blivre');
     expect(share.calls.single.reference, 'Lucas 2:11 · BLIVRE');
     expect(share.calls.single.template.id, 'brasa');
@@ -91,8 +87,7 @@ void main() {
     expect(find.byType(ShareSheet), findsNothing);
 
     await shareFromCard(t);
-    await t.tap(shareButton);
-    await t.pumpAndSettle();
+    await tapShare(t);
     expect(share.calls.single.template.id, 'sepia');
   });
 }
