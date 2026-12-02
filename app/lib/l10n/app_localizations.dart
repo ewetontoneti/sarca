@@ -1156,6 +1156,12 @@ abstract class AppLocalizations {
   /// **'Abra o Sarça para ver o versículo de hoje'**
   String get widgetMissing;
 
+  /// No description provided for @shareError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível compartilhar. Tente de novo.'**
+  String get shareError;
+
   /// No description provided for @reportError.
   ///
   /// In pt, this message translates to:

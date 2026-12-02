@@ -64,6 +64,7 @@ Future<void> initAudioService(ProviderContainer container) async {
       androidNotificationChannelName: 'Leitura em voz alta',
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: true,
+      androidNotificationIcon: 'drawable/ic_stat_sarca',
     ),
   );
 }

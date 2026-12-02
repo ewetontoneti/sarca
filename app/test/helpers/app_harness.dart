@@ -34,6 +34,7 @@ Future<List<Override>> testOverrides({
   FakeHomeWidget? homeWidget,
   FakeShareService? share,
   Future<bool> Function(Uri)? launcher,
+  Future<String> Function()? timezone,
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -59,7 +60,7 @@ Future<List<Override>> testOverrides({
     audioInterruptionsProvider.overrideWithValue(const Stream.empty()),
     // Notificações falsas (permissão dada por padrão) e fuso sem mudança.
     notifierProvider.overrideWithValue(notifier ?? FakeNotifier()),
-    deviceTimezoneProvider.overrideWithValue(() async => 'UTC'),
+    deviceTimezoneProvider.overrideWithValue(timezone ?? () async => 'UTC'),
     // Widget da tela inicial falso.
     homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
     // Compartilhar falso.

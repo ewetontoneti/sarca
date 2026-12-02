@@ -7,6 +7,7 @@ import '../../core/content/devotional.dart';
 import '../../data/content/bible_repository.dart';
 import '../progress/progress_providers.dart';
 import '../reader/reader_providers.dart';
+import '../settings/reader_settings.dart';
 import 'read_aloud_controller.dart';
 
 /// Falas de um capítulo: o título e um item por bloco (18-19 é um só).
@@ -85,7 +86,10 @@ Future<void> listenToChapter(Ref ref, ChapterPos pos) async {
           final service = await ref.read(progressServiceProvider.future);
           await service.completeChapter(pos);
           final next = nextChapter(pos);
-          if (next != null) await listenToChapter(ref, next);
+          if (next == null) return;
+          // A aba Hoje e o leitor acompanham o capítulo que está tocando.
+          ref.read(readerSettingsProvider.notifier).setLastPosition(next);
+          await listenToChapter(ref, next);
         },
       );
 }

@@ -615,6 +615,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
 
   @override
+  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
+
+  @override
   String get reportError => 'Reportar erro';
 
   @override

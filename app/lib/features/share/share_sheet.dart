@@ -58,6 +58,13 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
             template: _template,
             render: () => captureBoundary(_imageKey),
           );
+    } catch (_) {
+      if (mounted) {
+        final l = AppLocalizations.of(context);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.shareError)));
+      }
     } finally {
       if (mounted) setState(() => _sharing = false);
     }

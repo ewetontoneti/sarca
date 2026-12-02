@@ -333,6 +333,7 @@
   "noEmailApp": "Nenhum app de e-mail abriu. Escreva para:",
   "copyEmail": "Copiar e-mail",
   "emailCopied": "E-mail copiado",
+  "shareError": "Não foi possível compartilhar. Tente de novo.",
   "widgetMissing": "Abra o Sarça para ver o versículo de hoje",
   "atTime": "Às {time}",
   "@atTime": {

@@ -28,7 +28,12 @@ Future<void> main() async {
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
   );
   // Voz com a tela apagada e controles na notificação de mídia.
-  await initAudioService(container);
+  try {
+    await initAudioService(container);
+  } catch (e) {
+    // Sem os controles na notificação, mas o app abre.
+    debugPrint('AudioService: $e');
+  }
   await applyDeviceTimezone(container.read(deviceTimezoneProvider));
   runApp(
     UncontrolledProviderScope(container: container, child: const SarcaApp()),

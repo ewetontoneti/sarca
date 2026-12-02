@@ -93,7 +93,12 @@ class DailySync {
       c.minute,
       c.second,
     );
-    await port.cancelAll();
+    // Cancela só as nossas (cancelAll levaria junto a notificação da
+    // leitura em voz alta pausada). 30 = dias de nextOccurrences.
+    for (var i = 0; i < 30; i++) {
+      await port.cancel(kVerseNotifBase + i);
+      await port.cancel(kDevotionalNotifBase + i);
+    }
 
     if (settings.verseOn) {
       final service = await _ref.read(verseOfDayServiceProvider.future);

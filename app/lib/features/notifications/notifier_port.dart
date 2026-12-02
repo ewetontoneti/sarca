@@ -49,7 +49,13 @@ class FlutterLocalNotifier implements NotifierPort {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
-  Future<void> _init() => _ready ??= () async {
+  // Se falhar, a próxima chamada tenta de novo (não guarda o erro).
+  Future<void> _init() => _ready ??= _initOnce().catchError((Object e) {
+    _ready = null;
+    throw e;
+  });
+
+  Future<void> _initOnce() async {
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@drawable/ic_stat_sarca'),
@@ -73,7 +79,7 @@ class FlutterLocalNotifier implements NotifierPort {
         ),
       );
     }
-  }();
+  }
 
   @override
   Future<bool> requestPermission() async {
