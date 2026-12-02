@@ -88,18 +88,27 @@ class PlanDetailScreen extends ConsumerWidget {
           ],
           const SizedBox(height: 16),
           for (var d = 1; d <= info.days; d++)
-            ListTile(
-              leading: Icon(
-                done.contains(d) ? Icons.check_circle : Icons.circle_outlined,
-                color: done.contains(d) ? theme.colorScheme.primary : null,
+            Semantics(
+              label: done.contains(d)
+                  ? '${l.dayN(d)}, ${l.readSemantics}, ${_passages(plan, d)}'
+                  : null,
+              excludeSemantics: done.contains(d),
+              button: true,
+              child: ListTile(
+                minTileHeight: 56,
+                leading: Icon(
+                  done.contains(d) ? Icons.check_circle : Icons.circle_outlined,
+                  color: done.contains(d) ? theme.colorScheme.primary : null,
+                ),
+                title: Text(l.dayN(d)),
+                subtitle: Text(_passages(plan, d)),
+                onTap: () => context.go('/planos/${plan.name}/dia/$d'),
               ),
-              title: Text(l.dayN(d)),
-              subtitle: Text(_passages(plan, d)),
-              onTap: () => context.go('/planos/${plan.name}/dia/$d'),
             ),
           const SizedBox(height: 16),
           Center(
             child: TextButton.icon(
+              style: TextButton.styleFrom(minimumSize: const Size(200, 56)),
               icon: const Icon(Icons.logout),
               label: Text(l.leavePlan),
               onPressed: () => _confirmLeave(context, ref, enrollment.id),

@@ -305,5 +305,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "undoPlanDayConfirm": "Desfazer este dia?",
+  "undoPlanDayKeeps": "Os capítulos continuam marcados como lidos.",
+  "undo": "Desfazer"
 }

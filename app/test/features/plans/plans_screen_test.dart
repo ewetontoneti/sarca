@@ -105,4 +105,112 @@ void main() {
     final reads = await db.select(db.chapterReads).get();
     expect(reads.where((r) => r.deletedAt == null), hasLength(5));
   });
+
+  testWidgets('desfazer o dia pede confirmação', (t) async {
+    await openPlans(t);
+    await startPsalms(t);
+    await tapAndFlush(t, find.text('Ler o dia 1'));
+    await t.scrollUntilVisible(find.text('Concluí o dia 1'), 200);
+    await tapAndFlush(t, find.text('Concluí o dia 1'));
+    await t.tap(find.text('Dia concluído'));
+    await t.pumpAndSettle();
+    expect(find.text('Desfazer este dia?'), findsOneWidget);
+    await t.tap(find.text('Cancelar'));
+    await t.pumpAndSettle();
+    expect(find.text('Dia concluído'), findsOneWidget);
+    await t.tap(find.text('Dia concluído'));
+    await t.pumpAndSettle();
+    await tapAndFlush(t, find.text('Desfazer'));
+    expect(find.text('Concluí o dia 1'), findsOneWidget);
+  });
+
+  testWidgets('concluir o último dia mostra "Plano concluído! 🎉"', (t) async {
+    await pumpUserApp(
+      t,
+      clock: FixedClock(hoje),
+      repo: FakeBibleRepository(versesPerChapter: 40),
+      seed: (repo) async {
+        final e = await repo.startPlan('psalmsProverbs31', '2026-11-25');
+        for (var d = 1; d <= 30; d++) {
+          await repo.setPlanDayDone(e, d, true);
+        }
+      },
+    );
+    await t.tap(find.text('Planos'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Salmos e Provérbios em 31 dias'));
+    await t.pumpAndSettle();
+    await tapAndFlush(t, find.text('Ler o dia 31'));
+    // Aciona o botão direto: a lista de 6 passagens o deixa rente à barra
+    // de baixo na tela de teste, e o toque cairia em outro elemento.
+    t
+        .widget<FilledButton>(
+          find.ancestor(
+            of: find.text('Concluí o dia 31'),
+            matching: find.byType(FilledButton),
+          ),
+        )
+        .onPressed!();
+    for (var i = 0; i < 5; i++) {
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump(const Duration(milliseconds: 20));
+    }
+    // A conquista nova aparece primeiro; o aviso do plano vem na fila.
+    expect(find.text('Conquista: Primeiro capítulo'), findsOneWidget);
+    // Deixa o banco responder se o plano terminou.
+    for (var i = 0; i < 5; i++) {
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump(const Duration(milliseconds: 20));
+    }
+    // Pode haver mais de uma conquista na fila (4 s cada).
+    final seen = <String>{};
+    for (
+      var i = 0;
+      i < 8 && find.text('Plano concluído! 🎉').evaluate().isEmpty;
+      i++
+    ) {
+      for (final e
+          in find
+              .descendant(
+                of: find.byType(SnackBar),
+                matching: find.byType(Text),
+              )
+              .evaluate()) {
+        seen.add((e.widget as Text).data ?? '');
+      }
+      await t.pump(const Duration(seconds: 2));
+      await t.pumpAndSettle();
+    }
+    expect(
+      find.text('Plano concluído! 🎉'),
+      findsOneWidget,
+      reason: 'avisos vistos: $seen',
+    );
+  });
+
+  testWidgets(
+    'lista de dias anuncia "lido" no TalkBack e Sair do plano tem 56',
+    (t) async {
+      await openPlans(t);
+      await startPsalms(t);
+      await tapAndFlush(t, find.text('Ler o dia 1'));
+      await t.scrollUntilVisible(find.text('Concluí o dia 1'), 200);
+      await tapAndFlush(t, find.text('Concluí o dia 1'));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              (w.properties.label ?? '').startsWith('Dia 1, lido'),
+        ),
+        findsOneWidget,
+      );
+      await t.scrollUntilVisible(find.text('Sair do plano'), 400);
+      expect(
+        t.getSize(find.widgetWithText(TextButton, 'Sair do plano')).height,
+        greaterThanOrEqualTo(56),
+      );
+    },
+  );
 }

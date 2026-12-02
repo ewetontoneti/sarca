@@ -32,8 +32,11 @@ class _PlanDayScreenState extends ConsumerState<PlanDayScreen> {
 
   Future<void> _toggle(String enrollmentId, bool done) async {
     if (_busy) return;
-    setState(() => _busy = true);
     final l = AppLocalizations.of(context);
+    // Desfazer pede confirmação: um toque sem querer não desmarca o dia.
+    if (done && !await _confirmUndo(l)) return;
+    if (!mounted) return;
+    setState(() => _busy = true);
     final messenger = ScaffoldMessenger.of(context);
     try {
       final service = await ref.read(planServiceProvider.future);
@@ -53,10 +56,7 @@ class _PlanDayScreenState extends ConsumerState<PlanDayScreen> {
           ),
         );
       }
-      final daysDone = await ref.read(
-        planDaysDoneProvider(enrollmentId).future,
-      );
-      if (nextDayToRead(daysDone, planById(widget.plan).days) == null) {
+      if (await service.isFinished(enrollmentId, widget.plan)) {
         messenger.showSnackBar(SnackBar(content: Text(l.planFinished)));
       }
     } catch (_) {
@@ -64,6 +64,27 @@ class _PlanDayScreenState extends ConsumerState<PlanDayScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<bool> _confirmUndo(AppLocalizations l) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.undoPlanDayConfirm),
+        content: Text(l.undoPlanDayKeeps),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(l.undo),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
   }
 
   void _openChapter(ChapterPos pos) {

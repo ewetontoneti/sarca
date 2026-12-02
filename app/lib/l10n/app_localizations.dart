@@ -1023,6 +1023,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Dia {day}'**
   String dayN(int day);
+
+  /// No description provided for @undoPlanDayConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer este dia?'**
+  String get undoPlanDayConfirm;
+
+  /// No description provided for @undoPlanDayKeeps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os capítulos continuam marcados como lidos.'**
+  String get undoPlanDayKeeps;
+
+  /// No description provided for @undo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get undo;
 }
 
 class _AppLocalizationsDelegate

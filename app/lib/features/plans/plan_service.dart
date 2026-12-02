@@ -1,4 +1,5 @@
 import '../../core/plans/basic_plans.dart';
+import '../../core/plans/plan_progress.dart';
 import '../../core/progress/achievements.dart';
 import '../../data/user/user_data_repository.dart';
 import '../progress/progress_service.dart';
@@ -26,4 +27,11 @@ class PlanService {
   /// Desfaz o dia. Os capítulos continuam lidos: leitura nunca se perde.
   Future<void> uncompleteDay(String enrollmentId, int day) =>
       _repo.setPlanDayDone(enrollmentId, day, false);
+
+  /// Se todos os dias do plano já foram concluídos (lê direto do banco,
+  /// sem depender de um stream que pode ainda não ter emitido).
+  Future<bool> isFinished(String enrollmentId, BasicPlanId plan) async {
+    final done = await _repo.watchPlanDaysDone(enrollmentId).first;
+    return nextDayToRead(done, planById(plan).days) == null;
+  }
 }

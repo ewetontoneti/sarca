@@ -46,4 +46,20 @@ void main() {
       expect((await repo.watchReadChapterIndexes().first), hasLength(5));
     },
   );
+
+  test('isFinished: falso no meio, verdadeiro com todos os dias', () async {
+    final db = UserDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    final clock = FixedClock(DateTime(2026, 12, 1, 10));
+    final repo = UserDataRepository(db, clock);
+    final service = PlanService(repo, ProgressService(repo, clock));
+    final e = await repo.startPlan('psalmsProverbs31', '2026-12-01');
+    const plan = BasicPlanId.psalmsProverbs31;
+    for (var d = 1; d <= 30; d++) {
+      await repo.setPlanDayDone(e, d, true);
+    }
+    expect(await service.isFinished(e, plan), isFalse);
+    await service.completeDay(e, plan, 31);
+    expect(await service.isFinished(e, plan), isTrue);
+  });
 }

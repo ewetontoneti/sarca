@@ -546,4 +546,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String dayN(int day) {
     return 'Dia $day';
   }
+
+  @override
+  String get undoPlanDayConfirm => 'Desfazer este dia?';
+
+  @override
+  String get undoPlanDayKeeps => 'Os capítulos continuam marcados como lidos.';
+
+  @override
+  String get undo => 'Desfazer';
 }
