@@ -125,8 +125,15 @@ List<ContentError> validateContent({
   }
 
   /// Citação literal de [refText] em [translation]; a referência precisa
-  /// existir também na BLIVRE.
-  void quote(String where, String refText, String translation, String text) {
+  /// existir também na BLIVRE. Com [excerpt], basta ser um trecho exato do
+  /// texto (Spurgeon cita só parte do versículo).
+  void quote(
+    String where,
+    String refText,
+    String translation,
+    String text, {
+    bool excerpt = false,
+  }) {
     final short = _translations[translation];
     if (short == null) {
       errors.add(ContentError(where, 'tradução desconhecida: $translation'));
@@ -136,11 +143,17 @@ List<ContentError> validateContent({
     final found = blocks(where, refText, translation);
     if (found == null) return;
     final expected = normalizeQuote(found.map((b) => b.text).join(' '));
-    if (normalizeQuote(text) != expected) {
+    final quoted = normalizeQuote(text);
+    final ok = excerpt
+        ? quoted.isNotEmpty && expected.contains(quoted)
+        : quoted == expected;
+    if (!ok) {
       errors.add(
         ContentError(
           where,
-          'citação não bate com $short $refText: esperado "$expected"',
+          excerpt
+              ? 'citação não é trecho de $short $refText: "$expected"'
+              : 'citação não bate com $short $refText: esperado "$expected"',
         ),
       );
     }
@@ -310,7 +323,7 @@ List<ContentError> validateContent({
     }
     for (final (part, r) in [('manhã', day.morning), ('noite', day.evening)]) {
       final at = '$where $part';
-      quote(at, r.ref, r.translation, r.verseText);
+      quote(at, r.ref, r.translation, r.verseText, excerpt: true);
       final used = {
         for (final p in r.body)
           for (final m in _footnoteMark.allMatches(p)) m[1]!,

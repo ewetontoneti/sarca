@@ -23,6 +23,8 @@ class SpurgeonReading {
 
   /// Tradução de onde o versículo foi citado ('blivre' ou 'nbv').
   final String translation;
+
+  /// Trecho exato do versículo que Spurgeon cita (pode ser só parte dele).
   final String verseText;
 
   /// Parágrafos da leitura.

@@ -315,6 +315,18 @@ void main() {
         requireAll: all,
       );
 
+  test('spurgeon: trecho exato do versículo passa; trecho alterado falha', () {
+    expect(
+      runSpurgeon({
+        '01-01': {
+          'manha': reading(verseText: 'Deus amou o mundo'),
+          'noite': reading(verseText: 'Deus amou a terra'),
+        },
+      }).single.message,
+      contains('não é trecho'),
+    );
+  });
+
   test('spurgeon: leitura correta passa', () {
     expect(
       runSpurgeon({
@@ -336,7 +348,7 @@ void main() {
     });
     expect(e.any((x) => x.message.contains('[2] sem nota')), isTrue);
     expect(e.any((x) => x.message.contains('nota 1 não é usada')), isTrue);
-    expect(e.any((x) => x.message.contains('citação não bate')), isTrue);
+    expect(e.any((x) => x.message.contains('não é trecho')), isTrue);
   });
 
   test('spurgeon: --require-all exige 366 dias com manhã e noite, inclusive '
