@@ -9,7 +9,7 @@ import '../../l10n/app_localizations.dart';
 /// Para onde vão os avisos de erro no texto.
 const kSupportEmail = 'contato@tonetisistemas.com.br';
 
-/// E-mail pronto: assunto "Sarça — erro em <where>" e corpo com o lugar, o
+/// E-mail pronto: assunto "Sarça — erro em [where]" e corpo com o lugar, o
 /// texto e a versão. Espaços viram %20 (e não "+"), que todo app de e-mail
 /// entende; acentos e quebras de linha vão codificados.
 Uri reportErrorUri({
