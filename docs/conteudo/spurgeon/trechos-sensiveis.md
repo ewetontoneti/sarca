@@ -28,3 +28,4 @@ Trocada: a leitura de 29/05 à noite (inteira contra o "papismo") foi substituí
 | 12-11 | noite | bispos e arquidiáconos "mere inventions of man" | "aos altos dignitários da igreja […]" | B |
 | 12-24 | noite | "Romanism shall be exploded… the crescent of Mohammed" | suavizado com […] e nota | B |
 | 09-24, 09-25, 10-06, 12-25 e falas sobre eleição | — | posição doutrinária / imagem bíblica | fiel | C |
+| 03-02 | manhã | "See the energy of the Papists" | "Veja a energia […] com que alguns percorrem…" | B |
