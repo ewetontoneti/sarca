@@ -11,12 +11,14 @@ import 'package:sarca/features/listen/speaker.dart';
 import 'package:sarca/features/notifications/daily_sync.dart';
 import 'package:sarca/features/notifications/notifier_port.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
+import 'package:sarca/features/share/share_service.dart';
 import 'package:sarca/features/widget/home_widget_port.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_bible_repository.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
+import 'fake_share_service.dart';
 import 'fake_speaker.dart';
 
 /// Overrides padrão para montar o app inteiro em testes de widget.
@@ -28,6 +30,7 @@ Future<List<Override>> testOverrides({
   FakeSpeaker? speaker,
   FakeNotifier? notifier,
   FakeHomeWidget? homeWidget,
+  FakeShareService? share,
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -56,5 +59,7 @@ Future<List<Override>> testOverrides({
     deviceTimezoneProvider.overrideWithValue(() async => 'UTC'),
     // Widget da tela inicial falso.
     homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
+    // Compartilhar falso.
+    shareServiceProvider.overrideWithValue(share ?? FakeShareService()),
   ];
 }

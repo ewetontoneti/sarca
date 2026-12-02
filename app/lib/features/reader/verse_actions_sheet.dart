@@ -8,6 +8,7 @@ import '../../data/content/bible_repository.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/progress_providers.dart';
+import '../share/share_sheet.dart';
 import 'highlight_colors.dart';
 import 'note_editor.dart';
 
@@ -148,6 +149,19 @@ Future<void> showVerseActions(
                     );
                     close();
                     messenger.showSnackBar(SnackBar(content: Text(l.copied)));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: Text(l.shareImage),
+                  onTap: () {
+                    close();
+                    if (!pageContext.mounted) return;
+                    showShareSheet(
+                      pageContext,
+                      text: verse.text,
+                      reference: '$reference · $translationShort',
+                    );
                   },
                 ),
               ],

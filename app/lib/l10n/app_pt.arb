@@ -327,6 +327,8 @@
   "verseChannel": "Versículo do dia",
   "devotionalChannel": "Lembrete do devocional",
   "devotionalReminderFallback": "Seu momento com Deus hoje",
+  "shareImage": "Compartilhar imagem",
+  "share": "Compartilhar",
   "widgetMissing": "Abra o Sarça para ver o versículo de hoje",
   "atTime": "Às {time}",
   "@atTime": {

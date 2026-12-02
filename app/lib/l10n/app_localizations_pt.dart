@@ -615,6 +615,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
 
   @override
+  String get shareImage => 'Compartilhar imagem';
+
+  @override
+  String get share => 'Compartilhar';
+
+  @override
   String atTime(String time) {
     return 'Às $time';
   }

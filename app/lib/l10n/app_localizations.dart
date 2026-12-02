@@ -1156,6 +1156,18 @@ abstract class AppLocalizations {
   /// **'Abra o Sarça para ver o versículo de hoje'**
   String get widgetMissing;
 
+  /// No description provided for @shareImage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar imagem'**
+  String get shareImage;
+
+  /// No description provided for @share.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar'**
+  String get share;
+
   /// No description provided for @atTime.
   ///
   /// In pt, this message translates to:
