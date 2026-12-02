@@ -8,10 +8,19 @@ import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/user/user_database.dart';
 import 'package:sarca/features/listen/read_aloud_controller.dart';
 import 'package:sarca/features/listen/speaker.dart';
+import 'package:sarca/features/notifications/daily_sync.dart';
+import 'package:sarca/features/notifications/notifier_port.dart';
+import 'package:sarca/core/app_info.dart';
+import 'package:sarca/features/report/report_error.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
+import 'package:sarca/features/share/share_service.dart';
+import 'package:sarca/features/widget/home_widget_port.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_bible_repository.dart';
+import 'fake_home_widget.dart';
+import 'fake_notifier.dart';
+import 'fake_share_service.dart';
 import 'fake_speaker.dart';
 
 /// Overrides padrão para montar o app inteiro em testes de widget.
@@ -21,6 +30,11 @@ import 'fake_speaker.dart';
 Future<List<Override>> testOverrides({
   FakeBibleRepository? repo,
   FakeSpeaker? speaker,
+  FakeNotifier? notifier,
+  FakeHomeWidget? homeWidget,
+  FakeShareService? share,
+  Future<bool> Function(Uri)? launcher,
+  Future<String> Function()? timezone,
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -44,5 +58,15 @@ Future<List<Override>> testOverrides({
     // Nada de voz de verdade nos testes.
     speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),
     audioInterruptionsProvider.overrideWithValue(const Stream.empty()),
+    // Notificações falsas (permissão dada por padrão) e fuso sem mudança.
+    notifierProvider.overrideWithValue(notifier ?? FakeNotifier()),
+    deviceTimezoneProvider.overrideWithValue(timezone ?? () async => 'UTC'),
+    // Widget da tela inicial falso.
+    homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
+    // Compartilhar falso.
+    shareServiceProvider.overrideWithValue(share ?? FakeShareService()),
+    // Links (e-mail) não saem do teste; versão fixa.
+    urlLauncherProvider.overrideWithValue(launcher ?? (_) async => true),
+    appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
   ];
 }

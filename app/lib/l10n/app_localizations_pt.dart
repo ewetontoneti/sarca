@@ -555,4 +555,115 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get undo => 'Desfazer';
+
+  @override
+  String get listenChapter => 'Ouvir este capítulo';
+
+  @override
+  String get pauseVoice => 'Pausar';
+
+  @override
+  String get resumeVoice => 'Continuar';
+
+  @override
+  String get stopVoice => 'Parar';
+
+  @override
+  String get voiceSpeed => 'Velocidade da voz';
+
+  @override
+  String get voice => 'Voz';
+
+  @override
+  String get voiceDefault => 'Voz padrão do celular';
+
+  @override
+  String get voiceNeedsInternet => 'precisa de internet';
+
+  @override
+  String get listenSection => 'Leitura em voz alta';
+
+  @override
+  String get noVoiceTitle => 'Seu celular ainda não tem a voz em português';
+
+  @override
+  String get noVoiceBody =>
+      'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).';
+
+  @override
+  String get openVoiceSettings => 'Abrir ajustes de voz';
+
+  @override
+  String get close => 'Fechar';
+
+  @override
+  String get listen => 'Ouvir';
+
+  @override
+  String get notifications => 'Notificações';
+
+  @override
+  String get verseChannel => 'Versículo do dia';
+
+  @override
+  String get devotionalChannel => 'Lembrete do devocional';
+
+  @override
+  String get devotionalReminderFallback => 'Seu momento com Deus hoje';
+
+  @override
+  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
+
+  @override
+  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
+
+  @override
+  String get reportError => 'Reportar erro';
+
+  @override
+  String get noEmailApp => 'Nenhum app de e-mail abriu. Escreva para:';
+
+  @override
+  String get copyEmail => 'Copiar e-mail';
+
+  @override
+  String get emailCopied => 'E-mail copiado';
+
+  @override
+  String get shareImage => 'Compartilhar imagem';
+
+  @override
+  String get share => 'Compartilhar';
+
+  @override
+  String atTime(String time) {
+    return 'Às $time';
+  }
+
+  @override
+  String get changeTime => 'Toque para mudar o horário';
+
+  @override
+  String get notificationsBlocked =>
+      'As notificações estão bloqueadas no Android';
+
+  @override
+  String get openSettings => 'Abrir ajustes';
+
+  @override
+  String get inviteVerseNotif => 'Receber o versículo do dia às 7h?';
+
+  @override
+  String get yes => 'Sim';
+
+  @override
+  String get notNow => 'Agora não';
+
+  @override
+  String get listenDevotional => 'Ouvir o devocional de hoje';
+
+  @override
+  String listenTo(String ref) {
+    return 'Ouvir $ref';
+  }
 }

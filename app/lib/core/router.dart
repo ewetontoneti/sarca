@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/about/credits_screen.dart';
+import '../features/notifications/notification_settings_screen.dart';
 import '../features/progress/marks_list_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/reader/book_picker_screen.dart';
@@ -138,6 +139,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'creditos',
                     builder: (_, _) => const CreditsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notificacoes',
+                    builder: (_, _) => const NotificationSettingsScreen(),
                   ),
                   GoRoute(
                     path: 'progresso',

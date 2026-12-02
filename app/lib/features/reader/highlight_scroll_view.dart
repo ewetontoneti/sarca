@@ -16,6 +16,7 @@ class HighlightScrollView extends StatefulWidget {
     required this.itemSpacing,
     this.highlightIndex,
     this.onHighlightDone,
+    this.activeIndex,
     this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 48),
     this.footer,
   });
@@ -25,6 +26,9 @@ class HighlightScrollView extends StatefulWidget {
   final double itemSpacing;
   final int? highlightIndex;
   final VoidCallback? onHighlightDone;
+
+  /// Item sendo lido em voz alta: destaque contínuo, rola quando muda.
+  final int? activeIndex;
   final EdgeInsets padding;
 
   /// Depois do último item (ex.: botão de concluir o capítulo).
@@ -51,6 +55,10 @@ class _HighlightScrollViewState extends State<HighlightScrollView> {
   void didUpdateWidget(HighlightScrollView old) {
     super.didUpdateWidget(old);
     if (widget.highlightIndex != old.highlightIndex) _schedule();
+    final a = widget.activeIndex;
+    if (a != null && a != old.activeIndex) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo(a));
+    }
   }
 
   @override
@@ -90,7 +98,7 @@ class _HighlightScrollViewState extends State<HighlightScrollView> {
 
   @override
   Widget build(BuildContext context) {
-    final hi = widget.highlightIndex;
+    final hi = widget.highlightIndex, active = widget.activeIndex;
     return SingleChildScrollView(
       controller: _controller,
       padding: widget.padding,
@@ -104,7 +112,7 @@ class _HighlightScrollViewState extends State<HighlightScrollView> {
               margin: EdgeInsets.only(bottom: widget.itemSpacing),
               padding: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
-                color: i == hi
+                color: i == hi || i == active
                     ? SarcaColors.chama.withValues(alpha: 0.3)
                     : null,
                 borderRadius: BorderRadius.circular(6),

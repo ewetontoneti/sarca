@@ -3,10 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/bible/bible_ref.dart';
+import '../../core/bible/chapter_nav.dart';
 import '../../core/clock.dart';
+import '../../core/current_day.dart';
 import '../../core/plans/basic_plans.dart';
 import '../../core/plans/plan_progress.dart';
 import '../../l10n/app_localizations.dart';
+import '../notifications/notification_settings_screen.dart';
+import '../listen/listen_sources.dart';
+import '../listen/read_aloud_controller.dart';
 import '../plans/plan_providers.dart';
 import '../plans/plan_texts.dart';
 import '../progress/streak_card.dart';
@@ -38,12 +43,15 @@ class TodayScreen extends ConsumerWidget {
           StreakCard(onTap: () => context.go('/eu/progresso')),
           const SizedBox(height: 12),
           const VerseOfDayCard(),
+          const NotificationInviteCard(),
           const SizedBox(height: 12),
           const _DevotionalCard(),
           const SizedBox(height: 12),
           const _PlanCard(),
           const SizedBox(height: 12),
           const _ContinueReadingCard(),
+          const SizedBox(height: 12),
+          const _ListenCard(),
         ],
       ),
     );
@@ -188,6 +196,77 @@ class _ContinueReadingCard extends ConsumerWidget {
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.go('/biblia'),
       ),
+    );
+  }
+}
+
+/// "Ouvir": o devocional de hoje (se houver) e o capítulo onde parou.
+/// Enquanto uma fonte toca, o botão dela vira "Pausar".
+class _ListenCard extends ConsumerWidget {
+  const _ListenCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final d = ref.watch(todayDevotionalProvider).value;
+    final monthDay = ref.watch(currentDayProvider).substring(5);
+    final pos = ref.watch(readerSettingsProvider.select((s) => s.lastPosition));
+    final chapter = ChapterPos(pos.book, pos.chapter);
+    final actions = ref.read(listenActionsProvider);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+              child: Text(l.listen, style: theme.textTheme.titleMedium),
+            ),
+            if (d != null)
+              _ListenTile(
+                sourceId: devotionalSourceId(monthDay),
+                label: l.listenDevotional,
+                onTap: () => actions.toggleDevotional(monthDay, d),
+              ),
+            _ListenTile(
+              sourceId: chapterSourceId(chapter),
+              label: l.listenTo(
+                format(BibleRef(pos.book, pos.chapter, null, null)),
+              ),
+              onTap: () => actions.toggleChapter(chapter),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ListenTile extends ConsumerWidget {
+  const _ListenTile({
+    required this.sourceId,
+    required this.label,
+    required this.onTap,
+  });
+
+  final String sourceId;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final s = ref.watch(readAloudProvider);
+    final playing = s.sourceId == sourceId && s.status == ListenStatus.playing;
+    return ListTile(
+      minTileHeight: 56,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      leading: Icon(playing ? Icons.pause_circle : Icons.play_circle),
+      title: Text(playing ? l.pauseVoice : label),
+      onTap: onTap,
     );
   }
 }

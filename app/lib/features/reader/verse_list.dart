@@ -145,6 +145,7 @@ class VerseList extends StatelessWidget {
     required this.background,
     this.highlightVerse,
     this.onHighlightDone,
+    this.listeningVerse,
     this.marks,
     this.onVerseTap,
     this.footer,
@@ -155,6 +156,9 @@ class VerseList extends StatelessWidget {
   final ReaderBackground background;
   final int? highlightVerse;
   final VoidCallback? onHighlightDone;
+
+  /// Versículo sendo lido em voz alta agora.
+  final int? listeningVerse;
   final VerseMarks? marks;
   final VerseTapCallback? onVerseTap;
 
@@ -169,6 +173,9 @@ class VerseList extends StatelessWidget {
       itemSpacing: fontSize * 0.45,
       highlightIndex: h == null ? null : blockIndexOf(verses, h),
       onHighlightDone: onHighlightDone,
+      activeIndex: listeningVerse == null
+          ? null
+          : blockIndexOf(verses, listeningVerse!),
       footer: footer,
       itemBuilder: (_, i) => markedVerseText(
         verse: verses[i],

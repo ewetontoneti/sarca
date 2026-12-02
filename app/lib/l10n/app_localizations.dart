@@ -1041,6 +1041,216 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Desfazer'**
   String get undo;
+
+  /// No description provided for @listenChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir este capítulo'**
+  String get listenChapter;
+
+  /// No description provided for @pauseVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get pauseVoice;
+
+  /// No description provided for @resumeVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get resumeVoice;
+
+  /// No description provided for @stopVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get stopVoice;
+
+  /// No description provided for @voiceSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Velocidade da voz'**
+  String get voiceSpeed;
+
+  /// No description provided for @voice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz'**
+  String get voice;
+
+  /// No description provided for @voiceDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz padrão do celular'**
+  String get voiceDefault;
+
+  /// No description provided for @voiceNeedsInternet.
+  ///
+  /// In pt, this message translates to:
+  /// **'precisa de internet'**
+  String get voiceNeedsInternet;
+
+  /// No description provided for @listenSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura em voz alta'**
+  String get listenSection;
+
+  /// No description provided for @noVoiceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu celular ainda não tem a voz em português'**
+  String get noVoiceTitle;
+
+  /// No description provided for @noVoiceBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).'**
+  String get noVoiceBody;
+
+  /// No description provided for @openVoiceSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ajustes de voz'**
+  String get openVoiceSettings;
+
+  /// No description provided for @close.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
+
+  /// No description provided for @listen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir'**
+  String get listen;
+
+  /// No description provided for @notifications.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get notifications;
+
+  /// No description provided for @verseChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículo do dia'**
+  String get verseChannel;
+
+  /// No description provided for @devotionalChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete do devocional'**
+  String get devotionalChannel;
+
+  /// No description provided for @devotionalReminderFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu momento com Deus hoje'**
+  String get devotionalReminderFallback;
+
+  /// No description provided for @widgetMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abra o Sarça para ver o versículo de hoje'**
+  String get widgetMissing;
+
+  /// No description provided for @shareError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível compartilhar. Tente de novo.'**
+  String get shareError;
+
+  /// No description provided for @reportError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reportar erro'**
+  String get reportError;
+
+  /// No description provided for @noEmailApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum app de e-mail abriu. Escreva para:'**
+  String get noEmailApp;
+
+  /// No description provided for @copyEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar e-mail'**
+  String get copyEmail;
+
+  /// No description provided for @emailCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail copiado'**
+  String get emailCopied;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar imagem'**
+  String get shareImage;
+
+  /// No description provided for @share.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar'**
+  String get share;
+
+  /// No description provided for @atTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Às {time}'**
+  String atTime(String time);
+
+  /// No description provided for @changeTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para mudar o horário'**
+  String get changeTime;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notificações estão bloqueadas no Android'**
+  String get notificationsBlocked;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ajustes'**
+  String get openSettings;
+
+  /// No description provided for @inviteVerseNotif.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber o versículo do dia às 7h?'**
+  String get inviteVerseNotif;
+
+  /// No description provided for @yes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim'**
+  String get yes;
+
+  /// No description provided for @notNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get notNow;
+
+  /// No description provided for @listenDevotional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir o devocional de hoje'**
+  String get listenDevotional;
+
+  /// No description provided for @listenTo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir {ref}'**
+  String listenTo(String ref);
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recursos usados só pelo nome (no Dart): a versão da loja não pode
+     apagá-los ao enxugar o APK, senão as notificações param. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_sarca,@layout/verse_widget,@drawable/verse_widget_bg" />

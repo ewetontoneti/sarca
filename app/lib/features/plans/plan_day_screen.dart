@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/bible/books.dart';
 import '../../core/bible/chapter_nav.dart';
 import '../../core/plans/basic_plans.dart';
-import '../../core/plans/plan_progress.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/progress_providers.dart';
 import '../progress/progress_texts.dart';

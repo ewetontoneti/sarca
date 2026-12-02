@@ -7,6 +7,7 @@ import '../../core/bible/chapter_nav.dart';
 import '../../l10n/app_localizations.dart';
 import '../reader/reader_providers.dart';
 import '../settings/reader_settings.dart';
+import '../share/share_sheet.dart';
 import 'today_providers.dart';
 
 /// Abre o leitor em [ref] destacando o versículo, com a seta de volta para
@@ -66,6 +67,21 @@ class VerseOfDayCard extends ConsumerWidget {
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: theme.colorScheme.primary,
                   ),
+                ),
+                const SizedBox(height: 4),
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(0, 56),
+                    padding: EdgeInsets.zero,
+                  ),
+                  onPressed: () => showShareSheet(
+                    context,
+                    text: verse.text,
+                    reference:
+                        '${format(verse.ref)} · ${verse.translationShort}',
+                  ),
+                  icon: const Icon(Icons.share),
+                  label: Text(l.share),
                 ),
               ],
             ],

@@ -35,7 +35,8 @@ void main() {
 
   testWidgets('4 fundos e prévia muda de cor', (t) async {
     final c = await pump(t);
-    expect(find.byType(ChoiceChip), findsNWidgets(4));
+    // 4 fundos + 6 velocidades da voz.
+    expect(find.byType(ChoiceChip), findsNWidgets(10));
     for (final label in ['Claro', 'Sépia', 'Cinza-escuro', 'Preto']) {
       expect(find.text(label), findsOneWidget);
     }

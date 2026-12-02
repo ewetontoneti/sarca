@@ -8,6 +8,8 @@ import '../../data/content/bible_repository.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/progress_providers.dart';
+import '../report/report_error.dart';
+import '../share/share_sheet.dart';
 import 'highlight_colors.dart';
 import 'note_editor.dart';
 
@@ -37,6 +39,7 @@ Future<void> showVerseActions(
   final messenger = ScaffoldMessenger.of(context);
   // O editor de anotação abre a partir da página, não da folha (que fecha).
   final pageContext = context;
+  final pageRef = ref;
 
   return showModalBottomSheet<void>(
     context: context,
@@ -148,6 +151,33 @@ Future<void> showVerseActions(
                     );
                     close();
                     messenger.showSnackBar(SnackBar(content: Text(l.copied)));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.image_outlined),
+                  title: Text(l.shareImage),
+                  onTap: () {
+                    close();
+                    if (!pageContext.mounted) return;
+                    showShareSheet(
+                      pageContext,
+                      text: verse.text,
+                      reference: '$reference · $translationShort',
+                    );
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.flag_outlined),
+                  title: Text(l.reportError),
+                  onTap: () {
+                    close();
+                    if (!pageContext.mounted) return;
+                    reportError(
+                      pageContext,
+                      pageRef,
+                      where: '$reference ($translationShort)',
+                      quoted: verse.text,
+                    );
                   },
                 ),
               ],

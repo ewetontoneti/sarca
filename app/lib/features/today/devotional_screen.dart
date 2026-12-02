@@ -1,16 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/bible/bible_ref.dart';
+import '../../core/content/devotional.dart';
 import '../../core/current_day.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../listen/listen_sources.dart';
+import '../notifications/daily_sync.dart';
+import '../listen/read_aloud_controller.dart';
 import '../progress/progress_providers.dart';
 import '../progress/progress_service.dart';
 import '../progress/progress_texts.dart';
 import '../settings/reader_settings.dart';
 import 'today_providers.dart';
+import '../report/report_error.dart';
 import 'verse_of_day_card.dart';
 
 /// Devocional de hoje: data, título, versículo-chave, reflexão, aplicação,
@@ -37,6 +44,8 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     try {
       final repo = await ref.read(userDataRepositoryProvider.future);
       await repo.markDevotionalRead(_dayKey);
+      // O lembrete de hoje não precisa mais tocar.
+      unawaited(ref.read(dailySyncProvider).run());
       final service = await ref.read(progressServiceProvider.future);
       final unlocked = await service.recordActivity(ActivityKind.devotional);
       for (final a in unlocked) {
@@ -73,7 +82,10 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.devotionalOfDay)),
+      appBar: AppBar(
+        title: Text(l.devotionalOfDay),
+        actions: [if (d != null) _listenButton(l, d)],
+      ),
       body: d == null
           ? (devotional.isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -159,8 +171,39 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
                           child: Text(l.markDevotionalDone),
                         ),
                 ),
+                const SizedBox(height: 12),
+                Center(
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(minimumSize: const Size(0, 56)),
+                    onPressed: () => reportError(
+                      context,
+                      ref,
+                      where:
+                          'Devocional de ${_dayKey.substring(8)}/'
+                          '${_dayKey.substring(5, 7)} — ${d.title}',
+                      quoted: d.verse.text,
+                    ),
+                    icon: const Icon(Icons.flag_outlined),
+                    label: Text(l.reportError),
+                  ),
+                ),
               ],
             ),
+    );
+  }
+
+  /// Ouvir / Pausar o devocional deste dia.
+  Widget _listenButton(AppLocalizations l, Devotional d) {
+    final monthDay = _dayKey.substring(5);
+    final s = ref.watch(readAloudProvider);
+    final playing =
+        s.sourceId == devotionalSourceId(monthDay) &&
+        s.status == ListenStatus.playing;
+    return IconButton(
+      tooltip: playing ? l.pauseVoice : l.listen,
+      icon: Icon(playing ? Icons.pause : Icons.headphones),
+      onPressed: () =>
+          ref.read(listenActionsProvider).toggleDevotional(monthDay, d),
     );
   }
 
