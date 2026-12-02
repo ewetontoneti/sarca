@@ -101,7 +101,8 @@ void main() {
     expect(find.text('Pausar'), findsWidgets);
     expect(find.text('Ouvir o devocional de hoje'), findsNothing);
 
-    // Ouvir o capítulo troca a fonte.
+    // Ouvir o capítulo troca a fonte (a barra "Ouvindo" agora ocupa o pé).
+    await scrollTo(t, 'Ouvir João 1');
     await t.tap(find.text('Ouvir João 1'));
     await flush(t);
     expect(speaker.spoken.last, 'João, capítulo 1.');
