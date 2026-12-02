@@ -28,7 +28,7 @@ def ok_ref(ref):
 def words(s): return len(re.findall(r'\w+', s))
 
 allids, total = set(), 0
-for f in sys.argv[1:]:
+for f in (sys.argv[1:] if __name__ == "__main__" else []):
     errs = []
     for i, p in enumerate(json.load(io.open(f, encoding='utf-8'))):
         w = p.get('id', f'#{i+1}')

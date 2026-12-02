@@ -16,7 +16,15 @@ import 'bible_import/import_report.dart';
 import 'bible_import/vpl_parser.dart';
 
 /// Correções pontuais de digitação na Bíblia Livre (livro, cap, vers, de, para).
-const _blivreFixes = [TextCorrection(38, 7, 13, 'tamb em', 'também')];
+const _blivreFixes = [
+  TextCorrection(38, 7, 13, 'tamb em', 'também'),
+  TextCorrection(45, 5, 1, 'temos RP, TR, NA e SBL: temos paz', 'temos paz'),
+  TextCorrection(42, 18, 4, 'ningúem', 'ninguém'),
+  TextCorrection(43, 1, 18, 'Ningúem', 'Ninguém'),
+  TextCorrection(19, 94, 19, 'mulitdão', 'multidão'),
+  TextCorrection(20, 30, 9, 'SENHOR?Nem', 'SENHOR? Nem'),
+  TextCorrection(60, 1, 25, 'sempre.E', 'sempre. E'),
+];
 
 const _noEndorsement =
     'Estas alterações foram feitas pelo app Sarça; o licenciante original '
@@ -49,6 +57,11 @@ const _sources = [
     'Marcos 14:70 e Romanos 16:20: removido o caractere "}" que sobrou no texto.',
     'Isaías 14:23: "d´água" corrigido para "d’água".',
     'Zacarias 7:13: "tamb em" corrigido para "também".',
+    'Romanos 5:1: removida a nota de crítica textual "RP, TR, NA e SBL: temos" '
+        'que sobrou no meio do versículo.',
+    'Lucas 18:4 e João 1:18: "ningúem" corrigido para "ninguém".',
+    'Salmos 94:19: "mulitdão" corrigido para "multidão".',
+    'Provérbios 30:9 e 1 Pedro 1:25: espaço que faltava depois da pontuação.',
     'Marcos 5:18: no original o texto do versículo 19 está junto do 18; '
         'exibido como 18-19.',
     'Atos 28:29: vazio no original; não é exibido.',
