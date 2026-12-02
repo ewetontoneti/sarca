@@ -20,7 +20,7 @@ Plano anterior do formato: `docs/superpowers/plans/2026-12-01-sarca-plano-3-cont
 - **Linha evangélica central**, aceita por Assembleia, Batista, Presbiteriana e Metodista. Ficam **fora** dons espirituais (línguas, profecia, cura como doutrina), forma do batismo, escatologia (arrebatamento, milênio) e predestinação/livre-arbítrio. No Spurgeon, que era batista e calvinista, a tradução é **fiel**: o texto dele não é mudado. Uma nota do tradutor no início da seção diz que são as palavras dele, de 1865.
 - **Vocabulário:** "orar" (nunca "rezar"), "Senhor". Deus é tratado por "tu" ou "Senhor", nunca "você". O leitor pode ser tratado por "você". O verificador já barra "rez…" e "você" na oração, e passa a barrar também nas notas e nos planos.
 - **Devocional:** versículo-chave citado **literalmente** de BLIVRE ou NBV → reflexão de **150 a 250 palavras** → aplicação → oração curta. O título é único no ano. O mesmo versículo-chave não se repete no ano.
-- **Calendário pela data do ano:** chaves `MM-DD`, incluindo `02-29`. A Páscoa muda de data, então nenhum texto diz "hoje é Páscoa". Entre 22/03 e 25/04 entram textos sobre a cruz e a ressurreição sem data fixa. Natal (25/12), Ano Novo (01/01), Dia das Mães (2º domingo de maio) e Dia dos Pais (2º domingo de agosto) também não têm data fixa: entram textos sobre mães/família em maio e sobre pais em agosto, sem dizer "hoje".
+- **Calendário pela data do ano:** chaves `MM-DD`, incluindo `02-29`. **Datas móveis (opção B, escolhida pelo dono em 2026-12-02):** o app calcula a Sexta-feira Santa, a Páscoa, o Dia das Mães (2º domingo de maio) e o Dia dos Pais (2º domingo de agosto), pelas datas do Brasil. Nesses dias ele mostra o devocional especial (`devocionais_especiais.json`: `sexta-santa`, `pascoa`, `dia-das-maes`, `dia-dos-pais`) no lugar do texto da data. Nenhum texto comum diz "hoje é Páscoa/Dia das Mães". Natal (25/12) e Ano Novo (01/01) têm data fixa e podem dizer "hoje".
 - **Toda referência citada** (versículo-chave, referências entre parênteses no texto, passagens dos planos, alvo das notas e das referências cruzadas) precisa existir no banco. **Toda citação literal** precisa bater com a tradução que diz citar.
 - **Spurgeon:** traduzido do **original de 1865–1866**, não das edições "atualizadas" modernas, que têm direito autoral. Os termos antigos ganham notas de rodapé curtas. A versão do texto-base fica registrada (fonte + data de acesso) em `tool/sources/spurgeon/FONTE.md`.
 - **Referências cruzadas:** OpenBible.info, CC BY 4.0. A atribuição vai para Créditos e para o arquivo de licenças, no mesmo padrão das traduções.
@@ -66,14 +66,19 @@ docs/conteudo/
 
 ---
 
-### Task 1: Formatos novos e verificador
+### Task 1: Formatos novos, datas móveis e verificador
 
 **Files:**
-- Create: `app/lib/core/content/spurgeon_reading.dart`, `topical_plan.dart`, `context_note.dart`
+- Create: `app/lib/core/content/spurgeon_reading.dart`, `topical_plan.dart`, `context_note.dart`, `special_days.dart`, `app/assets/content/pt/devocionais_especiais.json` (os 4 textos, escritos na Tarefa 2)
+- Modify (datas móveis): `app/lib/data/content/content_repository.dart`, `app/lib/features/today/today_providers.dart`, `app/lib/features/today/devotional_screen.dart`, `app/lib/features/notifications/daily_sync.dart`
 - Modify: `app/tool/content/content_validator.dart`, `app/tool/validate_content.dart`, `app/test/tool/content_validator_test.dart`
 
 **Interfaces:**
 - Produces:
+  - `special_days.dart`:
+    - `DateTime easterSunday(int year)`, pelo algoritmo gregoriano anônimo (Meeus/Jones/Butcher);
+    - `String? specialDayFor(DateTime date)`, que devolve `'sexta-santa'` (Páscoa − 2 dias), `'pascoa'`, `'dia-das-maes'` (2º domingo de maio), `'dia-dos-pais'` (2º domingo de agosto) ou `null`.
+  - `ContentRepository.devotional(String dayKey)` passa a receber a data completa `'AAAA-MM-DD'`. Usa o especial do dia, se houver, e senão o `MM-DD`. `devotionalForDayProvider` também recebe `'AAAA-MM-DD'`, e quem chama passa a data inteira (aba Hoje, tela do devocional, lembrete do devocional no `DailySync`).
   - `SpurgeonReading { String ref; String translation; String verseText; List<String> body; List<Footnote> notes; }`, com `Footnote { String mark; String text; }` (`mark` = "1", "2"…, citado no corpo como `[1]`).
   - `SpurgeonDay { SpurgeonReading morning; SpurgeonReading evening; }`. JSON: `{"manha": {...}, "noite": {...}}`, com as chaves `ref`, `translation`, `verseText`, `body`, `notes`.
   - `TopicalPlan { String id; String title; String intro; List<TopicalPlanDay> days; }`, com `TopicalPlanDay { List<String> refs; String? thought; }` (`thought` = frase curta opcional). JSON: lista em `planos_tematicos.json`.
@@ -101,8 +106,12 @@ docs/conteudo/
     - "rez…" é barrado;
     - referências entre parênteses existem.
 
-- [ ] **Step 1: Testes que falham** (em `content_validator_test.dart`, com o `lookup` falso que ele já usa)
+- [ ] **Step 1: Testes que falham** (em `content_validator_test.dart`, com o `lookup` falso que ele já usa, e em `test/core/content/special_days_test.dart`)
 ```dart
+test('easterSunday: 2026-04-05, 2027-03-28, 2028-04-16, 2029-04-01, 2030-04-21', ...);
+test('specialDayFor: 2027-03-26 sexta-santa, 2027-05-09 dia-das-maes, 2027-08-08 dia-dos-pais, 2027-05-16 null', ...);
+test('devotional("2027-03-28") devolve o especial pascoa; "2028-03-28" devolve o de 03-28', ...);
+test('verificador: os 4 especiais existem com --require-all e seguem as regras do devocional', ...);
 test('devocional: versículo-chave repetido em duas datas é erro com as duas datas', ...);
 test('devocional: título repetido é erro', ...);
 test('devocional: citação de versículo combinado 18-19 pela metade é erro', ...);      // Review Focus 1

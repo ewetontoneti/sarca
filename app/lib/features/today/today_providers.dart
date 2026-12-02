@@ -19,15 +19,16 @@ final todayKeyProvider = Provider<String>(
   (ref) => ref.watch(currentDayProvider).substring(5),
 );
 
-/// Devocional do dia 'MM-DD', ou null se o dia ainda não tem texto.
+/// Devocional da data 'AAAA-MM-DD' (com os especiais das datas móveis), ou
+/// null se o dia ainda não tem texto.
 final devotionalForDayProvider = FutureProvider.family<Devotional?, String>(
-  (ref, mmdd) => ref.watch(contentRepositoryProvider).devotional(mmdd),
+  (ref, day) => ref.watch(contentRepositoryProvider).devotional(day),
 );
 
 /// Devocional de hoje, ou null se o dia ainda não tem texto.
 final todayDevotionalProvider = FutureProvider<Devotional?>(
   (ref) =>
-      ref.watch(devotionalForDayProvider(ref.watch(todayKeyProvider)).future),
+      ref.watch(devotionalForDayProvider(ref.watch(currentDayProvider)).future),
 );
 
 /// Versículo do dia de hoje na tradução atual.

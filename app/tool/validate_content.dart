@@ -15,6 +15,14 @@ const bibleDb = 'assets/db/biblia.sqlite';
 Map<String, Object?> readJson(String path) =>
     (jsonDecode(File(path).readAsStringSync()) as Map).cast<String, Object?>();
 
+/// Arquivo ainda não criado conta como vazio.
+Map<String, Object?> readJsonOrEmpty(String path) =>
+    File(path).existsSync() ? readJson(path) : {};
+
+List<Object?> readListOrEmpty(String path) => File(path).existsSync()
+    ? (jsonDecode(File(path).readAsStringSync()) as List)
+    : const [];
+
 /// Erros do conteúdo real (usado aqui e no teste do conteúdo real).
 List<ContentError> validateRealContent({bool requireAll = false}) {
   final db = sqlite3.open(bibleDb, mode: OpenMode.readOnly);
@@ -34,7 +42,13 @@ List<ContentError> validateRealContent({bool requireAll = false}) {
       devotionals: readJson('$contentDir/devocionais.json'),
       versesOfDay: readJson('$contentDir/versiculos_do_dia.json'),
       lookup: lookup,
-      requireAllDevotionals: requireAll,
+      specialDevotionals: readJsonOrEmpty(
+        '$contentDir/devocionais_especiais.json',
+      ),
+      spurgeon: readJsonOrEmpty('$contentDir/spurgeon.json'),
+      topicalPlans: readListOrEmpty('$contentDir/planos_tematicos.json'),
+      contextNotes: readJsonOrEmpty('$contentDir/notas_contexto.json'),
+      requireAll: requireAll,
     );
   } finally {
     db.close();
