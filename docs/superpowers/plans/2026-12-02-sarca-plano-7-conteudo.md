@@ -70,7 +70,7 @@ docs/conteudo/
 
 **Files:**
 - Create: `app/lib/core/content/spurgeon_reading.dart`, `topical_plan.dart`, `context_note.dart`
-- Modify: `app/tool/content/content_validator.dart`, `app/tool/validate_content.dart`, `app/test/tool/content_validator_test.dart` (ou o arquivo de teste do verificador que já existe)
+- Modify: `app/tool/content/content_validator.dart`, `app/tool/validate_content.dart`, `app/test/tool/content_validator_test.dart`
 
 **Interfaces:**
 - Produces:
@@ -101,7 +101,7 @@ docs/conteudo/
     - "rez…" é barrado;
     - referências entre parênteses existem.
 
-- [ ] **Step 1: Testes que falham** (no arquivo de teste do verificador, com o `lookup` falso que ele já usa)
+- [ ] **Step 1: Testes que falham** (em `content_validator_test.dart`, com o `lookup` falso que ele já usa)
 ```dart
 test('devocional: versículo-chave repetido em duas datas é erro com as duas datas', ...);
 test('devocional: título repetido é erro', ...);
