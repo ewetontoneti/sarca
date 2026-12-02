@@ -308,5 +308,18 @@
   },
   "undoPlanDayConfirm": "Desfazer este dia?",
   "undoPlanDayKeeps": "Os capítulos continuam marcados como lidos.",
-  "undo": "Desfazer"
+  "undo": "Desfazer",
+  "listenChapter": "Ouvir este capítulo",
+  "pauseVoice": "Pausar",
+  "resumeVoice": "Continuar",
+  "stopVoice": "Parar",
+  "voiceSpeed": "Velocidade da voz",
+  "voice": "Voz",
+  "voiceDefault": "Voz padrão do celular",
+  "voiceNeedsInternet": "precisa de internet",
+  "listenSection": "Leitura em voz alta",
+  "noVoiceTitle": "Seu celular ainda não tem a voz em português",
+  "noVoiceBody": "Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).",
+  "openVoiceSettings": "Abrir ajustes de voz",
+  "close": "Fechar"
 }

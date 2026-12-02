@@ -1041,6 +1041,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Desfazer'**
   String get undo;
+
+  /// No description provided for @listenChapter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir este capítulo'**
+  String get listenChapter;
+
+  /// No description provided for @pauseVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get pauseVoice;
+
+  /// No description provided for @resumeVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get resumeVoice;
+
+  /// No description provided for @stopVoice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get stopVoice;
+
+  /// No description provided for @voiceSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Velocidade da voz'**
+  String get voiceSpeed;
+
+  /// No description provided for @voice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz'**
+  String get voice;
+
+  /// No description provided for @voiceDefault.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz padrão do celular'**
+  String get voiceDefault;
+
+  /// No description provided for @voiceNeedsInternet.
+  ///
+  /// In pt, this message translates to:
+  /// **'precisa de internet'**
+  String get voiceNeedsInternet;
+
+  /// No description provided for @listenSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura em voz alta'**
+  String get listenSection;
+
+  /// No description provided for @noVoiceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu celular ainda não tem a voz em português'**
+  String get noVoiceTitle;
+
+  /// No description provided for @noVoiceBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).'**
+  String get noVoiceBody;
+
+  /// No description provided for @openVoiceSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ajustes de voz'**
+  String get openVoiceSettings;
+
+  /// No description provided for @close.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

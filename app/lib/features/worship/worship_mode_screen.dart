@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/bible/books.dart';
+import '../listen/read_aloud_controller.dart';
 import '../../core/bible/chapter_nav.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../core/theme/sarca_colors.dart';
@@ -34,6 +35,8 @@ class _WorshipModeScreenState extends ConsumerState<WorshipModeScreen> {
     super.initState();
     _awake = ref.read(screenAwakeProvider);
     _awake.enable();
+    // Modo culto é zero som: para a voz que estiver tocando.
+    ref.read(readAloudProvider.notifier).stop();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 

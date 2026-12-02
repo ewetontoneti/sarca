@@ -50,6 +50,7 @@ dependencies:
   uuid: ^4.6.0
   flutter_tts: ^4.2.5
   audio_session: ^0.2.4
+  audio_service: ^0.18.19
 
 dev_dependencies:
   flutter_test:

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'features/listen/sarca_audio_handler.dart';
 import 'features/settings/reader_settings.dart';
 
 Future<void> main() async {
@@ -19,10 +20,12 @@ Future<void> main() async {
     }
   });
   final prefs = await SharedPreferences.getInstance();
+  final container = ProviderContainer(
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+  );
+  // Voz com a tela apagada e controles na notificação de mídia.
+  await initAudioService(container);
   runApp(
-    ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: const SarcaApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const SarcaApp()),
   );
 }

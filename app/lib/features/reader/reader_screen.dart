@@ -7,6 +7,7 @@ import '../../core/bible/chapter_nav.dart';
 import '../../core/theme/reader_palette.dart';
 import '../../data/content/bible_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../listen/listen_sources.dart';
 import '../progress/progress_providers.dart';
 import '../settings/reader_settings.dart';
 import 'chapter_done_footer.dart';
@@ -42,6 +43,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final settings = ref.watch(readerSettingsProvider);
     final translation = ref.watch(currentTranslationProvider);
     final palette = readerPalette(settings.background);
+
+    // A leitura em voz alta passou para o próximo capítulo: o leitor vai junto.
+    ref.listen(listeningVerseProvider.select((v) => v?.pos), (_, next) {
+      if (next != null) {
+        ref.read(readerSettingsProvider.notifier).setLastPosition(next);
+      }
+    });
 
     // Mudança de posição vinda de fora (seletor, busca): pula para a página.
     ref.listen(readerSettingsProvider.select((s) => s.lastPosition), (_, next) {
@@ -109,6 +117,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
           ),
           actions: [
             IconButton(
+              tooltip: l.listenChapter,
+              icon: const Icon(Icons.headphones),
+              onPressed: () => ref.read(listenActionsProvider).chapter(pos),
+            ),
+            IconButton(
               tooltip: l.search,
               icon: const Icon(Icons.search),
               onPressed: () {
@@ -162,6 +175,8 @@ class _ChapterPage extends ConsumerWidget {
     final key = (translationId, pos);
     final mainVerses = ref.watch(chapterVersesProvider(key));
     final pending = ref.watch(pendingVerseProvider);
+    final listening = ref.watch(listeningVerseProvider);
+    final listeningVerse = listening?.pos == pos ? listening?.verse : null;
     final marks = ref
         .watch(chapterMarksProvider((pos.book, pos.chapter)))
         .value;
@@ -191,6 +206,7 @@ class _ChapterPage extends ConsumerWidget {
           highlightVerse: pending?.pos == pos ? pending?.verse : null,
           onHighlightDone: () =>
               ref.read(pendingVerseProvider.notifier).clear(),
+          listeningVerse: listeningVerse,
           marks: marks,
           onVerseTap: tapFor(main?.shortName ?? ''),
           footer: ChapterDoneFooter(pos: pos),

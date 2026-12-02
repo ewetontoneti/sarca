@@ -113,36 +113,37 @@ void main() {
     expect(find.text('Ler o dia 1'), findsOneWidget);
   });
 
-  testWidgets('devocional aberto às 23:58 não troca à meia-noite e conclui o dia em que foi aberto', (
-    t,
-  ) async {
-    final clock = FixedClock(DateTime(2026, 12, 31, 23, 58));
-    final db = await pumpUserApp(
-      t,
-      clock: clock,
-      repo: FakeBibleRepository(versesPerChapter: 40),
-    );
-    await t.tap(find.text('Até aqui nos ajudou o Senhor'));
-    await t.pumpAndSettle();
-    clock.value = DateTime(2027, 1, 1, 0, 1);
-    ProviderScope.containerOf(
-      t.element(find.byType(DevotionalScreen)),
-    ).read(currentDayProvider.notifier).refresh();
-    await t.pumpAndSettle();
-    expect(find.text('Até aqui nos ajudou o Senhor'), findsOneWidget);
-    expect(find.text('31 de dezembro'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('Concluí o devocional'), 300);
-    await tapAndFlush(t, find.text('Concluí o devocional'));
-    final repo = UserDataRepository(db, clock);
-    expect(
-      await t.runAsync(() => repo.watchDevotionalRead('2026-12-31').first),
-      isTrue,
-    );
-    expect(
-      await t.runAsync(() => repo.watchDevotionalRead('2027-01-01').first),
-      isFalse,
-    );
-  });
+  testWidgets(
+    'devocional aberto às 23:58 não troca à meia-noite e conclui o dia em que foi aberto',
+    (t) async {
+      final clock = FixedClock(DateTime(2026, 12, 31, 23, 58));
+      final db = await pumpUserApp(
+        t,
+        clock: clock,
+        repo: FakeBibleRepository(versesPerChapter: 40),
+      );
+      await t.tap(find.text('Até aqui nos ajudou o Senhor'));
+      await t.pumpAndSettle();
+      clock.value = DateTime(2027, 1, 1, 0, 1);
+      ProviderScope.containerOf(
+        t.element(find.byType(DevotionalScreen)),
+      ).read(currentDayProvider.notifier).refresh();
+      await t.pumpAndSettle();
+      expect(find.text('Até aqui nos ajudou o Senhor'), findsOneWidget);
+      expect(find.text('31 de dezembro'), findsOneWidget);
+      await t.scrollUntilVisible(find.text('Concluí o devocional'), 300);
+      await tapAndFlush(t, find.text('Concluí o devocional'));
+      final repo = UserDataRepository(db, clock);
+      expect(
+        await t.runAsync(() => repo.watchDevotionalRead('2026-12-31').first),
+        isTrue,
+      );
+      expect(
+        await t.runAsync(() => repo.watchDevotionalRead('2027-01-01').first),
+        isFalse,
+      );
+    },
+  );
 
   testWidgets('devocional num dia sem texto mostra o aviso, nunca tela vazia', (
     t,

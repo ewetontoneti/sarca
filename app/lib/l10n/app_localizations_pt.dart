@@ -555,4 +555,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get undo => 'Desfazer';
+
+  @override
+  String get listenChapter => 'Ouvir este capítulo';
+
+  @override
+  String get pauseVoice => 'Pausar';
+
+  @override
+  String get resumeVoice => 'Continuar';
+
+  @override
+  String get stopVoice => 'Parar';
+
+  @override
+  String get voiceSpeed => 'Velocidade da voz';
+
+  @override
+  String get voice => 'Voz';
+
+  @override
+  String get voiceDefault => 'Voz padrão do celular';
+
+  @override
+  String get voiceNeedsInternet => 'precisa de internet';
+
+  @override
+  String get listenSection => 'Leitura em voz alta';
+
+  @override
+  String get noVoiceTitle => 'Seu celular ainda não tem a voz em português';
+
+  @override
+  String get noVoiceBody =>
+      'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).';
+
+  @override
+  String get openVoiceSettings => 'Abrir ajustes de voz';
+
+  @override
+  String get close => 'Fechar';
 }
