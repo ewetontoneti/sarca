@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "app.sarca.biblia"
-    compileSdk = flutter.compileSdkVersion
+    // 37: exigido por flutter_local_notifications 23 e androidx.core 1.19.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
