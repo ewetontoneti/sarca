@@ -123,10 +123,15 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(DevotionalScreen), findsOneWidget);
 
-    await t.tap(find.byTooltip('Ouvir'));
+    // O botão da barra de cima (a barra "Ouvindo" também tem um Pausar).
+    Finder top(String tip) => find.descendant(
+      of: find.byType(AppBar),
+      matching: find.byTooltip(tip),
+    );
+    await t.tap(top('Ouvir'));
     await flush(t);
     expect(speaker.spoken.first, 'Hoje nasceu o Salvador');
-    expect(find.byTooltip('Pausar'), findsOneWidget);
+    expect(top('Pausar'), findsOneWidget);
     // A voz fala uma frase por vez: termina o título, vem o versículo.
     speaker.finishCurrent();
     await flush(t);
@@ -135,14 +140,14 @@ void main() {
     // Vai até o fim.
     for (
       var i = 0;
-      i < 20 && find.byTooltip('Pausar').evaluate().isNotEmpty;
+      i < 20 && top('Pausar').evaluate().isNotEmpty;
       i++
     ) {
       speaker.finishCurrent();
       await flush(t);
     }
     expect(speaker.spoken.last, startsWith('Oração.'));
-    expect(find.byTooltip('Ouvir'), findsOneWidget);
+    expect(top('Ouvir'), findsOneWidget);
 
     // Continua não lido: o botão "Concluí" segue lá.
     await t.scrollUntilVisible(

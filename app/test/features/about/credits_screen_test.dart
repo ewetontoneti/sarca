@@ -17,6 +17,7 @@ Future<void> openCredits(WidgetTester t, FakeBibleRepository repo) async {
   await t.pumpAndSettle();
   await t.tap(find.text('Eu'));
   await t.pumpAndSettle();
+  await scrollTo(t, find.text('Créditos e licenças'));
   await t.tap(find.text('Créditos e licenças'));
   await t.pumpAndSettle();
 }

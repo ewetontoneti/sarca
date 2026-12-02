@@ -9,6 +9,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/app_harness.dart';
+import '../../helpers/fake_bible_repository.dart';
 import '../../helpers/fake_notifier.dart';
 import '../../helpers/fixed_clock.dart';
 
@@ -22,7 +23,12 @@ Future<ProviderContainer> container({
   notifier = FakeNotifier(granted: granted);
   final c = ProviderContainer(
     overrides: [
-      ...await testOverrides(prefs: prefs, notifier: notifier),
+      ...await testOverrides(
+        prefs: prefs,
+        notifier: notifier,
+        // Lc 2:14 e Is 49:16 precisam de capítulos com mais de 16 versículos.
+        repo: FakeBibleRepository(versesPerChapter: 20),
+      ),
       clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 25, 9))),
     ],
   );

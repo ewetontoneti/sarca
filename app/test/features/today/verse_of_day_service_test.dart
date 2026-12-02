@@ -4,6 +4,7 @@ import 'package:sarca/core/clock.dart';
 import 'package:sarca/features/today/today_providers.dart';
 
 import '../../helpers/app_harness.dart';
+import '../../helpers/fake_bible_repository.dart';
 import '../../helpers/fixed_clock.dart';
 
 void main() {
@@ -11,7 +12,9 @@ void main() {
       '12-25 (Lc 2:11)', () async {
     final c = ProviderContainer(
       overrides: [
-        ...await testOverrides(),
+        ...await testOverrides(
+          repo: FakeBibleRepository(versesPerChapter: 20),
+        ),
         clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 25, 9))),
       ],
     );

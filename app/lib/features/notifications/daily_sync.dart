@@ -54,10 +54,10 @@ class DailySync {
       _pending = false;
       try {
         await _run();
-      } catch (e, s) {
-        FlutterError.reportError(
-          FlutterErrorDetails(exception: e, stack: s, library: 'daily_sync'),
-        );
+      } catch (e) {
+        // Agendar é melhor-esforço: se o banco falhar ou o app estiver
+        // fechando, tenta de novo na próxima vez (abrir o app, virar o dia).
+        debugPrint('DailySync: $e');
       }
     });
   }
