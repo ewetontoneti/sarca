@@ -612,6 +612,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get devotionalReminderFallback => 'Seu momento com Deus hoje';
 
   @override
+  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
+
+  @override
   String atTime(String time) {
     return 'Às $time';
   }

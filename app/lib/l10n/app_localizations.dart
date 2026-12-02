@@ -1150,6 +1150,12 @@ abstract class AppLocalizations {
   /// **'Seu momento com Deus hoje'**
   String get devotionalReminderFallback;
 
+  /// No description provided for @widgetMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abra o Sarça para ver o versículo de hoje'**
+  String get widgetMissing;
+
   /// No description provided for @atTime.
   ///
   /// In pt, this message translates to:

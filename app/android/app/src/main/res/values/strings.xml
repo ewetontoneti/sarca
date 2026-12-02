@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="verse_widget_name">Versículo do dia</string>
+    <string name="verse_widget_description">O versículo do dia do Sarça na tela inicial</string>
+    <string name="verse_widget_missing">Abra o Sarça para ver o versículo de hoje</string>
+</resources>

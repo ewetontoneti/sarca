@@ -12,6 +12,7 @@ import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../reader/reader_providers.dart';
 import '../today/today_providers.dart';
+import '../widget/home_widget_port.dart';
 import 'notification_schedule.dart';
 import 'notification_settings.dart';
 import 'notifier_port.dart';
@@ -70,12 +71,19 @@ class DailySync {
   }
 
   Future<void> _run() async {
+    // A hora do relógio é a hora local do aparelho (o fuso local é o dele).
+    final c = _ref.read(clockProvider).now();
+    // O widget da tela inicial não depende da permissão de notificação.
+    try {
+      await _writeWidget(c);
+    } catch (e) {
+      debugPrint('DailySync (widget): $e');
+    }
+
     final port = _ref.read(notifierProvider);
     if (!await port.permissionGranted()) return;
     final settings = _ref.read(notificationSettingsProvider);
     final l = lookupAppLocalizations(const Locale('pt'));
-    // A hora do relógio é a hora local do aparelho (o fuso local é o dele).
-    final c = _ref.read(clockProvider).now();
     final now = tz.TZDateTime(
       tz.local,
       c.year,
@@ -124,6 +132,35 @@ class DailySync {
       }
     }
   }
+
+  /// Grava para o widget o versículo de cada um dos próximos
+  /// [kWidgetDays] dias (o Android só lê a chave do dia) e apaga os da
+  /// semana que passou.
+  Future<void> _writeWidget(DateTime today) async {
+    final l = lookupAppLocalizations(const Locale('pt'));
+    final service = await _ref.read(verseOfDayServiceProvider.future);
+    final translation = await _ref.read(currentTranslationProvider.future);
+    DateTime day(int i) => DateTime(today.year, today.month, today.day + i);
+    final data = <String, String?>{kWidgetMissingKey: l.widgetMissing};
+    for (var i = 1; i <= 7; i++) {
+      data[widgetTextKey(day(-i))] = null;
+      data[widgetRefKey(day(-i))] = null;
+    }
+    for (var i = 0; i < kWidgetDays; i++) {
+      final v = await service.forDay(monthDayOf(day(i)), translation.id);
+      data[widgetTextKey(day(i))] = v.text;
+      data[widgetRefKey(day(i))] = '${format(v.ref)} · ${v.translationShort}';
+    }
+    final widget = _ref.read(homeWidgetProvider);
+    await widget.save(data);
+    await widget.refresh();
+  }
 }
+
+/// Dias de versículo gravados de uma vez para o widget.
+const kWidgetDays = 60;
+const kWidgetMissingKey = 'vod_missing';
+String widgetTextKey(DateTime d) => 'vod_${dayKey(d)}_text';
+String widgetRefKey(DateTime d) => 'vod_${dayKey(d)}_ref';
 
 final dailySyncProvider = Provider<DailySync>(DailySync.new);

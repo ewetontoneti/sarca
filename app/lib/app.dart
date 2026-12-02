@@ -10,6 +10,7 @@ import 'features/notifications/daily_sync.dart';
 import 'features/notifications/notification_settings.dart';
 import 'features/notifications/notifier_port.dart';
 import 'features/settings/reader_settings.dart';
+import 'features/widget/home_widget_port.dart';
 import 'l10n/app_localizations.dart';
 
 class SarcaApp extends ConsumerStatefulWidget {
@@ -30,6 +31,7 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
     },
   );
   StreamSubscription<String>? _taps;
+  StreamSubscription<void>? _widgetTaps;
 
   @override
   void initState() {
@@ -57,6 +59,14 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
         if (r != null) _open(r);
       }),
     );
+    // Toque no widget da tela inicial abre a aba Hoje.
+    final widget = ref.read(homeWidgetProvider);
+    _widgetTaps = widget.opened.listen((_) => _open('/hoje'));
+    unawaited(
+      widget.launchedFromWidget().then((yes) {
+        if (yes) _open('/hoje');
+      }),
+    );
   }
 
   void _open(String route) {
@@ -66,6 +76,7 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   @override
   void dispose() {
     _taps?.cancel();
+    _widgetTaps?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

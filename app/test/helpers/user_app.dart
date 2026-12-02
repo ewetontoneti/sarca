@@ -8,6 +8,7 @@ import 'package:sarca/data/user/user_database.dart';
 
 import 'app_harness.dart';
 import 'fake_bible_repository.dart';
+import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
 import 'fake_speaker.dart';
 import 'fixed_clock.dart';
@@ -24,6 +25,7 @@ Future<UserDatabase> pumpUserApp(
   FakeBibleRepository? repo,
   FakeSpeaker? speaker,
   FakeNotifier? notifier,
+  FakeHomeWidget? homeWidget,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
@@ -38,6 +40,7 @@ Future<UserDatabase> pumpUserApp(
           userDb: db,
           speaker: speaker,
           notifier: notifier,
+          homeWidget: homeWidget,
         ),
         clockProvider.overrideWithValue(clock),
       ],
