@@ -1156,6 +1156,30 @@ abstract class AppLocalizations {
   /// **'Abra o Sarça para ver o versículo de hoje'**
   String get widgetMissing;
 
+  /// No description provided for @reportError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reportar erro'**
+  String get reportError;
+
+  /// No description provided for @noEmailApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum app de e-mail abriu. Escreva para:'**
+  String get noEmailApp;
+
+  /// No description provided for @copyEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar e-mail'**
+  String get copyEmail;
+
+  /// No description provided for @emailCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail copiado'**
+  String get emailCopied;
+
   /// No description provided for @shareImage.
   ///
   /// In pt, this message translates to:

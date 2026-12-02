@@ -615,6 +615,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
 
   @override
+  String get reportError => 'Reportar erro';
+
+  @override
+  String get noEmailApp => 'Nenhum app de e-mail abriu. Escreva para:';
+
+  @override
+  String get copyEmail => 'Copiar e-mail';
+
+  @override
+  String get emailCopied => 'E-mail copiado';
+
+  @override
   String get shareImage => 'Compartilhar imagem';
 
   @override

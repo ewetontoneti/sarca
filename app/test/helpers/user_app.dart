@@ -28,6 +28,7 @@ Future<UserDatabase> pumpUserApp(
   FakeNotifier? notifier,
   FakeHomeWidget? homeWidget,
   FakeShareService? share,
+  Future<bool> Function(Uri)? launcher,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
@@ -44,6 +45,7 @@ Future<UserDatabase> pumpUserApp(
           notifier: notifier,
           homeWidget: homeWidget,
           share: share,
+          launcher: launcher,
         ),
         clockProvider.overrideWithValue(clock),
       ],

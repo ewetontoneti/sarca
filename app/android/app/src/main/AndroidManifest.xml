@@ -90,6 +90,11 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- App de e-mail para "Reportar erro". -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
         <!-- Motor de voz do aparelho (flutter_tts). -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>

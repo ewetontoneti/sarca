@@ -10,6 +10,8 @@ import 'package:sarca/features/listen/read_aloud_controller.dart';
 import 'package:sarca/features/listen/speaker.dart';
 import 'package:sarca/features/notifications/daily_sync.dart';
 import 'package:sarca/features/notifications/notifier_port.dart';
+import 'package:sarca/core/app_info.dart';
+import 'package:sarca/features/report/report_error.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 import 'package:sarca/features/share/share_service.dart';
 import 'package:sarca/features/widget/home_widget_port.dart';
@@ -31,6 +33,7 @@ Future<List<Override>> testOverrides({
   FakeNotifier? notifier,
   FakeHomeWidget? homeWidget,
   FakeShareService? share,
+  Future<bool> Function(Uri)? launcher,
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -61,5 +64,8 @@ Future<List<Override>> testOverrides({
     homeWidgetProvider.overrideWithValue(homeWidget ?? FakeHomeWidget()),
     // Compartilhar falso.
     shareServiceProvider.overrideWithValue(share ?? FakeShareService()),
+    // Links (e-mail) não saem do teste; versão fixa.
+    urlLauncherProvider.overrideWithValue(launcher ?? (_) async => true),
+    appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
   ];
 }

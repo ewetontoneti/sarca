@@ -17,6 +17,7 @@ import '../progress/progress_service.dart';
 import '../progress/progress_texts.dart';
 import '../settings/reader_settings.dart';
 import 'today_providers.dart';
+import '../report/report_error.dart';
 import 'verse_of_day_card.dart';
 
 /// Devocional de hoje: data, título, versículo-chave, reflexão, aplicação,
@@ -169,6 +170,22 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
                           style: _style,
                           child: Text(l.markDevotionalDone),
                         ),
+                ),
+                const SizedBox(height: 12),
+                Center(
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(minimumSize: const Size(0, 56)),
+                    onPressed: () => reportError(
+                      context,
+                      ref,
+                      where:
+                          'Devocional de ${_dayKey.substring(8)}/'
+                          '${_dayKey.substring(5, 7)} — ${d.title}',
+                      quoted: d.verse.text,
+                    ),
+                    icon: const Icon(Icons.flag_outlined),
+                    label: Text(l.reportError),
+                  ),
                 ),
               ],
             ),
