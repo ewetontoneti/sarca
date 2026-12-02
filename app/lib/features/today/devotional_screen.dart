@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +10,7 @@ import '../../core/current_day.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../listen/listen_sources.dart';
+import '../notifications/daily_sync.dart';
 import '../listen/read_aloud_controller.dart';
 import '../progress/progress_providers.dart';
 import '../progress/progress_service.dart';
@@ -40,6 +43,8 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     try {
       final repo = await ref.read(userDataRepositoryProvider.future);
       await repo.markDevotionalRead(_dayKey);
+      // O lembrete de hoje não precisa mais tocar.
+      unawaited(ref.read(dailySyncProvider).run());
       final service = await ref.read(progressServiceProvider.future);
       final unlocked = await service.recordActivity(ActivityKind.devotional);
       for (final a in unlocked) {

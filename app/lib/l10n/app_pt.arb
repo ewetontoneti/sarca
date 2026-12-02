@@ -323,6 +323,24 @@
   "openVoiceSettings": "Abrir ajustes de voz",
   "close": "Fechar",
   "listen": "Ouvir",
+  "notifications": "Notificações",
+  "verseChannel": "Versículo do dia",
+  "devotionalChannel": "Lembrete do devocional",
+  "devotionalReminderFallback": "Seu momento com Deus hoje",
+  "atTime": "Às {time}",
+  "@atTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "changeTime": "Toque para mudar o horário",
+  "notificationsBlocked": "As notificações estão bloqueadas no Android",
+  "openSettings": "Abrir ajustes",
+  "inviteVerseNotif": "Receber o versículo do dia às 7h?",
+  "yes": "Sim",
+  "notNow": "Agora não",
   "listenDevotional": "Ouvir o devocional de hoje",
   "listenTo": "Ouvir {ref}",
   "@listenTo": {

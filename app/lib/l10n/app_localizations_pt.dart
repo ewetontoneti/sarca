@@ -600,6 +600,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get listen => 'Ouvir';
 
   @override
+  String get notifications => 'Notificações';
+
+  @override
+  String get verseChannel => 'Versículo do dia';
+
+  @override
+  String get devotionalChannel => 'Lembrete do devocional';
+
+  @override
+  String get devotionalReminderFallback => 'Seu momento com Deus hoje';
+
+  @override
+  String atTime(String time) {
+    return 'Às $time';
+  }
+
+  @override
+  String get changeTime => 'Toque para mudar o horário';
+
+  @override
+  String get notificationsBlocked =>
+      'As notificações estão bloqueadas no Android';
+
+  @override
+  String get openSettings => 'Abrir ajustes';
+
+  @override
+  String get inviteVerseNotif => 'Receber o versículo do dia às 7h?';
+
+  @override
+  String get yes => 'Sim';
+
+  @override
+  String get notNow => 'Agora não';
+
+  @override
   String get listenDevotional => 'Ouvir o devocional de hoje';
 
   @override

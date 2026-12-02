@@ -1,15 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/bible/bible_ref.dart';
-import '../../core/bible/chapter_nav.dart';
 import '../../core/content/devotional.dart';
 import '../../core/current_day.dart';
-import '../../data/content/bible_repository.dart';
 import '../../data/content/content_repository.dart';
 import '../../data/user/user_data_repository.dart';
 import '../about/credits_screen.dart';
 import '../reader/reader_providers.dart';
-import '../reader/verse_list.dart';
+import 'verse_of_day_service.dart';
+
+export 'verse_of_day_service.dart' show VerseOfDay, verseOfDayServiceProvider;
 
 final contentRepositoryProvider = Provider<ContentRepository>(
   (ref) => ContentRepository(ref.watch(assetTextLoaderProvider)),
@@ -31,46 +30,11 @@ final todayDevotionalProvider = FutureProvider<Devotional?>(
       ref.watch(devotionalForDayProvider(ref.watch(todayKeyProvider)).future),
 );
 
-typedef VerseOfDay = ({BibleRef ref, String text, String translationShort});
-
-/// Versículo do dia na tradução atual. Junta os blocos que cobrem o
-/// intervalo (um combinado 18-19 entra uma vez). Se a tradução atual não
-/// tiver o versículo, usa a BLIVRE: o cartão nunca fica vazio.
+/// Versículo do dia de hoje na tradução atual.
 final verseOfDayProvider = FutureProvider<VerseOfDay>((ref) async {
-  final bibleRef = await ref
-      .watch(contentRepositoryProvider)
-      .verseOfDay(ref.watch(todayKeyProvider));
-  final bible = await ref.watch(bibleRepositoryProvider.future);
+  final service = await ref.watch(verseOfDayServiceProvider.future);
   final current = await ref.watch(currentTranslationProvider.future);
-  final pos = ChapterPos(bibleRef.book, bibleRef.chapter);
-  final start = bibleRef.verseStart ?? 1;
-  final end = bibleRef.verseEnd ?? start;
-
-  Future<String?> textIn(String translationId) async {
-    final verses = await bible.chapter(translationId, pos);
-    final blocks = <int>[];
-    for (var v = start; v <= end; v++) {
-      final i = blockIndexOf(verses, v);
-      if (i != null && !blocks.contains(i)) blocks.add(i);
-    }
-    if (blocks.isEmpty) return null;
-    return blocks.map((i) => verses[i].text).join(' ');
-  }
-
-  final text = await textIn(current.id);
-  if (text != null) {
-    return (ref: bibleRef, text: text, translationShort: current.shortName);
-  }
-  final translations = await ref.watch(translationsProvider.future);
-  final blivre = translations.firstWhere(
-    (t) => t.id == 'blivre',
-    orElse: () => translations.first,
-  );
-  return (
-    ref: bibleRef,
-    text: await textIn(blivre.id) ?? '',
-    translationShort: blivre.shortName,
-  );
+  return service.forDay(ref.watch(todayKeyProvider), current.id);
 });
 
 /// Se o devocional do dia 'AAAA-MM-DD' já foi lido.

@@ -126,8 +126,11 @@ void main() {
     await t.tap(find.byTooltip('Ouvir'));
     await flush(t);
     expect(speaker.spoken.first, 'Hoje nasceu o Salvador');
-    expect(speaker.spoken[1], contains('Lucas 2, versículo 11.'));
     expect(find.byTooltip('Pausar'), findsOneWidget);
+    // A voz fala uma frase por vez: termina o título, vem o versículo.
+    speaker.finishCurrent();
+    await flush(t);
+    expect(speaker.spoken[1], contains('Lucas 2, versículo 11.'));
 
     // Vai até o fim.
     for (

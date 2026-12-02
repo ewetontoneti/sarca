@@ -1,9 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/current_day.dart';
 import 'core/router.dart';
 import 'core/theme/sarca_theme.dart';
+import 'features/notifications/daily_sync.dart';
+import 'features/notifications/notification_settings.dart';
+import 'features/notifications/notifier_port.dart';
+import 'features/settings/reader_settings.dart';
 import 'l10n/app_localizations.dart';
 
 class SarcaApp extends ConsumerStatefulWidget {
@@ -14,19 +20,52 @@ class SarcaApp extends ConsumerStatefulWidget {
 }
 
 class _SarcaAppState extends ConsumerState<SarcaApp> {
-  // Ao voltar do segundo plano, confere se o dia virou.
+  // Ao voltar do segundo plano: confere se o dia virou, se o fuso mudou
+  // (viagem) e se a pessoa liberou ou bloqueou as notificações.
   late final _lifecycle = AppLifecycleListener(
-    onResume: () => ref.read(currentDayProvider.notifier).refresh(),
+    onResume: () {
+      ref.read(currentDayProvider.notifier).refresh();
+      ref.invalidate(notificationPermissionProvider);
+      unawaited(ref.read(dailySyncProvider).checkTimezone());
+    },
   );
+  StreamSubscription<String>? _taps;
 
   @override
   void initState() {
     super.initState();
     _lifecycle;
+    // Reagenda as notificações quando muda o dia, a tradução, os ajustes
+    // ou a permissão.
+    void sync() => unawaited(ref.read(dailySyncProvider).run());
+    ref
+      ..listenManual(currentDayProvider, (_, _) => sync())
+      ..listenManual(
+        readerSettingsProvider.select((s) => s.translationId),
+        (_, _) => sync(),
+      )
+      ..listenManual(notificationSettingsProvider, (_, _) => sync())
+      ..listenManual(notificationPermissionProvider, (a, b) {
+        if (a?.value != b.value) sync();
+      });
+    sync();
+    // Toque numa notificação abre a tela dela.
+    final port = ref.read(notifierProvider);
+    _taps = port.taps.listen(_open);
+    unawaited(
+      port.launchRoute().then((r) {
+        if (r != null) _open(r);
+      }),
+    );
+  }
+
+  void _open(String route) {
+    if (mounted) ref.read(routerProvider).go(route);
   }
 
   @override
   void dispose() {
+    _taps?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

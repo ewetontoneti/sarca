@@ -1,0 +1,129 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../core/bible/bible_ref.dart';
+import '../../core/clock.dart';
+import '../../core/progress/day_key.dart';
+import '../../data/user/user_data_repository.dart';
+import '../../l10n/app_localizations.dart';
+import '../reader/reader_providers.dart';
+import '../today/today_providers.dart';
+import 'notification_schedule.dart';
+import 'notification_settings.dart';
+import 'notifier_port.dart';
+
+/// IDs: versículo 1000 + i, devocional 2000 + i (i na ordem das datas).
+const kVerseNotifBase = 1000;
+const kDevotionalNotifBase = 2000;
+
+/// Nome do fuso do aparelho (ex.: 'America/Sao_Paulo').
+final deviceTimezoneProvider = Provider<Future<String> Function()>(
+  (ref) =>
+      () async => (await FlutterTimezone.getLocalTimezone()).identifier,
+);
+
+/// Põe o fuso do aparelho como o local. Devolve true se mudou.
+Future<bool> applyDeviceTimezone(Future<String> Function() lookup) async {
+  try {
+    final name = await lookup();
+    if (name == tz.local.name) return false;
+    tz.setLocalLocation(tz.getLocation(name));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Agenda os próximos 30 dias de notificações com o texto de cada dia.
+/// Uma execução por vez; pedidos durante uma execução viram uma só a seguir.
+class DailySync {
+  DailySync(this._ref);
+  final Ref _ref;
+
+  Future<void> _last = Future.value();
+  bool _pending = false;
+
+  Future<void> run() {
+    if (_pending) return _last;
+    _pending = true;
+    return _last = _last.then((_) async {
+      _pending = false;
+      try {
+        await _run();
+      } catch (e, s) {
+        FlutterError.reportError(
+          FlutterErrorDetails(exception: e, stack: s, library: 'daily_sync'),
+        );
+      }
+    });
+  }
+
+  /// Ao voltar do segundo plano: se o fuso mudou (viagem), reagenda.
+  Future<void> checkTimezone() async {
+    if (await applyDeviceTimezone(_ref.read(deviceTimezoneProvider))) {
+      await run();
+    }
+  }
+
+  Future<void> _run() async {
+    final port = _ref.read(notifierProvider);
+    if (!await port.permissionGranted()) return;
+    final settings = _ref.read(notificationSettingsProvider);
+    final l = lookupAppLocalizations(const Locale('pt'));
+    // A hora do relógio é a hora local do aparelho (o fuso local é o dele).
+    final c = _ref.read(clockProvider).now();
+    final now = tz.TZDateTime(
+      tz.local,
+      c.year,
+      c.month,
+      c.day,
+      c.hour,
+      c.minute,
+      c.second,
+    );
+    await port.cancelAll();
+
+    if (settings.verseOn) {
+      final service = await _ref.read(verseOfDayServiceProvider.future);
+      final translation = await _ref.read(currentTranslationProvider.future);
+      final times = nextOccurrences(now, settings.verseMinutes);
+      for (var i = 0; i < times.length; i++) {
+        final v = await service.forDay(monthDayOf(times[i]), translation.id);
+        await port.schedule(
+          id: kVerseNotifBase + i,
+          at: times[i],
+          channel: NotifChannel.verse,
+          title: l.verseOfDay,
+          body: '${v.text} — ${format(v.ref)} (${v.translationShort})',
+          route: '/hoje',
+        );
+      }
+    }
+
+    if (settings.devotionalOn) {
+      final content = _ref.read(contentRepositoryProvider);
+      final repo = await _ref.read(userDataRepositoryProvider.future);
+      final today = dayKey(now);
+      final readToday = await repo.watchDevotionalRead(today).first;
+      final times = nextOccurrences(now, settings.devotionalMinutes);
+      for (var i = 0; i < times.length; i++) {
+        if (readToday && dayKey(times[i]) == today) continue;
+        final d = await content.devotional(monthDayOf(times[i]));
+        await port.schedule(
+          id: kDevotionalNotifBase + i,
+          at: times[i],
+          channel: NotifChannel.devotional,
+          title: l.devotionalOfDay,
+          body: d?.title ?? l.devotionalReminderFallback,
+          route: '/hoje/devocional',
+        );
+      }
+    }
+  }
+}
+
+final dailySyncProvider = Provider<DailySync>(DailySync.new);

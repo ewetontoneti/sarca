@@ -9,6 +9,7 @@ import '../../core/current_day.dart';
 import '../../core/plans/basic_plans.dart';
 import '../../core/plans/plan_progress.dart';
 import '../../l10n/app_localizations.dart';
+import '../notifications/notification_settings_screen.dart';
 import '../listen/listen_sources.dart';
 import '../listen/read_aloud_controller.dart';
 import '../plans/plan_providers.dart';
@@ -42,6 +43,7 @@ class TodayScreen extends ConsumerWidget {
           StreakCard(onTap: () => context.go('/eu/progresso')),
           const SizedBox(height: 12),
           const VerseOfDayCard(),
+          const NotificationInviteCard(),
           const SizedBox(height: 12),
           const _DevotionalCard(),
           const SizedBox(height: 12),

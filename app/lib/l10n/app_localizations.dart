@@ -1126,6 +1126,72 @@ abstract class AppLocalizations {
   /// **'Ouvir'**
   String get listen;
 
+  /// No description provided for @notifications.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get notifications;
+
+  /// No description provided for @verseChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versículo do dia'**
+  String get verseChannel;
+
+  /// No description provided for @devotionalChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete do devocional'**
+  String get devotionalChannel;
+
+  /// No description provided for @devotionalReminderFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu momento com Deus hoje'**
+  String get devotionalReminderFallback;
+
+  /// No description provided for @atTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Às {time}'**
+  String atTime(String time);
+
+  /// No description provided for @changeTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para mudar o horário'**
+  String get changeTime;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'As notificações estão bloqueadas no Android'**
+  String get notificationsBlocked;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ajustes'**
+  String get openSettings;
+
+  /// No description provided for @inviteVerseNotif.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber o versículo do dia às 7h?'**
+  String get inviteVerseNotif;
+
+  /// No description provided for @yes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim'**
+  String get yes;
+
+  /// No description provided for @notNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get notNow;
+
   /// No description provided for @listenDevotional.
   ///
   /// In pt, this message translates to:

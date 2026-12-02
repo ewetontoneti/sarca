@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
 
 import 'app.dart';
 import 'features/listen/sarca_audio_handler.dart';
+import 'features/notifications/daily_sync.dart';
 import 'features/settings/reader_settings.dart';
 
 Future<void> main() async {
@@ -20,11 +22,14 @@ Future<void> main() async {
     }
   });
   final prefs = await SharedPreferences.getInstance();
+  // Fusos horários: as notificações seguem a hora local do aparelho.
+  tzdata.initializeTimeZones();
   final container = ProviderContainer(
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
   );
   // Voz com a tela apagada e controles na notificação de mídia.
   await initAudioService(container);
+  await applyDeviceTimezone(container.read(deviceTimezoneProvider));
   runApp(
     UncontrolledProviderScope(container: container, child: const SarcaApp()),
   );

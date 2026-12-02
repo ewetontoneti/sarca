@@ -8,10 +8,13 @@ import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/user/user_database.dart';
 import 'package:sarca/features/listen/read_aloud_controller.dart';
 import 'package:sarca/features/listen/speaker.dart';
+import 'package:sarca/features/notifications/daily_sync.dart';
+import 'package:sarca/features/notifications/notifier_port.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_bible_repository.dart';
+import 'fake_notifier.dart';
 import 'fake_speaker.dart';
 
 /// Overrides padrão para montar o app inteiro em testes de widget.
@@ -21,6 +24,7 @@ import 'fake_speaker.dart';
 Future<List<Override>> testOverrides({
   FakeBibleRepository? repo,
   FakeSpeaker? speaker,
+  FakeNotifier? notifier,
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -44,5 +48,8 @@ Future<List<Override>> testOverrides({
     // Nada de voz de verdade nos testes.
     speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),
     audioInterruptionsProvider.overrideWithValue(const Stream.empty()),
+    // Notificações falsas (permissão dada por padrão) e fuso sem mudança.
+    notifierProvider.overrideWithValue(notifier ?? FakeNotifier()),
+    deviceTimezoneProvider.overrideWithValue(() async => 'UTC'),
   ];
 }
