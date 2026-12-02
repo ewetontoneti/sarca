@@ -6,3 +6,5 @@ Trechos fiéis ao original de 1865 que podem ofender hoje. Opções levadas ao d
 |---|---|---|---|
 | 04-20 | noite | "Romish antichrist" | "anticristo romano" |
 | 03-31 | noite | "unusual in her sex" | "coragem incomum para uma mulher" |
+| 05-29 | noite | leitura inteira contra o "papismo" (com nota de contexto) | ver 05b.json |
+| 06-15 | noite | "the flaunting poppies of Rome" | "as papoulas vistosas de Roma" |
