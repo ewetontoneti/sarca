@@ -19,3 +19,12 @@ Trocada: a leitura de 29/05 à noite (inteira contra o "papismo") foi substituí
 | 08-06 | manhã | "Popery and infidelity are both threatening" | "e agora que […][1] a incredulidade nos ameaça" + nota | B |
 | 08-06 | noite | "the cannibal as well as the civilized… barbarous" (linguagem colonial) | "não exclui uma única nação […][1]" + nota | B |
 | 08-02 | manhã | (predestinação) "the fickle genius of free will" | "o gênio inconstante do livre-arbítrio" | C |
+| 08-18 | manhã | "that solemn lie… National Church" (Igreja da Inglaterra) | suavizado com […] e nota | B |
+| 09-02 | manhã | "Papists and other sectaries may decry marriage" | "Há quem condene o casamento […]" | B |
+| 10-18 | noite | "idolatrous generation… Gregorian chants… decorate their priests" | suavizado com […] e notas | B |
+| 11-05 | manhã | leitura inteira sobre a Conspiração da Pólvora contra os "papistas" | trocada por Faith's Checkbook 05/11 (Is 57:16) | trocada |
+| 11-13 | noite | "the darkness of Romanism is certainly descending" | suavizado com […] e nota | B |
+| 12-07 | manhã | "a man will gnaw a bone… human flesh" | "até as terras mais distantes […]" | B |
+| 12-11 | noite | bispos e arquidiáconos "mere inventions of man" | "aos altos dignitários da igreja […]" | B |
+| 12-24 | noite | "Romanism shall be exploded… the crescent of Mohammed" | suavizado com […] e nota | B |
+| 09-24, 09-25, 10-06, 12-25 e falas sobre eleição | — | posição doutrinária / imagem bíblica | fiel | C |

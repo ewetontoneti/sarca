@@ -28,7 +28,7 @@ INLINE = re.compile(r'\(([1-3]?\s*[^\W\d_]+\.?\s*\d+\s*[:.]\s*\d+(?:\s*-\s*\d+)?
 BANNED = re.compile(r'(?<![^\W\d_])rez[aeioáé]\w*', re.I)
 MARK = re.compile(r'\[(\d+)\]')
 # Leitura trocada por decisão do dono: a ref difere do original de propósito.
-TROCADAS = {'05-29 noite'}  # Faith's Checkbook, 29 de maio
+TROCADAS = {'05-29 noite', '11-05 manha'}  # Faith's Checkbook, 29 de maio e 5 de novembro
 
 
 def blocks(ref):
