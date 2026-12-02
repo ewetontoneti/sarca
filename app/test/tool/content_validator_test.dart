@@ -345,9 +345,17 @@ void main() {
       '01-01': {'manha': reading(), 'noite': reading()},
       '01-02': {'manha': reading()},
     }, all: true);
-    expect(e.any((x) => x.message == 'falta o dia 02-29'), isTrue);
+    expect(
+      e.any((x) => x.where == 'spurgeon.json' && x.message == 'falta o dia 02-29'),
+      isTrue,
+    );
     expect(e.any((x) => x.where.contains('01-02')), isTrue);
-    expect(e.where((x) => x.message.startsWith('falta o dia')), hasLength(364));
+    expect(
+      e.where(
+        (x) => x.where == 'spurgeon.json' && x.message.startsWith('falta o dia'),
+      ),
+      hasLength(364),
+    );
   });
 
   Map<String, Object?> plan({
