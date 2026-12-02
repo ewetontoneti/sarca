@@ -67,7 +67,7 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final devotional = ref.watch(
-      devotionalForDayProvider(_dayKey.substring(5)),
+      devotionalForDayProvider(_dayKey),
     );
     final d = devotional.value;
     final read = ref.watch(devotionalReadOnProvider(_dayKey)).value ?? false;

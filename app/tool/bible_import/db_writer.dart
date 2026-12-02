@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:sqlite3/sqlite3.dart';
 
+import 'cross_refs.dart';
 import 'vpl_parser.dart';
 
 class TranslationInfo {
@@ -59,6 +60,10 @@ CREATE TABLE verses(id INTEGER PRIMARY KEY, translation TEXT NOT NULL, book INTE
   UNIQUE(translation, book, chapter, verse));
 CREATE VIRTUAL TABLE verses_fts USING fts5(text, content='verses', content_rowid='id',
   tokenize='unicode61 remove_diacritics 2');
+CREATE TABLE cross_refs(book INTEGER NOT NULL, chapter INTEGER NOT NULL, verse INTEGER NOT NULL,
+  to_book INTEGER NOT NULL, to_chapter INTEGER NOT NULL, to_verse_start INTEGER NOT NULL,
+  to_verse_end INTEGER NOT NULL, votes INTEGER NOT NULL, rank INTEGER NOT NULL);
+CREATE INDEX cross_refs_from ON cross_refs(book, chapter, verse);
 ''';
 
 /// Escreve o banco de conteúdo somente leitura. Apaga [path] se já existir.
@@ -66,6 +71,7 @@ void writeBibleDb(
   String path,
   Map<TranslationInfo, List<ParsedVerse>> data, {
   required int contentVersion,
+  List<CrossRef> crossRefs = const [],
 }) {
   final f = File(path);
   if (f.existsSync()) f.deleteSync();
@@ -99,6 +105,23 @@ void writeBibleDb(
         vStmt.execute([t.id, v.book, v.chapter, v.verse, v.verseEnd, v.text]);
       }
     }
+    final xStmt = db.prepare(
+      'INSERT INTO cross_refs VALUES (?,?,?,?,?,?,?,?,?)',
+    );
+    for (final x in crossRefs) {
+      xStmt.execute([
+        x.book,
+        x.chapter,
+        x.verse,
+        x.toBook,
+        x.toChapter,
+        x.toStart,
+        x.toEnd,
+        x.votes,
+        x.rank,
+      ]);
+    }
+    xStmt.close();
     tStmt.close();
     vStmt.close();
     // `id INTEGER PRIMARY KEY` é fixo: o VACUUM não renumera e o FTS continua

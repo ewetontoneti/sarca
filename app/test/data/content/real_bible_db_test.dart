@@ -125,4 +125,16 @@ void main() {
       isTrue,
     );
   });
+
+  test(
+    'banco real: Jo 3:16 tem referências cruzadas e todas existem',
+    () async {
+      final refs = await repo.crossRefs(43, 3, 16);
+      expect(refs, isNotEmpty);
+      expect(refs.length, lessThanOrEqualTo(8));
+      for (final r in refs) {
+        expect(await repo.verseExists('blivre', r), isTrue, reason: '$r');
+      }
+    },
+  );
 }

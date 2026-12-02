@@ -45,6 +45,13 @@ class FakeBibleRepository implements BibleRepository {
   void setChapter(String t, ChapterPos p, List<Verse> verses) =>
       custom['$t ${p.book} ${p.chapter}'] = verses;
 
+  /// Referências cruzadas por versículo, no formato "livro cap vers".
+  final Map<String, List<BibleRef>> crossRefMap = {};
+
+  @override
+  Future<List<BibleRef>> crossRefs(int book, int chapter, int verse) async =>
+      crossRefMap['$book $chapter $verse'] ?? const [];
+
   @override
   Future<List<Translation>> translations() async => translationList;
 

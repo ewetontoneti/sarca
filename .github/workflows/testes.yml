@@ -26,7 +26,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Verificar conteúdo
-        run: dart run tool/validate_content.dart
+        run: dart run tool/validate_content.dart --require-all
       - run: flutter analyze
       - name: Testes
         run: flutter test --reporter expanded

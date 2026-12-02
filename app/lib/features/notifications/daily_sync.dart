@@ -125,7 +125,7 @@ class DailySync {
       final times = nextOccurrences(now, settings.devotionalMinutes);
       for (var i = 0; i < times.length; i++) {
         if (readToday && dayKey(times[i]) == today) continue;
-        final d = await content.devotional(monthDayOf(times[i]));
+        final d = await content.devotional(dayKey(times[i]));
         await port.schedule(
           id: kDevotionalNotifBase + i,
           at: times[i],

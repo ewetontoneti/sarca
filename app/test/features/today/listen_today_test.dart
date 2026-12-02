@@ -11,7 +11,7 @@ import '../../helpers/fixed_clock.dart';
 import '../../helpers/user_app.dart';
 
 // Conteúdo real: 25/12 tem devocional ("Hoje nasceu o Salvador", Lc 2:11);
-// 30/11 não tem.
+// 30/11 é tirado do conteúdo (dia sem devocional).
 final natal = DateTime(2026, 12, 25, 9);
 late FakeSpeaker speaker;
 
@@ -22,6 +22,7 @@ Future<void> openToday(WidgetTester t, DateTime now) async {
     clock: FixedClock(now),
     speaker: speaker,
     repo: FakeBibleRepository(versesPerChapter: 3),
+    withoutDevotionals: {'11-30'},
   );
   await t.pumpAndSettle();
 }

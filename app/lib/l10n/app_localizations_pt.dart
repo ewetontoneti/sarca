@@ -150,6 +150,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bibleTranslations => 'Traduções da Bíblia';
 
   @override
+  String get crossRefsTitle => 'Referências cruzadas';
+
+  @override
+  String get crossRefsCredit =>
+      'Referências cruzadas de OpenBible.info (openbible.info/labs/cross-references), licença Creative Commons Atribuição 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/. O app Sarça mostra só as mais votadas.';
+
+  @override
   String get fontsTitle => 'Fontes';
 
   @override

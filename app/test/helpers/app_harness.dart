@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -35,6 +36,7 @@ Future<List<Override>> testOverrides({
   FakeShareService? share,
   Future<bool> Function(Uri)? launcher,
   Future<String> Function()? timezone,
+  Set<String> withoutDevotionals = const {},
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
 }) async {
@@ -52,8 +54,19 @@ Future<List<Override>> testOverrides({
     }),
     // Lê os arquivos reais do projeto de forma síncrona (o rootBundle real
     // não termina dentro do relógio falso dos testes de widget).
+    // [withoutDevotionals] tira dias ('MM-DD') do devocionais.json, para
+    // testar "dia sem devocional" mesmo com o conteúdo completo.
     assetTextLoaderProvider.overrideWithValue(
-      (key) => Future.sync(() => File(key).readAsStringSync()),
+      (key) => Future.sync(() {
+        final text = File(key).readAsStringSync();
+        if (withoutDevotionals.isEmpty || !key.endsWith('devocionais.json')) {
+          return text;
+        }
+        final all = (jsonDecode(text) as Map)..removeWhere(
+          (k, _) => withoutDevotionals.contains(k),
+        );
+        return jsonEncode(all);
+      }),
     ),
     // Nada de voz de verdade nos testes.
     speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),

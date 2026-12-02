@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import '../../core/bible/bible_ref.dart';
 import '../../core/content/devotional.dart';
+import '../../core/content/special_days.dart';
 
 const _devotionalsFile = 'assets/content/pt/devocionais.json';
 const _versesFile = 'assets/content/pt/versiculos_do_dia.json';
+const _specialsFile = 'assets/content/pt/devocionais_especiais.json';
 
 /// Conteúdo editorial embutido no app (funciona sem internet). Lê os JSON
 /// uma vez e guarda em memória.
@@ -14,18 +16,30 @@ class ContentRepository {
 
   Future<Map<String, Object?>>? _devotionals;
   Future<Map<String, Object?>>? _verses;
+  Future<Map<String, Object?>>? _specials;
 
   Future<Map<String, Object?>> _json(String key) async =>
       (jsonDecode(await _load(key)) as Map).cast<String, Object?>();
 
-  /// Devocional do dia [dayKey] ('MM-DD'), ou null se o dia não tem texto.
+  /// Devocional da data [dayKey] ('AAAA-MM-DD'). Na Sexta-feira Santa, na
+  /// Páscoa, no Dia das Mães e no Dia dos Pais vem o devocional especial;
+  /// nos outros dias, o do 'MM-DD'. Null se o dia não tem texto.
   Future<Devotional?> devotional(String dayKey) async {
+    final special = specialDayFor(DateTime.parse(dayKey));
+    if (special != null) {
+      final specials = await (_specials ??= _json(
+        _specialsFile,
+      ).catchError((Object _) => <String, Object?>{}));
+      final raw = specials[special];
+      if (raw != null) return _parse(raw);
+    }
     final all = await (_devotionals ??= _json(_devotionalsFile));
-    final raw = all[dayKey];
-    return raw == null
-        ? null
-        : Devotional.fromJson((raw as Map).cast<String, Object?>());
+    final raw = all[dayKey.substring(5)];
+    return raw == null ? null : _parse(raw);
   }
+
+  static Devotional _parse(Object raw) =>
+      Devotional.fromJson((raw as Map).cast<String, Object?>());
 
   /// Referência do versículo do dia [dayKey] ('MM-DD').
   Future<BibleRef> verseOfDay(String dayKey) async {

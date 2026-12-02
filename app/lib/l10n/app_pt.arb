@@ -85,6 +85,8 @@
   "previousChapter": "Capítulo anterior",
   "nextChapter": "Próximo capítulo",
   "bibleTranslations": "Traduções da Bíblia",
+  "crossRefsTitle": "Referências cruzadas",
+  "crossRefsCredit": "Referências cruzadas de OpenBible.info (openbible.info/labs/cross-references), licença Creative Commons Atribuição 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/. O app Sarça mostra só as mais votadas.",
   "fontsTitle": "Fontes",
   "fontLicense": "SIL Open Font License 1.1.",
   "packageLicenses": "Licenças dos componentes do app",
