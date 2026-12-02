@@ -27,6 +27,8 @@ REF = re.compile(r'^([1-3]?)\s*([^\d\s]+)\.?\s*(\d+)\s*[:.]\s*(\d+)(?:\s*-\s*(\d
 INLINE = re.compile(r'\(([1-3]?\s*[^\W\d_]+\.?\s*\d+\s*[:.]\s*\d+(?:\s*-\s*\d+)?)\)')
 BANNED = re.compile(r'(?<![^\W\d_])rez[aeioáé]\w*', re.I)
 MARK = re.compile(r'\[(\d+)\]')
+# Leitura trocada por decisão do dono: a ref difere do original de propósito.
+TROCADAS = {'05-29 noite'}  # Faith's Checkbook, 29 de maio
 
 
 def blocks(ref):
@@ -90,7 +92,7 @@ def main():
             if set(r) != {'ref', 'translation', 'verseText', 'body', 'notes'}:
                 errors.append(f'{at}: chaves erradas {sorted(r)}')
                 continue
-            if r['ref'] != en[k][en_part]['ref']:
+            if r['ref'] != en[k][en_part]['ref'] and at not in TROCADAS:
                 errors.append(f"{at}: ref {r['ref']} difere do original {en[k][en_part]['ref']}")
             if r['translation'] != 'blivre':
                 errors.append(f'{at}: translation deve ser blivre')
