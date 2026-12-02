@@ -62,6 +62,13 @@ void main() {
     },
   );
 
+  testWidgets('Créditos mostra OpenBible.info e CC BY 4.0', (t) async {
+    await openCredits(t, FakeBibleRepository());
+    await scrollTo(t, find.textContaining('OpenBible.info'));
+    expect(find.text('Referências cruzadas'), findsOneWidget);
+    expect(find.textContaining('CC BY 4.0'), findsOneWidget);
+  });
+
   testWidgets('fontes e licenças dos componentes', (t) async {
     await openCredits(t, FakeBibleRepository());
     await scrollTo(t, find.textContaining('Atkinson Hyperlegible'));

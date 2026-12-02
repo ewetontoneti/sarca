@@ -4,10 +4,13 @@
 //   curl -L -o tool/sources/porbr2018_vpl.zip https://ebible.org/Scriptures/porbr2018_vpl.zip
 //   curl -L -o tool/sources/poronbv_vpl.zip  https://ebible.org/Scriptures/poronbv_vpl.zip
 //   (descompactar cada um em tool/sources/<id>/)
+//   curl -L -o tool/sources/openbible/cross-references.zip https://a.openbible.info/data/cross-references.zip
+//   (descompactar em tool/sources/openbible/)
 //   dart run tool/build_bible_db.dart
 import 'dart:io';
 
 import 'bible_import/content_version.dart';
+import 'bible_import/cross_refs.dart';
 import 'bible_import/db_writer.dart';
 import 'bible_import/import_report.dart';
 import 'bible_import/vpl_parser.dart';
@@ -98,17 +101,39 @@ void main() {
     );
   }
 
+  // Referências cruzadas (OpenBible.info): só alvos que existem na BLIVRE.
+  final xFile = File('tool/sources/openbible/cross_references.txt');
+  if (!xFile.existsSync()) {
+    stderr.writeln('Fonte ausente: ${xFile.path} (veja o uso no topo).');
+    exit(1);
+  }
+  final blivre = data[kBlivreInfo]!;
+  final covered = <(int, int, int)>{
+    for (final v in blivre)
+      for (var n = v.verse; n <= v.verseEnd; n++) (v.book, v.chapter, n),
+  };
+  final crossRefs = parseCrossRefs(
+    xFile.readAsStringSync(),
+    exists: (b, c, v) => covered.contains((b, c, v)),
+  );
+  stdout.writeln('== referências cruzadas: ${crossRefs.length}');
+
   // A versão sobe sozinha quando o conteúdo muda; assim quem já instalou
   // recebe a Bíblia nova na próxima atualização do app.
   final hashFile = File('assets/db/biblia.hash');
   final oldHash = hashFile.existsSync()
       ? hashFile.readAsStringSync().trim()
       : null;
-  final hash = contentHash(data);
+  final hash = contentHash(data, crossRefs: crossRefs);
   final version = nextContentVersion(oldVersion, oldHash, hash);
   File('assets/db/biblia.version').writeAsStringSync('$version\n');
   hashFile.writeAsStringSync('$hash\n');
-  writeBibleDb('assets/db/biblia.sqlite', data, contentVersion: version);
+  writeBibleDb(
+    'assets/db/biblia.sqlite',
+    data,
+    contentVersion: version,
+    crossRefs: crossRefs,
+  );
   final size = File('assets/db/biblia.sqlite').lengthSync();
   stdout.writeln(
     'OK: assets/db/biblia.sqlite '

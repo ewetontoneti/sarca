@@ -340,6 +340,18 @@ abstract class AppLocalizations {
   /// **'Traduções da Bíblia'**
   String get bibleTranslations;
 
+  /// No description provided for @crossRefsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Referências cruzadas'**
+  String get crossRefsTitle;
+
+  /// No description provided for @crossRefsCredit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Referências cruzadas de OpenBible.info (openbible.info/labs/cross-references), licença Creative Commons Atribuição 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/. O app Sarça mostra só as mais votadas.'**
+  String get crossRefsCredit;
+
   /// No description provided for @fontsTitle.
   ///
   /// In pt, this message translates to:

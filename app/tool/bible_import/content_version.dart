@@ -1,9 +1,14 @@
+import 'cross_refs.dart';
 import 'db_writer.dart';
 import 'vpl_parser.dart';
 
 /// Impressão digital (FNV-1a 64 bits, em hex) de todo o conteúdo que vai para
-/// o banco: traduções e versículos, em ordem estável (pelo `sort`).
-String contentHash(Map<TranslationInfo, List<ParsedVerse>> data) {
+/// o banco: traduções, versículos e referências cruzadas, em ordem estável
+/// (pelo `sort`). Sem referências cruzadas, o resultado é o mesmo de antes.
+String contentHash(
+  Map<TranslationInfo, List<ParsedVerse>> data, {
+  List<CrossRef> crossRefs = const [],
+}) {
   var h = 0xcbf29ce484222325;
   const prime = 0x100000001b3;
   void add(String s) {
@@ -31,6 +36,12 @@ String contentHash(Map<TranslationInfo, List<ParsedVerse>> data) {
     for (final v in verses) {
       add('${v.book}:${v.chapter}:${v.verse}-${v.verseEnd} ${v.text}');
     }
+  }
+  for (final x in crossRefs) {
+    add(
+      'x${x.book}:${x.chapter}:${x.verse}>${x.toBook}:${x.toChapter}:'
+      '${x.toStart}-${x.toEnd} ${x.votes} ${x.rank}',
+    );
   }
   return h.toUnsigned(64).toRadixString(16).padLeft(16, '0');
 }

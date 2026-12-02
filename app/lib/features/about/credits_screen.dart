@@ -61,7 +61,10 @@ class CreditsScreen extends ConsumerWidget {
           Text(l.bibleTranslations, style: text.titleLarge),
           const SizedBox(height: 12),
           for (final t in translations) _TranslationCredit(t),
-          const SizedBox(height: 12),
+          Text(l.crossRefsTitle, style: text.titleLarge),
+          const SizedBox(height: 8),
+          Text(l.crossRefsCredit),
+          const SizedBox(height: 24),
           Text(l.fontsTitle, style: text.titleLarge),
           const SizedBox(height: 8),
           for (final (name, copyright) in _fonts)

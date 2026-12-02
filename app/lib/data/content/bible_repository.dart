@@ -120,6 +120,32 @@ class BibleRepository {
     ];
   }
 
+  /// Referências cruzadas do versículo (OpenBible.info), as mais votadas
+  /// primeiro. Lista vazia se não houver.
+  Future<List<BibleRef>> crossRefs(int book, int chapter, int verse) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT to_book, to_chapter, to_verse_start, to_verse_end '
+          'FROM cross_refs WHERE book = ? AND chapter = ? AND verse = ? '
+          'ORDER BY rank',
+          variables: [
+            Variable.withInt(book),
+            Variable.withInt(chapter),
+            Variable.withInt(verse),
+          ],
+        )
+        .get();
+    return [
+      for (final r in rows)
+        BibleRef(
+          r.read<int>('to_book'),
+          r.read<int>('to_chapter'),
+          r.read<int>('to_verse_start'),
+          r.read<int>('to_verse_end'),
+        ),
+    ];
+  }
+
   /// Verdadeiro se todos os versículos de [ref] existem (contando os combinados).
   /// Sem versículo, basta o capítulo ter texto.
   Future<bool> verseExists(String translationId, BibleRef ref) async {
