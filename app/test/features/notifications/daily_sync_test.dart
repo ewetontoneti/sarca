@@ -75,9 +75,10 @@ void main() {
     expect(devs.first.title, 'Devocional de hoje');
     expect(devs.first.body, 'Hoje nasceu o Salvador');
     expect(devs.first.route, '/hoje/devocional');
-    // 02/01 ainda não tem devocional: texto geral.
+    // Cada lembrete leva o título do devocional do seu dia.
     final jan2 = devs.firstWhere((s) => s.at.month == 1 && s.at.day == 2);
-    expect(jan2.body, 'Seu momento com Deus hoje');
+    expect(jan2.body, isNotEmpty);
+    expect(jan2.body, isNot('Seu momento com Deus hoje'));
 
     final repo = await c.read(userDataRepositoryProvider.future);
     await repo.markDevotionalRead('2026-12-25');
