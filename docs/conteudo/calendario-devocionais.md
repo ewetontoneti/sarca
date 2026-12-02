@@ -30,7 +30,7 @@ Lembretes de data (ver o guia): nenhum texto comum diz "hoje é Páscoa", "hoje 
 Estes quatro textos falam do próprio dia. O app os mostra no lugar do texto da data.
 
 ```text
-sexta-santa | O justo pelos injustos | 1Pe 3:18 | nbv | morte de Cristo
+sexta-santa | Ele levou o nosso pecado | 2Co 5:21 | nbv | morte de Cristo
 pascoa | Ele ressuscitou de verdade | Mc 16:6 | nbv | túmulo vazio
 dia-das-maes | A mulher que teme ao Senhor | Pv 31:30 | nbv | honra às mães
 dia-dos-pais | A oração de um pai | 1Cr 29:19 | nbv | orar pelos filhos
