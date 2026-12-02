@@ -2,8 +2,11 @@ name: APK de teste
 
 # Só roda quando pedido (fim de cada plano). O notebook não tem memória
 # para montar o APK.
+# Dispara com uma etiqueta "apk-..." (ex.: apk-plano-4).
 on:
   workflow_dispatch:
+  push:
+    tags: ['apk-*']
 
 jobs:
   apk:
