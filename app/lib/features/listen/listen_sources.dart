@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bible/bible_ref.dart';
 import '../../core/bible/books.dart';
 import '../../core/bible/chapter_nav.dart';
+import '../../core/content/devotional.dart';
 import '../../data/content/bible_repository.dart';
 import '../progress/progress_providers.dart';
 import '../reader/reader_providers.dart';
@@ -16,6 +18,37 @@ List<Utterance> chapterUtterances(
   Utterance(id: 'titulo', text: '$bookName, capítulo $chapter.'),
   for (final v in verses) Utterance(id: 'v${v.verse}', text: v.text),
 ];
+
+/// Referência para ser falada: "João 3, versículo 16",
+/// "Lamentações 3, versículos 22 e 23", "Salmos 23, versículos 1 a 6".
+String spokenRef(BibleRef r) {
+  final head = '${bookByNumber(r.book).name} ${r.chapter}';
+  final vs = r.verseStart, ve = r.verseEnd;
+  if (vs == null) return head;
+  if (ve == null || ve == vs) return '$head, versículo $vs';
+  final sep = ve == vs + 1 ? 'e' : 'a';
+  return '$head, versículos $vs $sep $ve';
+}
+
+/// Falas do devocional: título, versículo-chave com a referência por
+/// extenso, parágrafos, aplicação e oração.
+List<Utterance> devotionalUtterances(Devotional d) {
+  final r = parseReference(d.verse.ref);
+  return [
+    Utterance(id: 'titulo', text: d.title),
+    Utterance(
+      id: 'versiculo',
+      text: r == null ? d.verse.text : '${d.verse.text} ${spokenRef(r)}.',
+    ),
+    for (var i = 0; i < d.body.length; i++)
+      Utterance(id: 'p$i', text: d.body[i]),
+    Utterance(id: 'aplicacao', text: 'Aplicação. ${d.application}'),
+    Utterance(id: 'oracao', text: 'Oração. ${d.prayer}'),
+  ];
+}
+
+/// `dev:<MM-DD>`.
+String devotionalSourceId(String monthDay) => 'dev:$monthDay';
 
 /// `cap:<livro>:<capítulo>`.
 String chapterSourceId(ChapterPos p) => 'cap:${p.book}:${p.chapter}';
@@ -57,11 +90,50 @@ Future<void> listenToChapter(Ref ref, ChapterPos pos) async {
       );
 }
 
+/// Lê o devocional de [monthDay] ('MM-DD'). Ouvir até o fim não marca como
+/// lido: a pessoa ainda toca em "Concluí".
+Future<void> listenToDevotional(Ref ref, String monthDay, Devotional d) => ref
+    .read(readAloudProvider.notifier)
+    .play(
+      sourceId: devotionalSourceId(monthDay),
+      title: d.title,
+      items: devotionalUtterances(d),
+    );
+
+/// Se [sourceId] está tocando, pausa; se está pausada, continua; senão
+/// chama [start].
+Future<void> toggleListen(
+  Ref ref,
+  String sourceId,
+  Future<void> Function() start,
+) {
+  final c = ref.read(readAloudProvider.notifier);
+  final s = ref.read(readAloudProvider);
+  if (s.sourceId == sourceId && s.status == ListenStatus.playing) {
+    return c.pause();
+  }
+  if (s.sourceId == sourceId && s.status == ListenStatus.paused) {
+    return c.resume();
+  }
+  return start();
+}
+
 /// Atalho para widgets: `ref.read(listenActionsProvider).chapter(pos)`.
 class ListenActions {
   ListenActions(this._ref);
   final Ref _ref;
   Future<void> chapter(ChapterPos pos) => listenToChapter(_ref, pos);
+
+  /// Toca, pausa ou continua o capítulo [pos].
+  Future<void> toggleChapter(ChapterPos pos) =>
+      toggleListen(_ref, chapterSourceId(pos), () => chapter(pos));
+
+  /// Toca, pausa ou continua o devocional de [monthDay].
+  Future<void> toggleDevotional(String monthDay, Devotional d) => toggleListen(
+    _ref,
+    devotionalSourceId(monthDay),
+    () => listenToDevotional(_ref, monthDay, d),
+  );
 }
 
 final listenActionsProvider = Provider<ListenActions>(ListenActions.new);

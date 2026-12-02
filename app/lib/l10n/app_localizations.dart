@@ -1119,6 +1119,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Fechar'**
   String get close;
+
+  /// No description provided for @listen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir'**
+  String get listen;
+
+  /// No description provided for @listenDevotional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir o devocional de hoje'**
+  String get listenDevotional;
+
+  /// No description provided for @listenTo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir {ref}'**
+  String listenTo(String ref);
 }
 
 class _AppLocalizationsDelegate

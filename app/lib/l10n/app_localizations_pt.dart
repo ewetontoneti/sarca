@@ -595,4 +595,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get close => 'Fechar';
+
+  @override
+  String get listen => 'Ouvir';
+
+  @override
+  String get listenDevotional => 'Ouvir o devocional de hoje';
+
+  @override
+  String listenTo(String ref) {
+    return 'Ouvir $ref';
+  }
 }

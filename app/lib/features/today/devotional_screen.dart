@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/bible/bible_ref.dart';
+import '../../core/content/devotional.dart';
 import '../../core/current_day.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../listen/listen_sources.dart';
+import '../listen/read_aloud_controller.dart';
 import '../progress/progress_providers.dart';
 import '../progress/progress_service.dart';
 import '../progress/progress_texts.dart';
@@ -73,7 +76,10 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.devotionalOfDay)),
+      appBar: AppBar(
+        title: Text(l.devotionalOfDay),
+        actions: [if (d != null) _listenButton(l, d)],
+      ),
       body: d == null
           ? (devotional.isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -161,6 +167,21 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
                 ),
               ],
             ),
+    );
+  }
+
+  /// Ouvir / Pausar o devocional deste dia.
+  Widget _listenButton(AppLocalizations l, Devotional d) {
+    final monthDay = _dayKey.substring(5);
+    final s = ref.watch(readAloudProvider);
+    final playing =
+        s.sourceId == devotionalSourceId(monthDay) &&
+        s.status == ListenStatus.playing;
+    return IconButton(
+      tooltip: playing ? l.pauseVoice : l.listen,
+      icon: Icon(playing ? Icons.pause : Icons.headphones),
+      onPressed: () =>
+          ref.read(listenActionsProvider).toggleDevotional(monthDay, d),
     );
   }
 
