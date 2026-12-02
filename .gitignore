@@ -7,3 +7,4 @@ key.properties
 .superpowers/
 .playwright-mcp/
 apk-teste/
+__pycache__/

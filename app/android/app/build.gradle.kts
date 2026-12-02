@@ -57,6 +57,10 @@ dependencies {
 val validateContent by tasks.registering(Exec::class) {
     workingDir = rootProject.file("..")
     val dart = if (System.getProperty("os.name").startsWith("Windows")) "dart.bat" else "dart"
-    commandLine(dart, "run", "tool/validate_content.dart")
+    // Na geração de lançamento (release) o conteúdo tem de estar completo.
+    val release = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+    val args = mutableListOf(dart, "run", "tool/validate_content.dart")
+    if (release) args += "--require-all"
+    commandLine(args)
 }
 tasks.named("preBuild") { dependsOn(validateContent) }
