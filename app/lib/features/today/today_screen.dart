@@ -16,6 +16,7 @@ import '../plans/plan_providers.dart';
 import '../plans/plan_texts.dart';
 import '../progress/streak_card.dart';
 import '../settings/reader_settings.dart';
+import '../spurgeon/spurgeon_screen.dart';
 import '../supporter/supporter_invite_card.dart';
 import 'today_providers.dart';
 import 'verse_of_day_card.dart';
@@ -47,6 +48,8 @@ class TodayScreen extends ConsumerWidget {
           const NotificationInviteCard(),
           const SizedBox(height: 12),
           const _DevotionalCard(),
+          const SizedBox(height: 12),
+          const SpurgeonCard(),
           const SizedBox(height: 12),
           const _PlanCard(),
           const SizedBox(height: 12),

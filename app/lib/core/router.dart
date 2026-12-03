@@ -17,7 +17,9 @@ import '../features/plans/plan_detail_screen.dart';
 import '../features/plans/plans_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
+import '../features/spurgeon/spurgeon_screen.dart';
 import '../features/supporter/supporter_gate.dart';
+import '../features/supporter/supporter_providers.dart';
 import '../features/supporter/subscription_screen.dart';
 import '../features/supporter/supporter_screen.dart';
 import '../features/today/devotional_screen.dart';
@@ -77,6 +79,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'devocional',
                     builder: (_, _) => const DevotionalScreen(),
+                  ),
+                  GoRoute(
+                    path: 'spurgeon',
+                    redirect: (_, _) =>
+                        supporterOnly(ref, SupporterExtra.spurgeon),
+                    builder: (_, _) => const SpurgeonScreen(),
                   ),
                 ],
               ),
@@ -182,6 +190,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Rota de um extra: sem Apoiador, vai para a oferta dele.
+String? supporterOnly(Ref ref, SupporterExtra extra) =>
+    ref.read(isSupporterProvider) ? null : '/apoiador?extra=${extra.name}';
 
 /// Livro do parâmetro `:book` (1..66); Gênesis se inválido.
 Book _bookFrom(GoRouterState state) {
