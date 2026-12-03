@@ -16,6 +16,16 @@ jobs:
       run:
         working-directory: app
     steps:
+      # A máquina do GitHub vem com ~14 GB livres; dois APKs de teste não
+      # cabem. Apaga ferramentas que o Sarça não usa (.NET, Haskell, CodeQL).
+      - name: Liberar espaço
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+            /usr/local/share/powershell /usr/share/swift
+          sudo docker image prune --all --force || true
+          df -h /
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
