@@ -15,6 +15,8 @@ import 'plans/basic_plans.dart';
 import '../features/plans/plan_day_screen.dart';
 import '../features/plans/plan_detail_screen.dart';
 import '../features/plans/plans_screen.dart';
+import '../features/plans/topical_plan_day_screen.dart';
+import '../features/plans/topical_plan_detail_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/spurgeon/spurgeon_screen.dart';
@@ -121,6 +123,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/planos',
                 builder: (_, _) => const PlansScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'tema/:id',
+                    redirect: (_, _) =>
+                        supporterOnly(ref, SupporterExtra.topicalPlans),
+                    builder: (_, state) => TopicalPlanDetailScreen(
+                      planId: state.pathParameters['id']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'dia/:day',
+                        builder: (_, state) => TopicalPlanDayScreen(
+                          planId: state.pathParameters['id']!,
+                          day:
+                              int.tryParse(state.pathParameters['day'] ?? '') ??
+                              0,
+                        ),
+                      ),
+                    ],
+                  ),
                   GoRoute(
                     path: ':plan',
                     redirect: (_, state) =>

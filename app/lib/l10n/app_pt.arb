@@ -460,5 +460,8 @@
   "studyContext": "Contexto",
   "studySeeAlso": "Veja também",
   "studyNoRefs": "Nenhuma referência para este versículo.",
-  "seeMore": "Ver mais"
+  "seeMore": "Ver mais",
+  "topicalPlansTitle": "Planos por tema",
+  "openInReader": "Abrir no leitor",
+  "planNotFound": "Plano não encontrado."
 }

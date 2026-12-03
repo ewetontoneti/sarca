@@ -28,6 +28,22 @@ class PlanService {
   Future<void> uncompleteDay(String enrollmentId, int day) =>
       _repo.setPlanDayDone(enrollmentId, day, false);
 
+  /// Conclui um dia de plano por tema: grava o dia e conta a sequência.
+  /// Não marca capítulos como lidos (as passagens são trechos).
+  Future<Set<AchievementCode>> completeTopicalDay(
+    String enrollmentId,
+    int day,
+  ) async {
+    await _repo.setPlanDayDone(enrollmentId, day, true);
+    return _progress.recordActivity(ActivityKind.plan);
+  }
+
+  /// Se todos os [days] dias do plano por tema foram concluídos.
+  Future<bool> isTopicalFinished(String enrollmentId, int days) async {
+    final done = await _repo.watchPlanDaysDone(enrollmentId).first;
+    return nextDayToRead(done, days) == null;
+  }
+
   /// Se todos os dias do plano já foram concluídos (lê direto do banco,
   /// sem depender de um stream que pode ainda não ter emitido).
   Future<bool> isFinished(String enrollmentId, BasicPlanId plan) async {

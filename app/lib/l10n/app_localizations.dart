@@ -1617,6 +1617,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ver mais'**
   String get seeMore;
+
+  /// No description provided for @topicalPlansTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Planos por tema'**
+  String get topicalPlansTitle;
+
+  /// No description provided for @openInReader.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir no leitor'**
+  String get openInReader;
+
+  /// No description provided for @planNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano não encontrado.'**
+  String get planNotFound;
 }
 
 class _AppLocalizationsDelegate

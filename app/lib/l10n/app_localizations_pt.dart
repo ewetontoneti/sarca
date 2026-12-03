@@ -873,4 +873,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get seeMore => 'Ver mais';
+
+  @override
+  String get topicalPlansTitle => 'Planos por tema';
+
+  @override
+  String get openInReader => 'Abrir no leitor';
+
+  @override
+  String get planNotFound => 'Plano não encontrado.';
 }

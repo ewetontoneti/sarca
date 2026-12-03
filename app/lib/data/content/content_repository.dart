@@ -4,12 +4,14 @@ import '../../core/bible/bible_ref.dart';
 import '../../core/content/devotional.dart';
 import '../../core/content/special_days.dart';
 import '../../core/content/spurgeon_reading.dart';
+import '../../core/content/topical_plan.dart';
 
 const _devotionalsFile = 'assets/content/pt/devocionais.json';
 const _versesFile = 'assets/content/pt/versiculos_do_dia.json';
 const _specialsFile = 'assets/content/pt/devocionais_especiais.json';
 const _spurgeonFile = 'assets/content/pt/spurgeon.json';
 const _notesFile = 'assets/content/pt/notas_contexto.json';
+const _topicalFile = 'assets/content/pt/planos_tematicos.json';
 
 /// Conteúdo editorial embutido no app (funciona sem internet). Lê os JSON
 /// uma vez e guarda em memória.
@@ -22,6 +24,7 @@ class ContentRepository {
   Future<Map<String, Object?>>? _specials;
   Future<Map<String, Object?>>? _spurgeon;
   Future<Map<(int, int, int), String>>? _notes;
+  Future<List<TopicalPlan>>? _topical;
 
   Future<Map<String, Object?>> _json(String key) async =>
       (jsonDecode(await _load(key)) as Map).cast<String, Object?>();
@@ -67,6 +70,15 @@ class ContentRepository {
     ));
     return notes[(book, chapter, verse)];
   }
+
+  /// Os planos por tema, na ordem do arquivo.
+  Future<List<TopicalPlan>> topicalPlans() =>
+      _topical ??= _load(_topicalFile).then(
+        (text) => [
+          for (final p in jsonDecode(text) as List)
+            TopicalPlan.fromJson((p as Map).cast<String, Object?>()),
+        ],
+      );
 
   /// Referência do versículo do dia [dayKey] ('MM-DD').
   Future<BibleRef> verseOfDay(String dayKey) async {
