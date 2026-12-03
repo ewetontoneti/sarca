@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Quem quiser toca em "Entrar com o Google", aceita numa tela própria o que vai para a nuvem e passa a ter destaques, notas, favoritos, progresso e planos guardados no Supabase e iguais em todos os seus aparelhos. Pode excluir a conta pelo app ou pelo site, e o site do Sarça (início, privacidade, termos e exclusão de conta) fica no ar.
+**Goal:** Quem quiser entra com o Google ou com um código enviado ao e-mail, aceita numa tela própria o que vai para a nuvem e passa a ter destaques, notas, favoritos, progresso e planos guardados no Supabase e iguais em todos os seus aparelhos. Pode excluir a conta pelo app ou pelo site, e o site do Sarça (início, privacidade, termos e exclusão de conta) fica no ar.
 
-**Architecture:** O app continua local-first: o banco do aparelho (drift) é a fonte de verdade e funciona sem conta. A nuvem é uma tabela genérica `user_records` no Supabase, um registro por linha local, identificado por `(user_id, app, kind, key)`, em que `key` é a **chave natural** da linha (ex.: `"43:3:16"` para um destaque). Assim, o mesmo versículo marcado em dois aparelhos é um registro só. Quem escreve por último vence (`updated_at` do cliente). O servidor carimba `server_at` em cada gravação, e é por esse carimbo que cada aparelho busca o que mudou. O Google entra por `google_sign_in` 7 → `signInWithIdToken` do Supabase. Para a exclusão de conta, uma Edge Function apaga o usuário, e os registros saem em cascata. O site é estático (nginx) no Easypanel.
+**Architecture:** O app continua local-first: o banco do aparelho (drift) é a fonte de verdade e funciona sem conta. A nuvem é uma tabela genérica `user_records` no Supabase, um registro por linha local, identificado por `(user_id, app, kind, key)`, em que `key` é a **chave natural** da linha (ex.: `"43:3:16"` para um destaque). Assim, o mesmo versículo marcado em dois aparelhos é um registro só. Quem escreve por último vence (`updated_at` do cliente). O servidor carimba `server_at` em cada gravação, e é por esse carimbo que cada aparelho busca o que mudou. O Google entra por `google_sign_in` 7 → `signInWithIdToken` do Supabase; o e-mail entra por código de 6 dígitos (`signInWithOtp` → `verifyOTP`), enviado pelo SMTP da Hostinger a partir de contato@tonetisistemas.com.br. Para a exclusão de conta, uma Edge Function apaga o usuário, e os registros saem em cascata. O site é estático (nginx) no Easypanel.
 
 **Tech Stack:** Flutter 3.44, drift, riverpod, go_router (já existentes); novos: `supabase_flutter` 2.18.x, `google_sign_in` 7.2.x. Supabase (Postgres + RLS + Edge Function em Deno). Site em HTML + CSS puro servido por nginx no Easypanel.
 
@@ -12,15 +12,18 @@
 
 ## O que o dono precisa fazer/decidir antes da execução
 
-1. **Endereço do site.** Proposta: `sarca.tonetisistemas.com.br`, um subdomínio do domínio da empresa, que já tem o e-mail contato@. O domínio próprio pode vir depois.
+1. **Endereço do site (decidido 2026-12-02).** Domínio gratuito do próprio Easypanel (ex.: `sarca-site.<id>.easypanel.host`), no VPS que o dono já paga. O domínio próprio pode vir depois.
 2. **Google Cloud e Supabase.** É preciso criar dois "clientes OAuth" (Web e Android) no Google Cloud e ligar o Google no Supabase. Claude faz isso pelo Chrome do dono, com a permissão dele, ou passa o passo a passo. Isso acontece na Tarefa 5.
-3. **Guardar a chave do app.** A Tarefa 1 cria a chave de assinatura do Sarça. O dono guarda uma cópia do arquivo e da senha fora do notebook, num lugar seguro (Google Drive pessoal ou gerenciador de senhas). Perder a chave impede atualizar o app.
+3. **Senha do e-mail contato@ no Supabase (Tarefa 6).** O dono digita ele mesmo a senha do e-mail da Hostinger na tela do Supabase (Authentication → SMTP). Claude nunca vê nem guarda essa senha.
+4. **Custo zero (decisão do dono: "não quero gastar nada").** Supabase no plano grátis (projeto que já existe), site no VPS do Easypanel que já é pago, e-mail da Hostinger que já é pago. Nada novo é contratado.
+5. **Guardar a chave do app.** A Tarefa 1 cria a chave de assinatura do Sarça. O dono guarda uma cópia do arquivo e da senha fora do notebook, num lugar seguro (Google Drive pessoal ou gerenciador de senhas). Perder a chave impede atualizar o app.
 
 ## Global Constraints
 
+- **Formas de entrar (decisão do dono 2026-12-02):** Google e código por e-mail neste plano (Android). **Entrar com a Apple fica para quando o app for ao iPhone**: só faz sentido lá e exige a conta de desenvolvedor da Apple (US$ 99/ano), que hoje não existe. O `AuthPort` já fica pronto para receber um terceiro jeito de entrar.
 - **O app funciona inteiro sem conta.** Nada pede login para ler, marcar ou fazer planos. Usuários anônimos **não** são criados no Supabase.
 - **O diário de oração nunca sobe.** A sincronização trabalha com uma **lista fechada** de tipos (`kSyncedKinds`). Uma tabela nova só sobe se for incluída de propósito; o diário (Plano 6) nunca entra nessa lista.
-- **Consentimento explícito (LGPD).** Antes do Google, uma tela diz o que sobe (progresso, destaques, notas, favoritos e planos) e o que não sobe (diário de oração). O botão é "Concordo e entrar com o Google", com link para a política de privacidade. A versão do consentimento (`kConsentVersion = 1`) e a data ficam gravadas no aparelho e na nuvem.
+- **Consentimento explícito (LGPD).** Antes do Google, uma tela diz o que sobe (progresso, destaques, notas, favoritos e planos) e o que não sobe (diário de oração). Os botões são "Concordo e entrar com o Google" e "Concordo e entrar com e-mail", com link para a política de privacidade. A versão do consentimento (`kConsentVersion = 1`) e a data ficam gravadas no aparelho e na nuvem.
 - **Projeto Supabase único da família:** `egmbpohdcrnkoeqinjrk` (sa-east-1). Todo registro leva `app = 'biblia'`.
 - **RLS em tudo:** cada pessoa só lê e grava os próprios registros (`user_id = auth.uid()`). A chave publicável fica no app; a chave de serviço nunca sai da Edge Function.
 - **Conflito:** vence o `updated_at` maior, comparado no servidor e no aparelho. No empate, nada é regravado, para não criar eco entre aparelhos.
@@ -30,7 +33,7 @@
 - Vocabulário: "orar", "Senhor"; nunca "rezar". Nenhum texto de interface fora do ARB. Os arquivos gerados do l10n estão no git e são atualizados junto com o `app_pt.arb`.
 - Botões com pelo menos 56 dp e rótulos para o TalkBack.
 - Nos testes, nada de rede: `testOverrides` ganha `FakeAuth` e `FakeCloud`.
-- **Esta máquina não roda flutter test, analyze nem build** (falta RAM). Os testes rodam no GitHub (`.github/workflows/testes.yml`), e o APK é montado por `.github/workflows/apk.yml` com uma etiqueta `apk-*`. O APK de teste só é gerado na Tarefa 8, depois da revisão final.
+- **Esta máquina não roda flutter test, analyze nem build** (falta RAM). Os testes rodam no GitHub (`.github/workflows/testes.yml`), e o APK é montado por `.github/workflows/apk.yml` com uma etiqueta `apk-*`. O APK de teste só é gerado na Tarefa 9, depois da revisão final.
 - Commits com `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. `git push` ao fim de cada tarefa, no branch `plano-5`.
 
 ## Review Focus
@@ -58,9 +61,11 @@ app/
 │  ├─ sync_scheduler.dart                     abrir, segundo plano, 3 s após mudança
 │  ├─ consent.dart                            kConsentVersion, gravação local
 │  ├─ consent_screen.dart                     tela de consentimento
+│  ├─ email_sign_in_screen.dart               entrar com código por e-mail
 │  ├─ account_screen.dart                     Eu → Conta (entrar, sair, sincronizar, excluir)
 │  └─ protect_progress_card.dart              convite "Proteja seu progresso" na aba Hoje
 supabase/
+├─ templates/codigo-email.html                 e-mail do código, em português
 ├─ migrations/20261202000000_user_records.sql
 ├─ tests/user_records_rls.sql                 roda pelo MCP, dentro de transação desfeita
 └─ functions/delete-account/index.ts
@@ -154,7 +159,7 @@ O Google confere a "impressão digital" (SHA-1) do app para deixar entrar. Hoje 
 - [ ] **Step 3: Conferir.**
   - Sem token, `curl -X POST …/functions/v1/delete-account` responde 401.
   - Com usuário de teste: criar com `execute_sql` (em `auth.users`) um usuário e 1 registro, gerar um token para ele, chamar e conferir que o usuário e o registro sumiram.
-  - Se gerar o token pelo SQL não for prático, deixar essa conferência para o teste manual da Tarefa 8 e anotar isso.
+  - Se gerar o token pelo SQL não for prático, deixar essa conferência para o teste manual da Tarefa 9 e anotar isso.
 - [ ] **Step 4:** Commit `feat: excluir conta apaga tudo da nuvem` + push.
 
 ---
@@ -270,16 +275,50 @@ test('SyncScheduler: 5 mudanças em 1 s viram uma sincronização 3 s depois', .
     - título "Proteja seu progresso";
     - "Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.";
     - "Seu diário de oração nunca sai deste aparelho.";
-    - "Se você entrar com outra conta Google, o que está neste aparelho também vai para ela.";
-    - link "Política de privacidade" (site da Tarefa 7);
-    - botões "Concordo e entrar com o Google" e "Agora não".
+    - "Se você entrar com outra conta, o que está neste aparelho também vai para ela.";
+    - link "Política de privacidade" (site da Tarefa 8);
+    - botões "Concordo e entrar com o Google", "Concordo e entrar com e-mail" (leva à Tarefa 6; até ela existir, o botão não aparece) e "Agora não".
   - **Eu → Conta:** e-mail, estado da sincronização, "Sincronizar agora", "Sair" e "Excluir conta" (diálogo: "Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.").
 - [ ] **Step 5:** Push → CI: PASSA; `flutter analyze` limpo.
 - [ ] **Step 6:** Commit `feat: entrar com o Google, consentimento e conta` + push.
 
 ---
 
-### Task 6: Convite "Proteja seu progresso" na aba Hoje
+### Task 6: Entrar com código por e-mail
+
+**Files:**
+- Create: `app/lib/features/account/email_sign_in_screen.dart`, `supabase/templates/codigo-email.html`
+- Modify: `app/lib/features/account/auth_port.dart`, `consent_screen.dart`, `app/lib/core/router.dart` (`/eu/conta/email`), `app/test/helpers/fake_auth.dart`, `app/lib/l10n/app_pt.arb` (+ gerados)
+- Test: `app/test/features/account/email_sign_in_test.dart`
+
+**Interfaces:**
+- Consumes: `AuthPort`, `recordConsent`, `SyncScheduler` (Tarefa 5).
+- Produces:
+  - em `AuthPort`: `Future<void> sendEmailCode(String email)` e `Future<CloudUser?> verifyEmailCode(String email, String code)`; código errado ou vencido devolve `null`; sem internet lança `AuthOffline`.
+  - `SupabaseGoogleAuth` passa a se chamar `SupabaseAuth`: `signInWithOtp(email: …, shouldCreateUser: true)` e `verifyOTP(type: OtpType.email, email: …, token: …)`.
+  - Tela em 2 passos: e-mail → "Enviar código"; depois campo de 6 dígitos (teclado numérico, preenchimento automático `oneTimeCode`) → "Entrar". "Reenviar código" só depois de 60 s. "Usar outro e-mail" volta ao 1º passo.
+
+- [ ] **Step 1: Configuração externa (com o dono)**
+  - Supabase → Authentication → **SMTP**: servidor `smtp.hostinger.com`, porta 465, usuário e remetente `contato@tonetisistemas.com.br`, nome "Sarça". **O dono digita a senha.**
+  - Supabase → Authentication → **Email Templates → Magic Link**: modelo em português de `supabase/templates/codigo-email.html`, com o código `{{ .Token }}` em destaque (sem link), assunto "Seu código do Sarça: {{ .Token }}".
+  - Supabase → Authentication → Providers → Email: ligado, "Confirm email" ligado, código de 6 dígitos, validade de 10 min.
+  - Limite de envio do Supabase com SMTP próprio: 30 e-mails/hora (suficiente no começo; aumentar depois, se precisar).
+- [ ] **Step 2: Testes que falham**
+```dart
+testWidgets('consentimento: "Concordo e entrar com e-mail" grava a versão e abre a tela do e-mail', ...);
+testWidgets('e-mail inválido não envia e mostra "Confira o e-mail"', ...);
+testWidgets('código certo entra e volta para Conta já sincronizando', ...);
+testWidgets('código errado mostra "Código errado ou vencido" e deixa tentar de novo', ...);
+testWidgets('"Reenviar código" só aparece depois de 60 s', ...);
+testWidgets('sem internet ao enviar: "Sem internet agora", sem tela de erro', ...);
+```
+- [ ] **Step 3:** Push → CI: FALHA. **Step 4:** Implementar. **Step 5:** Push → CI: PASSA; `flutter analyze` limpo.
+- [ ] **Step 6: Conferir de verdade** (depois do APK, na Tarefa 9): o e-mail chega de contato@ e não cai no spam do Gmail. Se cair, ajustar SPF/DKIM do domínio na Hostinger (o painel da Hostinger mostra os registros).
+- [ ] **Step 7:** Commit `feat: entrar com código por e-mail` + push.
+
+---
+
+### Task 7: Convite "Proteja seu progresso" na aba Hoje
 
 **Files:**
 - Create: `app/lib/features/account/protect_progress_card.dart`
@@ -307,14 +346,14 @@ testWidgets('3ª abertura mostra o cartão na aba Hoje; Proteger abre o consenti
 
 ---
 
-### Task 7: Site do Sarça (início, privacidade, termos, excluir conta)
+### Task 8: Site do Sarça (início, privacidade, termos, excluir conta)
 
 **Files:**
 - Create: `site/index.html`, `site/privacidade.html`, `site/termos.html`, `site/excluir-conta.html`, `site/estilo.css`, `site/img/` (ícone e 2 telas do app), `site/Dockerfile`
 - Modify: `app/lib/features/about/credits_screen.dart` e `account_screen.dart` (links para a privacidade e os termos com `url_launcher`), `app/lib/core/cloud_config.dart` (`kSiteUrl`)
 
 **Interfaces:**
-- Produces: `const kSiteUrl = 'https://<endereço decidido pelo dono>'`, com as páginas `/privacidade.html`, `/termos.html` e `/excluir-conta.html`.
+- Produces: `const kSiteUrl = 'https://<domínio gratuito do Easypanel>'`, com as páginas `/privacidade.html`, `/termos.html` e `/excluir-conta.html`.
 
 - [ ] **Step 1: Escrever as páginas.**
   - Identidade do app: Vinho, Brasa, Chama e Cinza clara; títulos em Bricolage e texto em Atkinson, servidos do próprio site.
@@ -322,7 +361,8 @@ testWidgets('3ª abertura mostra o cartão na aba Hoje; Proteger abre o consenti
   - **Privacidade (LGPD):**
     - controladora e contato;
     - o que fica só no aparelho (tudo, inclusive o diário de oração);
-    - o que vai para a nuvem só para quem entra com o Google (lista da Tarefa 5) e para quê;
+    - o que vai para a nuvem só para quem entra com uma conta (Google ou e-mail; lista da Tarefa 5) e para quê;
+    - o e-mail de quem entra por código: usado só para mandar o código e identificar a conta;
     - onde fica (Supabase, região São Paulo);
     - base legal: consentimento, inclusive para o dado sensível de convicção religiosa;
     - direitos do titular e como exercê-los;
@@ -332,25 +372,26 @@ testWidgets('3ª abertura mostra o cartão na aba Hoje; Proteger abre o consenti
   - **Termos:** uso pessoal, traduções com as licenças e as atribuições (as mesmas de Créditos), sem garantia, foro de Buritama/SP.
   - **Excluir conta:**
     - pelo app: Eu → Conta → Excluir conta;
-    - sem o app: e-mail para contato@ com o assunto "Excluir minha conta do Sarça" e o e-mail Google usado, atendido em até 15 dias;
+    - sem o app: e-mail para contato@ com o assunto "Excluir minha conta do Sarça" e o e-mail usado para entrar, atendido em até 15 dias;
     - o que é apagado.
 
   Isso atende à exigência da Play de um link de exclusão na web.
 - [ ] **Step 2:** `site/Dockerfile`: `FROM nginx:alpine` + `COPY . /usr/share/nginx/html`.
-- [ ] **Step 3: Publicar no Easypanel** (projeto do dono). Serviço `sarca-site` do tipo App, a partir do repositório GitHub `ewetontoneti/sarca`, pasta `site/`, branch `main` depois do merge. Até lá, branch `plano-5`. Domínio = o endereço decidido, com HTTPS. Feito pelo Chrome com a permissão do dono ou pelo dono com o passo a passo.
+- [ ] **Step 3: Publicar no Easypanel** (projeto do dono). Serviço `sarca-site` do tipo App, a partir do repositório GitHub `ewetontoneti/sarca`, pasta `site/`, branch `main` depois do merge. Até lá, branch `plano-5`. Domínio = o gratuito do Easypanel, com HTTPS (o Easypanel emite o certificado). Feito pelo Chrome com a permissão do dono ou pelo dono com o passo a passo.
 - [ ] **Step 4: Conferir.** `curl -sI <endereço>/privacidade.html` responde 200 com HTTPS válido, e as 4 páginas abrem no celular.
 - [ ] **Step 5:** Teste de widget: `'Créditos e Conta têm o link da política de privacidade'` (o lançador falso recebe `kSiteUrl/privacidade.html`). Push → CI passa.
 - [ ] **Step 6:** Commit `feat: site do Sarça (privacidade, termos, exclusão)` + push.
 
 ---
 
-### Task 8: Verificação final, APK e roteiro do dono
+### Task 9: Verificação final, APK e roteiro do dono
 
 - [ ] **Step 1:** CI verde no `plano-5`: suíte inteira, `flutter analyze` limpo e `get_advisors` sem alertas de segurança.
 - [ ] **Step 2:** Revisão final do Plano 5 por um revisor novo, com foco em RLS, consentimento, o diário fora da nuvem e perda de dados. Corrigir os importantes e rodar o CI de novo.
 - [ ] **Step 3:** Merge `plano-5` → `main`, etiqueta `apk-plano-5`, baixar para `C:\appbiblia\apk-teste\Sarca-teste.apk`.
 - [ ] **Step 4: Roteiro para o dono no celular**
   1. Marcar 2 versículos, ler 1 capítulo, depois Eu → Conta → Entrar com o Google (ler a tela de consentimento).
+  1b. Num 2º teste (ou depois de Sair), entrar com o código por e-mail: o código chega de contato@tonetisistemas.com.br em até 1 minuto.
   2. Desinstalar, instalar de novo e entrar com o mesmo Google: os destaques e o capítulo lido voltam.
   3. Se tiver um 2º celular, entrar nele e ver os mesmos destaques. Marcar um versículo lá e ver aparecer no 1º, depois de abrir o app.
   4. Modo avião: marcar um versículo; tirar do modo avião, abrir o app e ver sincronizar.
