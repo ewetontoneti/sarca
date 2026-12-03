@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:drift/drift.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../core/clock.dart';
 import '../../data/user/user_database.dart';
@@ -25,8 +26,15 @@ class SyncEngine {
     this._prefs,
     this._clock, {
     String prefsPrefix = '',
+    this.userId,
   }) : _pulledKey = '${prefsPrefix}sync.pulledUntil',
-       _knownKey = '${prefsPrefix}sync.known';
+       _knownKey = '${prefsPrefix}sync.known',
+       _userKey = '${prefsPrefix}sync.userId';
+
+  /// Conta de quem está logado. Se mudar (outra conta, ou a mesma pessoa
+  /// numa conta recriada depois de excluída), o estado é zerado e tudo o que
+  /// há no aparelho sobe de novo.
+  final String? userId;
 
   final UserDatabase _db;
   final CloudPort _cloud;
@@ -34,6 +42,11 @@ class SyncEngine {
   final Clock _clock;
   final String _pulledKey;
   final String _knownKey;
+  final String _userKey;
+
+  /// Cada rodada volta este tanto na busca: uma gravação de outro aparelho
+  /// que terminou depois pode ter carimbo um pouco mais antigo.
+  static const _overlap = Duration(seconds: 30);
 
   static final _epoch = DateTime.utc(1970);
 
@@ -57,26 +70,35 @@ class SyncEngine {
   Future<void> reset() async {
     await _prefs.remove(_pulledKey);
     await _prefs.remove(_knownKey);
+    await _prefs.remove(_userKey);
   }
 
   Future<SyncResult> run() async {
+    if (userId != null && _prefs.getString(_userKey) != userId) {
+      await reset();
+      await _prefs.setString(_userKey, userId!);
+    }
     final kinds = {for (final k in syncKinds(_db)) k.kind: k};
     final known = _loadKnown();
 
-    // 1. Pull, página por página.
+    // 1. Pull, página por página, pelo cursor (carimbo, tipo, chave).
     var pulled = 0;
-    var since = DateTime.tryParse(_prefs.getString(_pulledKey) ?? '') ?? _epoch;
+    final saved = DateTime.tryParse(_prefs.getString(_pulledKey) ?? '');
+    PullCursor after = (
+      at: saved == null ? _epoch : saved.subtract(_overlap),
+      kind: '',
+      key: '',
+    );
     while (true) {
-      final page = await _cloud.pull(since);
+      final page = await _cloud.pull(after);
       if (page.isEmpty) break;
       await _db.transaction(() => _apply(page, kinds, known));
       pulled += page.length;
-      since = page
-          .map((r) => r.serverAt!)
-          .reduce((a, b) => a.isAfter(b) ? a : b);
+      after = cursorOf(page.last);
       await _saveKnown(known);
-      await _prefs.setString(_pulledKey, since.toIso8601String());
+      await _prefs.setString(_pulledKey, after.at.toIso8601String());
     }
+    await _db.transaction(_mergePlans);
 
     // 2. Push do que a nuvem ainda não tem.
     final out = <CloudRecord>[];
@@ -157,6 +179,77 @@ class SyncEngine {
           .into(k.table)
           .insert(k.decode(r.data), mode: InsertMode.insertOrReplace);
       local[r.kind]![r.key] = r.data;
+    }
+  }
+
+  /// O mesmo plano ativo duas vezes (começado em dois aparelhos): fica a
+  /// inscrição mais antiga, com os dias concluídos das duas. Todos os
+  /// aparelhos escolhem a mesma, então chegam ao mesmo resultado.
+  Future<void> _mergePlans() async {
+    final active = await (_db.select(
+      _db.planEnrollments,
+    )..where((e) => e.deletedAt.isNull())).get();
+    final byPlan = <String, List<PlanEnrollment>>{};
+    for (final e in active) {
+      byPlan.putIfAbsent(e.planId, () => []).add(e);
+    }
+    final now = _now;
+    for (final list in byPlan.values.where((l) => l.length > 1)) {
+      list.sort((a, b) {
+        final c = a.createdAt.compareTo(b.createdAt);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+      final keep = list.first;
+      final days = _db.planDayCompletions;
+      final kept = {
+        for (final d in await (_db.select(
+          days,
+        )..where((d) => d.enrollmentId.equals(keep.id))).get())
+          d.day: d,
+      };
+      for (final other in list.skip(1)) {
+        final moving =
+            await (_db.select(days)..where(
+                  (d) => d.enrollmentId.equals(other.id) & d.deletedAt.isNull(),
+                ))
+                .get();
+        for (final d in moving) {
+          final mine = kept[d.day];
+          if (mine == null) {
+            final row = PlanDayCompletion(
+              id: const Uuid().v4(),
+              enrollmentId: keep.id,
+              day: d.day,
+              createdAt: d.createdAt,
+              updatedAt: now,
+              app: d.app,
+            );
+            await _db.into(days).insert(row);
+            kept[d.day] = row;
+          } else if (mine.deletedAt != null) {
+            await (_db.update(days)..where((x) => x.id.equals(mine.id))).write(
+              PlanDayCompletionsCompanion(
+                deletedAt: const Value(null),
+                updatedAt: Value(now),
+              ),
+            );
+          }
+          await (_db.update(days)..where((x) => x.id.equals(d.id))).write(
+            PlanDayCompletionsCompanion(
+              deletedAt: Value(now),
+              updatedAt: Value(now),
+            ),
+          );
+        }
+        await (_db.update(
+          _db.planEnrollments,
+        )..where((e) => e.id.equals(other.id))).write(
+          PlanEnrollmentsCompanion(
+            deletedAt: Value(now),
+            updatedAt: Value(now),
+          ),
+        );
+      }
     }
   }
 

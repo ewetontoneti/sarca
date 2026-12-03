@@ -57,6 +57,24 @@ begin
   end if;
 end $$;
 
+-- Busca por cursor: registros com o mesmo carimbo não se perdem na virada.
+do $$
+declare stamp timestamptz := '2100-01-01 00:00:00+00'; -- depois de tudo o mais
+begin
+  perform public.push_records('[
+    {"app":"biblia","kind":"favorite","key":"1:1:1","data":{},"updated_at":1,"deleted_at":null},
+    {"app":"biblia","kind":"favorite","key":"1:1:2","data":{},"updated_at":1,"deleted_at":null},
+    {"app":"biblia","kind":"favorite","key":"1:1:3","data":{},"updated_at":1,"deleted_at":null}]'::jsonb);
+  update public.user_records set server_at = stamp where kind = 'favorite';
+  if (select count(*) from public.pull_records('biblia', stamp, 'favorite', '1:1:1')) <> 2 then
+    raise exception 'FALHOU: cursor no mesmo carimbo não trouxe os 2 seguintes';
+  end if;
+  if (select count(*) from public.pull_records('biblia', stamp - interval '1 microsecond')) <> 3 then
+    raise exception 'FALHOU: cursor antes do carimbo não trouxe os 3';
+  end if;
+  delete from public.user_records where kind = 'favorite';
+end $$;
+
 -- O diário de oração nunca entra.
 do $$
 begin
@@ -109,6 +127,12 @@ begin
       "data":{},"updated_at":1,"deleted_at":null}]'::jsonb);
     raise exception 'FALHOU: anon gravou';
   exception when insufficient_privilege or not_null_violation or raise_exception then
+    if sqlerrm like 'FALHOU%' then raise; end if;
+  end;
+  begin
+    perform public.pull_records('biblia', '-infinity');
+    raise exception 'FALHOU: anon puxou';
+  exception when insufficient_privilege or raise_exception then
     if sqlerrm like 'FALHOU%' then raise; end if;
   end;
 end $$;

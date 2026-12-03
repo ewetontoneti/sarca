@@ -2025,6 +2025,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Termos de uso'**
   String get termsOfUse;
+
+  /// No description provided for @accountConsentNeeded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para guardar seu progresso na nuvem, confirme que você concorda.'**
+  String get accountConsentNeeded;
+
+  /// No description provided for @accountConsentAgree.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e guardar na nuvem'**
+  String get accountConsentAgree;
 }
 
 class _AppLocalizationsDelegate

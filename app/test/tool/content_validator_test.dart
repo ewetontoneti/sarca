@@ -235,7 +235,10 @@ void main() {
   test('devocional: versículo-chave repetido em duas datas é erro com as duas '
       'datas', () {
     final e = run(
-      devotionals: {'12-02': devo(), '12-03': devo(title: 'Outro título')},
+      devotionals: {
+        '12-02': devo(),
+        '12-03': devo(title: 'Outro título'),
+      },
     );
     expect(e, hasLength(1));
     expect(e.single.where, contains('12-03'));
@@ -256,23 +259,27 @@ void main() {
     expect(e.single.message, contains('título'));
   });
 
-  test('devocional: citação de versículo combinado 18-19 pela metade é erro', () {
-    Map<String, Object?> combined(String ref, String text) => {
-      '12-02': devo(ref: ref, translation: 'blivre', text: text),
-    };
-    expect(run(devotionals: combined('Mc 5:19', 'Jesus disse: vai.')), isNotEmpty);
-    expect(
-      run(devotionals: combined('Mc 5:18-19', _combinedText)),
-      isEmpty,
-    );
-  });
+  test(
+    'devocional: citação de versículo combinado 18-19 pela metade é erro',
+    () {
+      Map<String, Object?> combined(String ref, String text) => {
+        '12-02': devo(ref: ref, translation: 'blivre', text: text),
+      };
+      expect(
+        run(devotionals: combined('Mc 5:19', 'Jesus disse: vai.')),
+        isNotEmpty,
+      );
+      expect(run(devotionals: combined('Mc 5:18-19', _combinedText)), isEmpty);
+    },
+  );
 
   test('devocional: aspas curvas e espaço antes da pontuação não acusam erro '
       'falso', () {
     final e = run(
       devotionals: {
         '12-02': devo(
-          text: 'Porque Deus amou tanto o mundo que deu o seu Filho, "o único" .',
+          text:
+              'Porque Deus amou tanto o mundo que deu o seu Filho, "o único" .',
         ),
       },
     );
@@ -284,7 +291,10 @@ void main() {
       devotionals: {},
       versesOfDay: allVerses(),
       lookup: lookup,
-      specialDevotionals: {'pascoa': devo(), 'carnaval': devo(title: 'X')},
+      specialDevotionals: {
+        'pascoa': devo(),
+        'carnaval': devo(title: 'X'),
+      },
       requireAll: true,
     );
     expect(e.any((x) => x.where.contains('carnaval')), isTrue);
@@ -303,7 +313,11 @@ void main() {
     'translation': 'blivre',
     'verseText': verseText,
     'body': body ?? ['${words(250)} [1]'],
-    'notes': notes ?? [{'mark': '1', 'text': 'Termo antigo.'}],
+    'notes':
+        notes ??
+        [
+          {'mark': '1', 'text': 'Termo antigo.'},
+        ],
   };
 
   List<ContentError> runSpurgeon(Map<String, Object?> s, {bool all = false}) =>
@@ -336,20 +350,20 @@ void main() {
     );
   });
 
-  test('spurgeon: [2] sem nota, nota sem uso e verso que não bate são erros', () {
-    final e = runSpurgeon({
-      '01-01': {
-        'manha': reading(body: ['${words(250)} [1] [2]']),
-        'noite': reading(
-          verseText: 'Texto errado.',
-          body: [words(250)],
-        ),
-      },
-    });
-    expect(e.any((x) => x.message.contains('[2] sem nota')), isTrue);
-    expect(e.any((x) => x.message.contains('nota 1 não é usada')), isTrue);
-    expect(e.any((x) => x.message.contains('não é trecho')), isTrue);
-  });
+  test(
+    'spurgeon: [2] sem nota, nota sem uso e verso que não bate são erros',
+    () {
+      final e = runSpurgeon({
+        '01-01': {
+          'manha': reading(body: ['${words(250)} [1] [2]']),
+          'noite': reading(verseText: 'Texto errado.', body: [words(250)]),
+        },
+      });
+      expect(e.any((x) => x.message.contains('[2] sem nota')), isTrue);
+      expect(e.any((x) => x.message.contains('nota 1 não é usada')), isTrue);
+      expect(e.any((x) => x.message.contains('não é trecho')), isTrue);
+    },
+  );
 
   test('spurgeon: --require-all exige 366 dias com manhã e noite, inclusive '
       '02-29', () {
@@ -358,13 +372,16 @@ void main() {
       '01-02': {'manha': reading()},
     }, all: true);
     expect(
-      e.any((x) => x.where == 'spurgeon.json' && x.message == 'falta o dia 02-29'),
+      e.any(
+        (x) => x.where == 'spurgeon.json' && x.message == 'falta o dia 02-29',
+      ),
       isTrue,
     );
     expect(e.any((x) => x.where.contains('01-02')), isTrue);
     expect(
       e.where(
-        (x) => x.where == 'spurgeon.json' && x.message.startsWith('falta o dia'),
+        (x) =>
+            x.where == 'spurgeon.json' && x.message.startsWith('falta o dia'),
       ),
       hasLength(364),
     );
@@ -391,8 +408,15 @@ void main() {
   );
 
   test('plano: "Mt 5:1-7:29" é recusado; "Mt 5", "Mt 6", "Mt 7" passam', () {
-    expect(runPlans([plan(refs: ['Mt 5', 'Mt 6', 'Mt 7'])]), isEmpty);
-    final e = runPlans([plan(refs: ['Mt 5:1-7:29'])]);
+    expect(
+      runPlans([
+        plan(refs: ['Mt 5', 'Mt 6', 'Mt 7']),
+      ]),
+      isEmpty,
+    );
+    final e = runPlans([
+      plan(refs: ['Mt 5:1-7:29']),
+    ]);
     expect(e, isNotEmpty);
     expect(e.first.message, contains('entre capítulos'));
   });

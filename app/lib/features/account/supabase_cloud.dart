@@ -37,10 +37,15 @@ class SupabaseCloud implements CloudPort {
   });
 
   @override
-  Future<List<CloudRecord>> pull(DateTime since) => _guard(() async {
+  Future<List<CloudRecord>> pull(PullCursor after) => _guard(() async {
     final rows = await _client.rpc<List<dynamic>>(
       'pull_records',
-      params: {'p_app': app, 'p_since': since.toUtc().toIso8601String()},
+      params: {
+        'p_app': app,
+        'p_since': after.at.toUtc().toIso8601String(),
+        'p_kind': after.kind,
+        'p_key': after.key,
+      },
     );
     return [
       for (final row in rows)

@@ -51,6 +51,7 @@ class SyncController extends Notifier<SyncStatus> {
     ref.read(cloudProvider),
     ref.read(sharedPreferencesProvider),
     ref.read(clockProvider),
+    userId: ref.read(authProvider).current?.id,
   );
 
   Future<void> sync() async {
@@ -58,6 +59,8 @@ class SyncController extends Notifier<SyncStatus> {
     // só muda depois.
     await Future<void>.value();
     if (ref.read(authProvider).current == null) return;
+    // LGPD: nada sobe sem o consentimento da versão atual do texto.
+    if (!hasConsent(ref.read(sharedPreferencesProvider))) return;
     if (_running) {
       _again = true;
       return;

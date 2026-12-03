@@ -12,9 +12,7 @@ void main() {
       '12-25 (Lc 2:11)', () async {
     final c = ProviderContainer(
       overrides: [
-        ...await testOverrides(
-          repo: FakeBibleRepository(versesPerChapter: 20),
-        ),
+        ...await testOverrides(repo: FakeBibleRepository(versesPerChapter: 20)),
         clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 25, 9))),
       ],
     );

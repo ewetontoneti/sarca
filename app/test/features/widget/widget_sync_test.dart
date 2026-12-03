@@ -48,8 +48,11 @@ void main() {
       expect(widget.data['vod_2027-01-23_ref'], 'Isaías 49:16 · BLIVRE');
       expect(widget.data.containsKey('vod_2027-02-22_text'), isTrue);
       expect(widget.data.containsKey('vod_2027-02-23_text'), isFalse);
-      expect(widget.data['vod_missing'], 'Abra o Sarça para ver o versículo '
-          'de hoje');
+      expect(
+        widget.data['vod_missing'],
+        'Abra o Sarça para ver o versículo '
+        'de hoje',
+      );
       expect(widget.refreshes, 1);
     },
   );

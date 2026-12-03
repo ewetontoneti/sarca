@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
@@ -236,4 +237,93 @@ void main() {
     expect(r.pulled, 5);
     expect((await b.colors(1, 1)).length, 5);
   });
+
+  test(
+    'conta excluída fora deste aparelho: ao entrar de novo, tudo sobe para a conta nova',
+    () async {
+      await a.repo.setHighlight(jo316, 2);
+      final u1 = SyncEngine(a.db, cloud, a.prefs, a.clock, userId: 'u1');
+      expect((await u1.run()).pushed, greaterThan(0));
+      cloud.records.clear(); // excluída pelo outro celular ou por e-mail
+      final u2 = SyncEngine(a.db, cloud, a.prefs, a.clock, userId: 'u2');
+      await u2.run();
+      expect(cloud.records.keys, contains('highlight|43:3:16'));
+    },
+  );
+
+  test(
+    'sair no meio de um envio não faz a próxima conta deixar de receber a cópia',
+    () async {
+      await a.repo.setHighlight(jo316, 2);
+      final u1 = SyncEngine(a.db, cloud, a.prefs, a.clock, userId: 'u1');
+      await u1.run();
+      await u1.reset(); // saiu...
+      await u1
+          .run(); // ...e um envio antigo terminou depois, regravando o estado
+      cloud.records.clear();
+      final u2 = SyncEngine(a.db, cloud, a.prefs, a.clock, userId: 'u2');
+      await u2.run();
+      expect(cloud.records.keys, contains('highlight|43:3:16'));
+    },
+  );
+
+  test(
+    'restauração grande: registros com o mesmo carimbo na virada da página não se perdem',
+    () async {
+      cloud.sameStampPerPush = true;
+      for (var v = 1; v <= 5; v++) {
+        await a.repo.setHighlight((book: 43, chapter: 3, verse: v), 2);
+      }
+      await a.engine.run();
+      cloud.pageSize = 2;
+      await b.engine.run();
+      expect((await b.colors(43, 3)).length, 5);
+    },
+  );
+
+  test(
+    'gravação de outro aparelho com carimbo um pouco mais antigo ainda chega',
+    () async {
+      await a.repo.setHighlight(jo316, 2);
+      await a.engine.run();
+      await b.engine.run();
+      a.tick();
+      await a.repo.setHighlight(jo317, 3);
+      await a.engine.run();
+      // O envio de A terminou depois, mas com carimbo de antes do que B já viu.
+      final r = cloud.records['highlight|43:3:17']!;
+      final earlier = cloud.records['highlight|43:3:16']!.serverAt!.subtract(
+        const Duration(microseconds: 1),
+      );
+      cloud.records['highlight|43:3:17'] = r.withServerAt(earlier);
+      await b.engine.run();
+      expect((await b.colors(43, 3))[17], 3);
+    },
+  );
+
+  test(
+    'mesmo plano começado nos dois aparelhos: fica uma inscrição, com os dias dos dois',
+    () async {
+      final e1 = await a.repo.startPlan('p1', '2026-11-01');
+      await a.repo.setPlanDayDone(e1, 1, true);
+      await a.engine.run();
+      b.tick(const Duration(days: 1)); // celular novo, plano começado de novo
+      final e2 = await b.repo.startPlan('p1', '2026-12-02');
+      await b.repo.setPlanDayDone(e2, 2, true);
+      await b.engine.run();
+      await a.engine.run();
+      for (final d in [a, b]) {
+        final active = await d.repo.watchActiveEnrollments().first;
+        expect(active.map((e) => e.id), [
+          e1,
+        ], reason: 'aparelho ${d == a ? 'A' : 'B'}');
+        final days =
+            await (d.db.select(d.db.planDayCompletions)..where(
+                  (c) => c.enrollmentId.equals(e1) & c.deletedAt.isNull(),
+                ))
+                .get();
+        expect(days.map((c) => c.day).toSet(), {1, 2});
+      }
+    },
+  );
 }

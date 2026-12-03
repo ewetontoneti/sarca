@@ -63,13 +63,27 @@ class CloudOffline implements Exception {
 }
 
 /// A nuvem, vista pelo app. Nos testes, FakeCloud.
+/// Onde a busca parou: carimbo do servidor e, para desempatar registros com
+/// o mesmo carimbo, o tipo e a chave.
+typedef PullCursor = ({DateTime at, String kind, String key});
+
+PullCursor cursorOf(CloudRecord r) =>
+    (at: r.serverAt!, kind: r.kind, key: r.key);
+
+int compareCursor(PullCursor a, PullCursor b) {
+  final t = a.at.compareTo(b.at);
+  if (t != 0) return t;
+  final k = a.kind.compareTo(b.kind);
+  return k != 0 ? k : a.key.compareTo(b.key);
+}
+
 abstract class CloudPort {
   /// Envia; na nuvem, só troca o que tiver updated_at maior.
   Future<void> push(List<CloudRecord> records);
 
-  /// Uma página (até 1000) do que mudou na nuvem depois de [since], em
-  /// ordem de server_at. Vazia quando não há mais nada.
-  Future<List<CloudRecord>> pull(DateTime since);
+  /// Uma página (até 1000) do que mudou na nuvem depois de [after], em
+  /// ordem de (server_at, kind, key). Vazia quando não há mais nada.
+  Future<List<CloudRecord>> pull(PullCursor after);
 
   /// Apaga a conta e tudo o que ela tem na nuvem.
   Future<void> deleteAccount();

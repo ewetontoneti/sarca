@@ -1097,4 +1097,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Termos de uso';
+
+  @override
+  String get accountConsentNeeded =>
+      'Para guardar seu progresso na nuvem, confirme que você concorda.';
+
+  @override
+  String get accountConsentAgree => 'Concordo e guardar na nuvem';
 }

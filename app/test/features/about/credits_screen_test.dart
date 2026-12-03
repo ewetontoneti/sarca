@@ -18,9 +18,7 @@ Future<void> openCredits(WidgetTester t, FakeBibleRepository repo) async {
   await t.tap(find.text('Eu'));
   await t.pumpAndSettle();
   // A aba Hoje continua montada atrás: rola a lista certa até o item.
-  await t.ensureVisible(
-    find.text('Créditos e licenças', skipOffstage: false),
-  );
+  await t.ensureVisible(find.text('Créditos e licenças', skipOffstage: false));
   await t.pumpAndSettle();
   await t.tap(find.text('Créditos e licenças'));
   await t.pumpAndSettle();

@@ -34,7 +34,8 @@ Uri reportErrorUri({
 
 /// Abre um link fora do app; devolve se algum app abriu.
 final urlLauncherProvider = Provider<Future<bool> Function(Uri)>(
-  (ref) => (uri) => launchUrl(uri),
+  (ref) =>
+      (uri) => launchUrl(uri),
 );
 
 /// Abre o app de e-mail com o aviso pronto. Se nenhum abrir, mostra o

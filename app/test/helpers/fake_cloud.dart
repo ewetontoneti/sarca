@@ -16,12 +16,18 @@ class FakeCloud implements CloudPort {
   /// Sem internet: tudo falha.
   bool offline = false;
 
+  /// Todos os registros de um mesmo envio ganham o mesmo carimbo (o
+  /// servidor pode repetir o microssegundo numa gravação em lote).
+  bool sameStampPerPush = false;
+  DateTime? _pushStamp;
+
   int pushCalls = 0;
   int deleteCalls = 0;
 
   static String id(String kind, String key) => '$kind|$key';
 
   DateTime _nextServerAt() =>
+      _pushStamp ??
       DateTime.utc(2026, 12, 1).add(Duration(microseconds: ++_tick));
 
   /// Grava direto (como se outro aparelho tivesse enviado).
@@ -35,20 +41,31 @@ class FakeCloud implements CloudPort {
   Future<void> push(List<CloudRecord> list) async {
     pushCalls++;
     if (offline) throw const CloudOffline();
-    for (var i = 0; i < list.length; i++) {
-      if (failPushAfter != null && i >= failPushAfter!) {
-        failPushAfter = null;
-        throw const CloudOffline();
+    if (sameStampPerPush) {
+      _pushStamp = null;
+      _pushStamp = _nextServerAt();
+    }
+    try {
+      for (var i = 0; i < list.length; i++) {
+        if (failPushAfter != null && i >= failPushAfter!) {
+          failPushAfter = null;
+          throw const CloudOffline();
+        }
+        put(list[i]);
       }
-      put(list[i]);
+    } finally {
+      _pushStamp = null;
     }
   }
 
   @override
-  Future<List<CloudRecord>> pull(DateTime since) async {
+  Future<List<CloudRecord>> pull(PullCursor after) async {
     if (offline) throw const CloudOffline();
-    final out = records.values.where((r) => r.serverAt!.isAfter(since)).toList()
-      ..sort((a, b) => a.serverAt!.compareTo(b.serverAt!));
+    final out =
+        records.values
+            .where((r) => compareCursor(cursorOf(r), after) > 0)
+            .toList()
+          ..sort((a, b) => compareCursor(cursorOf(a), cursorOf(b)));
     return out.take(pageSize).toList();
   }
 

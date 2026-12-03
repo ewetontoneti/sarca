@@ -6,6 +6,8 @@ import '../../core/clock.dart';
 import '../../core/cloud_config.dart';
 import '../../l10n/app_localizations.dart';
 import '../report/report_error.dart';
+import '../settings/reader_settings.dart';
+import 'consent.dart';
 import 'account_providers.dart';
 
 /// Eu → Conta: entrar, ver a sincronização, sair e excluir a conta.
@@ -104,6 +106,18 @@ class AccountScreen extends ConsumerWidget {
             title: Text(user.name ?? user.email),
             subtitle: user.name == null ? null : Text(user.email),
           ),
+          if (!hasConsent(ref.read(sharedPreferencesProvider))) ...[
+            Text(l.accountConsentNeeded, style: theme.textTheme.bodyLarge),
+            const SizedBox(height: 8),
+            Text(l.accountWhatGoes, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 12),
+            FilledButton(
+              style: FilledButton.styleFrom(minimumSize: big),
+              onPressed: sync.signedIn,
+              child: Text(l.accountConsentAgree),
+            ),
+            const SizedBox(height: 16),
+          ],
           if (statusText.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),

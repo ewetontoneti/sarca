@@ -30,7 +30,42 @@ Future<void> tap(WidgetTester t, Finder f) async {
   await t.pumpAndSettle();
 }
 
+const consented = <String, Object>{
+  'consent.version': 1,
+  'consent.at': '2026-12-01T09:00:00.000Z',
+};
+
 void main() {
+  testWidgets(
+    'logado sem consentimento: nada sobe até concordar na tela de Conta',
+    (t) async {
+      final auth = FakeAuth(
+        signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
+      );
+      final cloud = FakeCloud();
+      await pumpUserApp(
+        t,
+        auth: auth,
+        cloud: cloud,
+        seed: (r) => r.setHighlight(jo316, 2),
+      );
+      await go(t, '/eu/conta');
+      await tap(t, find.text('Sincronizar agora'));
+      expect(cloud.records, isEmpty);
+      await tap(t, find.text('Concordo e guardar na nuvem'));
+      expect(
+        containerOf(
+          t,
+        ).read(sharedPreferencesProvider).getInt('consent.version'),
+        1,
+      );
+      expect(
+        cloud.records.keys,
+        containsAll(['highlight|43:3:16', 'consent|v1']),
+      );
+    },
+  );
+
   testWidgets('Eu → Conta sem login mostra "Entrar" e o que sobe/não sobe', (
     t,
   ) async {
@@ -148,6 +183,7 @@ void main() {
         t,
         auth: auth,
         cloud: cloud,
+        prefs: consented,
         seed: (r) => r.setHighlight(jo316, 2),
       );
       await go(t, '/eu/conta');
@@ -174,7 +210,7 @@ void main() {
         signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
       );
       final cloud = FakeCloud()..offline = true;
-      await pumpUserApp(t, auth: auth, cloud: cloud);
+      await pumpUserApp(t, auth: auth, cloud: cloud, prefs: consented);
       await go(t, '/eu/conta');
       await tap(t, find.text('Sincronizar agora'));
       expect(find.text('Não foi possível sincronizar agora'), findsOneWidget);
