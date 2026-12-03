@@ -10,7 +10,10 @@ import '../../core/clock.dart';
 import '../../core/progress/day_key.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../appearance/appearance_settings.dart';
+import '../prayer/prayer_settings.dart';
 import '../reader/reader_providers.dart';
+import '../supporter/supporter_providers.dart';
 import '../today/today_providers.dart';
 import '../widget/home_widget_port.dart';
 import 'notification_schedule.dart';
@@ -98,6 +101,23 @@ class DailySync {
     for (var i = 0; i < 30; i++) {
       await port.cancel(kVerseNotifBase + i);
       await port.cancel(kDevotionalNotifBase + i);
+      await port.cancel(kPrayerReminderNotifId + i);
+    }
+
+    // Lembrete de oração (extra do Apoiador). O texto nunca mostra um pedido.
+    final prayer = _ref.read(prayerReminderProvider);
+    if (prayer.enabled && _ref.read(isSupporterProvider)) {
+      final times = nextOccurrences(now, prayer.minutes);
+      for (var i = 0; i < times.length; i++) {
+        await port.schedule(
+          id: kPrayerReminderNotifId + i,
+          at: times[i],
+          channel: NotifChannel.prayer,
+          title: l.prayerReminderTitle,
+          body: l.prayerReminderBody,
+          route: '/eu/oracao',
+        );
+      }
     }
 
     if (settings.verseOn) {
@@ -146,7 +166,10 @@ class DailySync {
     final service = await _ref.read(verseOfDayServiceProvider.future);
     final translation = await _ref.read(currentTranslationProvider.future);
     DateTime day(int i) => DateTime(today.year, today.month, today.day + i);
-    final data = <String, String?>{kWidgetMissingKey: l.widgetMissing};
+    final data = <String, String?>{
+      kWidgetMissingKey: l.widgetMissing,
+      kWidgetThemeKey: _ref.read(effectiveAppearanceProvider).widget.name,
+    };
     for (var i = 1; i <= 7; i++) {
       data[widgetTextKey(day(-i))] = null;
       data[widgetRefKey(day(-i))] = null;
@@ -165,6 +188,9 @@ class DailySync {
 /// Dias de versículo gravados de uma vez para o widget.
 const kWidgetDays = 60;
 const kWidgetMissingKey = 'vod_missing';
+
+/// Tema do widget (nome de [WidgetTheme]); o Kotlin usa Brasa se faltar.
+const kWidgetThemeKey = 'widget_theme';
 String widgetTextKey(DateTime d) => 'vod_${dayKey(d)}_text';
 String widgetRefKey(DateTime d) => 'vod_${dayKey(d)}_ref';
 

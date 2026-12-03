@@ -8,6 +8,7 @@ import '../../core/clock.dart';
 import '../../core/current_day.dart';
 import '../../core/plans/basic_plans.dart';
 import '../../core/plans/plan_progress.dart';
+import '../../core/plans/topical_ids.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notification_settings_screen.dart';
 import '../listen/listen_sources.dart';
@@ -16,6 +17,10 @@ import '../plans/plan_providers.dart';
 import '../plans/plan_texts.dart';
 import '../progress/streak_card.dart';
 import '../settings/reader_settings.dart';
+import '../spurgeon/spurgeon_screen.dart';
+import '../supporter/supporter_gate.dart';
+import '../supporter/supporter_invite_card.dart';
+import '../supporter/supporter_providers.dart';
 import 'today_providers.dart';
 import 'verse_of_day_card.dart';
 
@@ -47,11 +52,14 @@ class TodayScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           const _DevotionalCard(),
           const SizedBox(height: 12),
+          const SpurgeonCard(),
+          const SizedBox(height: 12),
           const _PlanCard(),
           const SizedBox(height: 12),
           const _ContinueReadingCard(),
           const SizedBox(height: 12),
           const _ListenCard(),
+          const SupporterInviteCard(),
         ],
       ),
     );
@@ -122,7 +130,18 @@ class _PlanCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final enrollments = ref.watch(activeEnrollmentsProvider).value;
-    final current = enrollments?.firstOrNull;
+    // Sem Apoiador, um plano grátis em andamento vem antes de um por tema
+    // (que estaria trancado): nada do grátis muda quando a assinatura vence.
+    final current = ref.watch(isSupporterProvider)
+        ? enrollments?.firstOrNull
+        : enrollments
+                  ?.where((e) => topicalPlanIdOf(e.planId) == null)
+                  .firstOrNull ??
+              enrollments?.firstOrNull;
+    final topical = current == null ? null : topicalPlanIdOf(current.planId);
+    if (current != null && topical != null) {
+      return _TopicalPlanCard(planId: topical, enrollmentId: current.id);
+    }
     final planId = current == null ? null : planIdFromName(current.planId);
 
     if (current == null || planId == null) {
@@ -168,6 +187,65 @@ class _PlanCard extends ConsumerWidget {
               child: Text(
                 next == null ? planTitle(l, planId) : l.readPlanDay(next),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Plano por tema atual na aba Hoje (com cadeado se a assinatura venceu).
+class _TopicalPlanCard extends ConsumerWidget {
+  const _TopicalPlanCard({required this.planId, required this.enrollmentId});
+  final String planId;
+  final String enrollmentId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final plan = ref.watch(topicalPlanProvider(planId)).value;
+    if (plan == null) return const SizedBox.shrink();
+    final done =
+        ref.watch(planDaysDoneProvider(enrollmentId)).value ?? const {};
+    final next = nextDayToRead(done, plan.days.length);
+    final base = '/planos/tema/$planId';
+    return Card(
+      key: const ValueKey('plan-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(plan.title, style: theme.textTheme.titleLarge),
+                ),
+                const SupporterLock(),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              next == null
+                  ? l.planFinishedShort
+                  : l.planDayOf(next, plan.days.length),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () async {
+                final ok = await ensureSupporter(
+                  context,
+                  ref,
+                  SupporterExtra.topicalPlans,
+                );
+                if (ok && context.mounted) {
+                  context.go(next == null ? base : '$base/dia/$next');
+                }
+              },
+              style: FilledButton.styleFrom(minimumSize: const Size(120, 56)),
+              child: Text(next == null ? plan.title : l.readPlanDay(next)),
             ),
           ],
         ),

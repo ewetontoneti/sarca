@@ -30,6 +30,9 @@ Future<UserDatabase> openReader(
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
+  // Desmonta a tela antes de fechar o banco: se o teste falhar, o
+  // encerramento não trava esperando consultas abertas.
+  addTearDown(() => t.pumpWidget(const SizedBox()));
   final clock = FixedClock(DateTime(2026, 12, 1, 10));
   if (seed != null) await seed(UserDataRepository(db, clock));
   await t.pumpWidget(

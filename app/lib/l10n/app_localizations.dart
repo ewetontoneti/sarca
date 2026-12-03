@@ -1162,17 +1162,17 @@ abstract class AppLocalizations {
   /// **'Seu momento com Deus hoje'**
   String get devotionalReminderFallback;
 
-  /// No description provided for @widgetMissing.
+  /// No description provided for @shareImage.
   ///
   /// In pt, this message translates to:
-  /// **'Abra o Sarça para ver o versículo de hoje'**
-  String get widgetMissing;
+  /// **'Compartilhar imagem'**
+  String get shareImage;
 
-  /// No description provided for @shareError.
+  /// No description provided for @share.
   ///
   /// In pt, this message translates to:
-  /// **'Não foi possível compartilhar. Tente de novo.'**
-  String get shareError;
+  /// **'Compartilhar'**
+  String get share;
 
   /// No description provided for @reportError.
   ///
@@ -1198,17 +1198,17 @@ abstract class AppLocalizations {
   /// **'E-mail copiado'**
   String get emailCopied;
 
-  /// No description provided for @shareImage.
+  /// No description provided for @shareError.
   ///
   /// In pt, this message translates to:
-  /// **'Compartilhar imagem'**
-  String get shareImage;
+  /// **'Não foi possível compartilhar. Tente de novo.'**
+  String get shareError;
 
-  /// No description provided for @share.
+  /// No description provided for @widgetMissing.
   ///
   /// In pt, this message translates to:
-  /// **'Compartilhar'**
-  String get share;
+  /// **'Abra o Sarça para ver o versículo de hoje'**
+  String get widgetMissing;
 
   /// No description provided for @atTime.
   ///
@@ -1263,6 +1263,540 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ouvir {ref}'**
   String listenTo(String ref);
+
+  /// No description provided for @supporterTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seja Apoiador'**
+  String get supporterTitle;
+
+  /// No description provided for @supporterIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo o que é essencial continua grátis para sempre. Como Apoiador, você ganha extras novos.'**
+  String get supporterIntro;
+
+  /// No description provided for @supporterHelps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ajuda a manter o app sem propaganda.'**
+  String get supporterHelps;
+
+  /// No description provided for @extraSpurgeon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manhã e Noite com Spurgeon'**
+  String get extraSpurgeon;
+
+  /// No description provided for @extraSpurgeonHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'732 leituras clássicas, uma de manhã e outra à noite'**
+  String get extraSpurgeonHint;
+
+  /// No description provided for @extraStudy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estudo do versículo'**
+  String get extraStudy;
+
+  /// No description provided for @extraStudyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Referências cruzadas e notas de contexto'**
+  String get extraStudyHint;
+
+  /// No description provided for @extraTopicalPlans.
+  ///
+  /// In pt, this message translates to:
+  /// **'Planos por tema'**
+  String get extraTopicalPlans;
+
+  /// No description provided for @extraTopicalPlansHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'20 planos: ansiedade, luto, casamento e mais'**
+  String get extraTopicalPlansHint;
+
+  /// No description provided for @extraPrayerJournal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diário de oração'**
+  String get extraPrayerJournal;
+
+  /// No description provided for @extraPrayerJournalHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pedidos, lembrete para orar e \"Deus respondeu ✅\"'**
+  String get extraPrayerJournalHint;
+
+  /// No description provided for @extraPremiumImages.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagens e widget premium'**
+  String get extraPremiumImages;
+
+  /// No description provided for @extraPremiumImagesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'34 modelos de imagem a mais e temas para o widget'**
+  String get extraPremiumImagesHint;
+
+  /// No description provided for @extraThemes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do app e selo'**
+  String get extraThemes;
+
+  /// No description provided for @extraThemesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Temas de cor e o selo de Apoiador'**
+  String get extraThemesHint;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mensal'**
+  String get planMonthly;
+
+  /// No description provided for @planAnnual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anual'**
+  String get planAnnual;
+
+  /// No description provided for @planLifetime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vitalício'**
+  String get planLifetime;
+
+  /// No description provided for @planMonthlyPer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} por mês'**
+  String planMonthlyPer(String price);
+
+  /// No description provided for @planAnnualPer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} por ano'**
+  String planAnnualPer(String price);
+
+  /// No description provided for @planLifetimePer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} uma vez só'**
+  String planLifetimePer(String price);
+
+  /// No description provided for @bestPrice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor preço'**
+  String get bestPrice;
+
+  /// No description provided for @freeTrial7.
+  ///
+  /// In pt, this message translates to:
+  /// **'7 dias grátis'**
+  String get freeTrial7;
+
+  /// No description provided for @subscribe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinar'**
+  String get subscribe;
+
+  /// No description provided for @restorePurchase.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar compra'**
+  String get restorePurchase;
+
+  /// No description provided for @cancelAnytime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancele quando quiser na Play Store, em Assinaturas.'**
+  String get cancelAnytime;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.'**
+  String get storeUnavailable;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento em processamento. Os extras abrem quando a loja confirmar.'**
+  String get purchasePending;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".'**
+  String get purchaseFailed;
+
+  /// No description provided for @thanksSupporter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Obrigado por apoiar o Sarça!'**
+  String get thanksSupporter;
+
+  /// No description provided for @restoreNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma compra encontrada nesta conta Google.'**
+  String get restoreNone;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra restaurada. Obrigado por apoiar o Sarça!'**
+  String get restoreDone;
+
+  /// No description provided for @supporterInviteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conheça o Apoiador'**
+  String get supporterInviteTitle;
+
+  /// No description provided for @supporterInviteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extras novos para quem quer ajudar a manter o Sarça sem propaganda.'**
+  String get supporterInviteBody;
+
+  /// No description provided for @supporterInviteOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer'**
+  String get supporterInviteOpen;
+
+  /// No description provided for @subscriptionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura'**
+  String get subscriptionTitle;
+
+  /// No description provided for @supporterBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador'**
+  String get supporterBadge;
+
+  /// No description provided for @supporterOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extra do Apoiador'**
+  String get supporterOnly;
+
+  /// No description provided for @subNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não é Apoiador'**
+  String get subNone;
+
+  /// No description provided for @subRenews.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador ativo · renova em {date}'**
+  String subRenews(String date);
+
+  /// No description provided for @subEnds.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador ativo · termina em {date}, sem renovar'**
+  String subEnds(String date);
+
+  /// No description provided for @subTrial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teste grátis · termina em {date}'**
+  String subTrial(String date);
+
+  /// No description provided for @subLifetime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador vitalício · obrigado!'**
+  String get subLifetime;
+
+  /// No description provided for @subManage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar ou cancelar'**
+  String get subManage;
+
+  /// No description provided for @subKnow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer o Apoiador'**
+  String get subKnow;
+
+  /// No description provided for @subFreeStays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.'**
+  String get subFreeStays;
+
+  /// No description provided for @supporterChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura'**
+  String get supporterChannel;
+
+  /// No description provided for @trialEndingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu teste termina em 2 dias'**
+  String get trialEndingTitle;
+
+  /// No description provided for @trialEndingBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para ver ou cancelar sua assinatura.'**
+  String get trialEndingBody;
+
+  /// No description provided for @spurgeonMorning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manhã'**
+  String get spurgeonMorning;
+
+  /// No description provided for @spurgeonEvening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Noite'**
+  String get spurgeonEvening;
+
+  /// No description provided for @spurgeonNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get spurgeonNotes;
+
+  /// No description provided for @spurgeonCardHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leituras clássicas de C. H. Spurgeon (1865)'**
+  String get spurgeonCardHint;
+
+  /// No description provided for @shareVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar versículo'**
+  String get shareVerse;
+
+  /// No description provided for @studyVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estudar este versículo'**
+  String get studyVerse;
+
+  /// No description provided for @studyContext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contexto'**
+  String get studyContext;
+
+  /// No description provided for @studySeeAlso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja também'**
+  String get studySeeAlso;
+
+  /// No description provided for @studyNoRefs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma referência para este versículo.'**
+  String get studyNoRefs;
+
+  /// No description provided for @seeMore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver mais'**
+  String get seeMore;
+
+  /// No description provided for @topicalPlansTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Planos por tema'**
+  String get topicalPlansTitle;
+
+  /// No description provided for @openInReader.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir no leitor'**
+  String get openInReader;
+
+  /// No description provided for @planNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano não encontrado.'**
+  String get planNotFound;
+
+  /// No description provided for @prayerPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Orando'**
+  String get prayerPraying;
+
+  /// No description provided for @prayerAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Respondidos'**
+  String get prayerAnswered;
+
+  /// No description provided for @prayerNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo pedido'**
+  String get prayerNew;
+
+  /// No description provided for @prayerEdit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar pedido'**
+  String get prayerEdit;
+
+  /// No description provided for @prayerTitleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pedido'**
+  String get prayerTitleLabel;
+
+  /// No description provided for @prayerTitleRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreva o pedido.'**
+  String get prayerTitleRequired;
+
+  /// No description provided for @prayerBodyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes (opcional)'**
+  String get prayerBodyLabel;
+
+  /// No description provided for @prayerGodAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deus respondeu ✅'**
+  String get prayerGodAnswered;
+
+  /// No description provided for @prayerAnswerNoteLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como Deus respondeu? (opcional)'**
+  String get prayerAnswerNoteLabel;
+
+  /// No description provided for @prayerAnsweredOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Respondido em {date}'**
+  String prayerAnsweredOn(String date);
+
+  /// No description provided for @prayerBackToPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar para Orando'**
+  String get prayerBackToPraying;
+
+  /// No description provided for @prayerDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar pedido'**
+  String get prayerDelete;
+
+  /// No description provided for @prayerDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar este pedido?'**
+  String get prayerDeleteConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get delete;
+
+  /// No description provided for @prayerEmptyPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.'**
+  String get prayerEmptyPraying;
+
+  /// No description provided for @prayerEmptyAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quando Deus responder, marque o pedido e ele aparece aqui.'**
+  String get prayerEmptyAnswered;
+
+  /// No description provided for @prayerLocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos estão guardados. Volte a ser Apoiador para editar.'**
+  String get prayerLocked;
+
+  /// No description provided for @prayerBeSupporterAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar a ser Apoiador'**
+  String get prayerBeSupporterAgain;
+
+  /// No description provided for @prayerOnlyHere.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos ficam só neste aparelho.'**
+  String get prayerOnlyHere;
+
+  /// No description provided for @prayerReminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete para orar'**
+  String get prayerReminder;
+
+  /// No description provided for @prayerReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora de orar'**
+  String get prayerReminderTitle;
+
+  /// No description provided for @prayerReminderBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos estão no diário de oração.'**
+  String get prayerReminderBody;
+
+  /// No description provided for @prayerChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete de oração'**
+  String get prayerChannel;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceAppColors.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do app'**
+  String get appearanceAppColors;
+
+  /// No description provided for @appearanceWidget.
+  ///
+  /// In pt, this message translates to:
+  /// **'Widget da tela inicial'**
+  String get appearanceWidget;
+
+  /// No description provided for @appearanceWidgetHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do versículo do dia na tela inicial do celular.'**
+  String get appearanceWidgetHint;
 }
 
 class _AppLocalizationsDelegate

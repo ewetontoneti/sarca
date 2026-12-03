@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../features/about/credits_screen.dart';
 import '../features/notifications/notification_settings_screen.dart';
+import '../features/appearance/appearance_screen.dart';
+import '../features/prayer/prayer_editor_screen.dart';
+import '../features/prayer/prayer_list_screen.dart';
 import '../features/progress/marks_list_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/reader/book_picker_screen.dart';
@@ -15,8 +18,15 @@ import 'plans/basic_plans.dart';
 import '../features/plans/plan_day_screen.dart';
 import '../features/plans/plan_detail_screen.dart';
 import '../features/plans/plans_screen.dart';
+import '../features/plans/topical_plan_day_screen.dart';
+import '../features/plans/topical_plan_detail_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
+import '../features/spurgeon/spurgeon_screen.dart';
+import '../features/supporter/supporter_gate.dart';
+import '../features/supporter/supporter_providers.dart';
+import '../features/supporter/subscription_screen.dart';
+import '../features/supporter/supporter_screen.dart';
 import '../features/today/devotional_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/worship/worship_mode_screen.dart';
@@ -28,6 +38,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/hoje',
     routes: [
+      GoRoute(
+        path: '/apoiador',
+        builder: (_, state) => SupporterScreen(
+          extra: supporterExtraFromName(state.uri.queryParameters['extra']),
+        ),
+      ),
       GoRoute(
         path: '/culto',
         builder: (_, _) => const WorshipModeScreen(),
@@ -69,6 +85,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'devocional',
                     builder: (_, _) => const DevotionalScreen(),
                   ),
+                  GoRoute(
+                    path: 'spurgeon',
+                    redirect: (_, _) =>
+                        supporterOnly(ref, SupporterExtra.spurgeon),
+                    builder: (_, _) => const SpurgeonScreen(),
+                  ),
                 ],
               ),
             ],
@@ -104,6 +126,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/planos',
                 builder: (_, _) => const PlansScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'tema/:id',
+                    redirect: (_, _) =>
+                        supporterOnly(ref, SupporterExtra.topicalPlans),
+                    builder: (_, state) => TopicalPlanDetailScreen(
+                      planId: state.pathParameters['id']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'dia/:day',
+                        builder: (_, state) => TopicalPlanDayScreen(
+                          planId: state.pathParameters['id']!,
+                          day:
+                              int.tryParse(state.pathParameters['day'] ?? '') ??
+                              0,
+                        ),
+                      ),
+                    ],
+                  ),
                   GoRoute(
                     path: ':plan',
                     redirect: (_, state) =>
@@ -145,6 +186,33 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, _) => const NotificationSettingsScreen(),
                   ),
                   GoRoute(
+                    path: 'assinatura',
+                    builder: (_, _) => const SubscriptionScreen(),
+                  ),
+                  GoRoute(
+                    path: 'aparencia',
+                    builder: (_, _) => const AppearanceScreen(),
+                  ),
+                  GoRoute(
+                    path: 'oracao',
+                    builder: (_, _) => const PrayerListScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'novo',
+                        redirect: (_, _) =>
+                            supporterOnly(ref, SupporterExtra.prayerJournal),
+                        builder: (_, _) => const PrayerEditorScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        redirect: (_, _) =>
+                            supporterOnly(ref, SupporterExtra.prayerJournal),
+                        builder: (_, state) =>
+                            PrayerEditorScreen(id: state.pathParameters['id']),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
                     path: 'progresso',
                     builder: (_, _) => const ProgressScreen(),
                   ),
@@ -169,6 +237,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Rota de um extra: sem Apoiador, vai para a oferta dele.
+String? supporterOnly(Ref ref, SupporterExtra extra) =>
+    ref.read(isSupporterProvider) ? null : '/apoiador?extra=${extra.name}';
 
 /// Livro do parâmetro `:book` (1..66); Gênesis se inválido.
 Book _bookFrom(GoRouterState state) {

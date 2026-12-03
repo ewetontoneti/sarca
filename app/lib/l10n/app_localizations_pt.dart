@@ -619,10 +619,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get devotionalReminderFallback => 'Seu momento com Deus hoje';
 
   @override
-  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
+  String get shareImage => 'Compartilhar imagem';
 
   @override
-  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
+  String get share => 'Compartilhar';
 
   @override
   String get reportError => 'Reportar erro';
@@ -637,10 +637,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emailCopied => 'E-mail copiado';
 
   @override
-  String get shareImage => 'Compartilhar imagem';
+  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
 
   @override
-  String get share => 'Compartilhar';
+  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
 
   @override
   String atTime(String time) {
@@ -673,4 +673,300 @@ class AppLocalizationsPt extends AppLocalizations {
   String listenTo(String ref) {
     return 'Ouvir $ref';
   }
+
+  @override
+  String get supporterTitle => 'Seja Apoiador';
+
+  @override
+  String get supporterIntro =>
+      'Tudo o que é essencial continua grátis para sempre. Como Apoiador, você ganha extras novos.';
+
+  @override
+  String get supporterHelps => 'Você ajuda a manter o app sem propaganda.';
+
+  @override
+  String get extraSpurgeon => 'Manhã e Noite com Spurgeon';
+
+  @override
+  String get extraSpurgeonHint =>
+      '732 leituras clássicas, uma de manhã e outra à noite';
+
+  @override
+  String get extraStudy => 'Estudo do versículo';
+
+  @override
+  String get extraStudyHint => 'Referências cruzadas e notas de contexto';
+
+  @override
+  String get extraTopicalPlans => 'Planos por tema';
+
+  @override
+  String get extraTopicalPlansHint =>
+      '20 planos: ansiedade, luto, casamento e mais';
+
+  @override
+  String get extraPrayerJournal => 'Diário de oração';
+
+  @override
+  String get extraPrayerJournalHint =>
+      'Pedidos, lembrete para orar e \"Deus respondeu ✅\"';
+
+  @override
+  String get extraPremiumImages => 'Imagens e widget premium';
+
+  @override
+  String get extraPremiumImagesHint =>
+      '34 modelos de imagem a mais e temas para o widget';
+
+  @override
+  String get extraThemes => 'Cores do app e selo';
+
+  @override
+  String get extraThemesHint => 'Temas de cor e o selo de Apoiador';
+
+  @override
+  String get planMonthly => 'Mensal';
+
+  @override
+  String get planAnnual => 'Anual';
+
+  @override
+  String get planLifetime => 'Vitalício';
+
+  @override
+  String planMonthlyPer(String price) {
+    return '$price por mês';
+  }
+
+  @override
+  String planAnnualPer(String price) {
+    return '$price por ano';
+  }
+
+  @override
+  String planLifetimePer(String price) {
+    return '$price uma vez só';
+  }
+
+  @override
+  String get bestPrice => 'Melhor preço';
+
+  @override
+  String get freeTrial7 => '7 dias grátis';
+
+  @override
+  String get subscribe => 'Assinar';
+
+  @override
+  String get restorePurchase => 'Restaurar compra';
+
+  @override
+  String get cancelAnytime =>
+      'Cancele quando quiser na Play Store, em Assinaturas.';
+
+  @override
+  String get storeUnavailable =>
+      'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.';
+
+  @override
+  String get purchasePending =>
+      'Pagamento em processamento. Os extras abrem quando a loja confirmar.';
+
+  @override
+  String get purchaseFailed =>
+      'Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".';
+
+  @override
+  String get thanksSupporter => 'Obrigado por apoiar o Sarça!';
+
+  @override
+  String get restoreNone => 'Nenhuma compra encontrada nesta conta Google.';
+
+  @override
+  String get restoreDone => 'Compra restaurada. Obrigado por apoiar o Sarça!';
+
+  @override
+  String get supporterInviteTitle => 'Conheça o Apoiador';
+
+  @override
+  String get supporterInviteBody =>
+      'Extras novos para quem quer ajudar a manter o Sarça sem propaganda.';
+
+  @override
+  String get supporterInviteOpen => 'Conhecer';
+
+  @override
+  String get subscriptionTitle => 'Assinatura';
+
+  @override
+  String get supporterBadge => 'Apoiador';
+
+  @override
+  String get supporterOnly => 'Extra do Apoiador';
+
+  @override
+  String get subNone => 'Você ainda não é Apoiador';
+
+  @override
+  String subRenews(String date) {
+    return 'Apoiador ativo · renova em $date';
+  }
+
+  @override
+  String subEnds(String date) {
+    return 'Apoiador ativo · termina em $date, sem renovar';
+  }
+
+  @override
+  String subTrial(String date) {
+    return 'Teste grátis · termina em $date';
+  }
+
+  @override
+  String get subLifetime => 'Apoiador vitalício · obrigado!';
+
+  @override
+  String get subManage => 'Gerenciar ou cancelar';
+
+  @override
+  String get subKnow => 'Conhecer o Apoiador';
+
+  @override
+  String get subFreeStays =>
+      'Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.';
+
+  @override
+  String get supporterChannel => 'Assinatura';
+
+  @override
+  String get trialEndingTitle => 'Seu teste termina em 2 dias';
+
+  @override
+  String get trialEndingBody => 'Toque para ver ou cancelar sua assinatura.';
+
+  @override
+  String get spurgeonMorning => 'Manhã';
+
+  @override
+  String get spurgeonEvening => 'Noite';
+
+  @override
+  String get spurgeonNotes => 'Notas';
+
+  @override
+  String get spurgeonCardHint => 'Leituras clássicas de C. H. Spurgeon (1865)';
+
+  @override
+  String get shareVerse => 'Compartilhar versículo';
+
+  @override
+  String get studyVerse => 'Estudar este versículo';
+
+  @override
+  String get studyContext => 'Contexto';
+
+  @override
+  String get studySeeAlso => 'Veja também';
+
+  @override
+  String get studyNoRefs => 'Nenhuma referência para este versículo.';
+
+  @override
+  String get seeMore => 'Ver mais';
+
+  @override
+  String get topicalPlansTitle => 'Planos por tema';
+
+  @override
+  String get openInReader => 'Abrir no leitor';
+
+  @override
+  String get planNotFound => 'Plano não encontrado.';
+
+  @override
+  String get prayerPraying => 'Orando';
+
+  @override
+  String get prayerAnswered => 'Respondidos';
+
+  @override
+  String get prayerNew => 'Novo pedido';
+
+  @override
+  String get prayerEdit => 'Editar pedido';
+
+  @override
+  String get prayerTitleLabel => 'Pedido';
+
+  @override
+  String get prayerTitleRequired => 'Escreva o pedido.';
+
+  @override
+  String get prayerBodyLabel => 'Detalhes (opcional)';
+
+  @override
+  String get prayerGodAnswered => 'Deus respondeu ✅';
+
+  @override
+  String get prayerAnswerNoteLabel => 'Como Deus respondeu? (opcional)';
+
+  @override
+  String prayerAnsweredOn(String date) {
+    return 'Respondido em $date';
+  }
+
+  @override
+  String get prayerBackToPraying => 'Voltar para Orando';
+
+  @override
+  String get prayerDelete => 'Apagar pedido';
+
+  @override
+  String get prayerDeleteConfirm => 'Apagar este pedido?';
+
+  @override
+  String get delete => 'Apagar';
+
+  @override
+  String get prayerEmptyPraying =>
+      'Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.';
+
+  @override
+  String get prayerEmptyAnswered =>
+      'Quando Deus responder, marque o pedido e ele aparece aqui.';
+
+  @override
+  String get prayerLocked =>
+      'Seus pedidos estão guardados. Volte a ser Apoiador para editar.';
+
+  @override
+  String get prayerBeSupporterAgain => 'Voltar a ser Apoiador';
+
+  @override
+  String get prayerOnlyHere => 'Seus pedidos ficam só neste aparelho.';
+
+  @override
+  String get prayerReminder => 'Lembrete para orar';
+
+  @override
+  String get prayerReminderTitle => 'Hora de orar';
+
+  @override
+  String get prayerReminderBody => 'Seus pedidos estão no diário de oração.';
+
+  @override
+  String get prayerChannel => 'Lembrete de oração';
+
+  @override
+  String get appearanceTitle => 'Aparência';
+
+  @override
+  String get appearanceAppColors => 'Cores do app';
+
+  @override
+  String get appearanceWidget => 'Widget da tela inicial';
+
+  @override
+  String get appearanceWidgetHint =>
+      'Cores do versículo do dia na tela inicial do celular.';
 }

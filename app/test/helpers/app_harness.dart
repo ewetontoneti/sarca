@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sarca/features/about/credits_screen.dart';
 import 'package:sarca/data/content/bible_repository.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
+import 'package:sarca/data/prayer/prayer_database.dart';
 import 'package:sarca/data/user/user_database.dart';
 import 'package:sarca/features/listen/read_aloud_controller.dart';
 import 'package:sarca/features/listen/speaker.dart';
@@ -15,9 +16,11 @@ import 'package:sarca/core/app_info.dart';
 import 'package:sarca/features/report/report_error.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 import 'package:sarca/features/share/share_service.dart';
+import 'package:sarca/features/supporter/supporter_providers.dart';
 import 'package:sarca/features/widget/home_widget_port.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_billing.dart';
 import 'fake_bible_repository.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
@@ -34,11 +37,13 @@ Future<List<Override>> testOverrides({
   FakeNotifier? notifier,
   FakeHomeWidget? homeWidget,
   FakeShareService? share,
+  FakeBilling? billing,
   Future<bool> Function(Uri)? launcher,
   Future<String> Function()? timezone,
   Set<String> withoutDevotionals = const {},
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
+  PrayerDatabase? prayerDb,
 }) async {
   final r = repo ?? FakeBibleRepository();
   SharedPreferences.setMockInitialValues(prefs);
@@ -52,6 +57,12 @@ Future<List<Override>> testOverrides({
       ref.onDispose(db.close);
       return db;
     }),
+    prayerDatabaseProvider.overrideWith((ref) async {
+      if (prayerDb != null) return prayerDb;
+      final db = PrayerDatabase.forTesting(NativeDatabase.memory());
+      ref.onDispose(db.close);
+      return db;
+    }),
     // Lê os arquivos reais do projeto de forma síncrona (o rootBundle real
     // não termina dentro do relógio falso dos testes de widget).
     // [withoutDevotionals] tira dias ('MM-DD') do devocionais.json, para
@@ -62,9 +73,8 @@ Future<List<Override>> testOverrides({
         if (withoutDevotionals.isEmpty || !key.endsWith('devocionais.json')) {
           return text;
         }
-        final all = (jsonDecode(text) as Map)..removeWhere(
-          (k, _) => withoutDevotionals.contains(k),
-        );
+        final all = (jsonDecode(text) as Map)
+          ..removeWhere((k, _) => withoutDevotionals.contains(k));
         return jsonEncode(all);
       }),
     ),
@@ -81,5 +91,7 @@ Future<List<Override>> testOverrides({
     // Links (e-mail) não saem do teste; versão fixa.
     urlLauncherProvider.overrideWithValue(launcher ?? (_) async => true),
     appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
+    // Loja falsa (padrão: ainda não é Apoiador).
+    billingProvider.overrideWithValue(billing ?? FakeBilling()),
   ];
 }

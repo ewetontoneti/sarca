@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 ou anterior. A Bíblia vem dentro do app; não ocupa a cota de backup. -->
+<!-- Android 11 ou anterior. A Bíblia vem dentro do app; não ocupa a cota de backup.
+     O diário de oração nunca vai para a nuvem (LGPD). -->
 <full-backup-content>
     <exclude domain="file" path="biblia.sqlite" />
     <exclude domain="file" path="biblia.sqlite.tmp" />
     <exclude domain="file" path="biblia.version" />
+    <exclude domain="file" path="oracao.sqlite" />
+    <exclude domain="file" path="oracao.sqlite-journal" />
 </full-backup-content>

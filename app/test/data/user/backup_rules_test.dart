@@ -3,17 +3,49 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// O Backup automático do Android leva o banco do usuário e as preferências.
-/// Só a Bíblia (que vem dentro do app) fica de fora.
+/// Fica de fora a Bíblia (vem dentro do app) e, da nuvem, o diário de oração
+/// (LGPD: nunca vai para a nuvem; pode ir de um celular a outro direto).
+const xmlDir = 'android/app/src/main/res/xml';
+
 void main() {
   const allowedExcludes = {
     'biblia.sqlite',
     'biblia.sqlite.tmp',
     'biblia.version',
+    'oracao.sqlite',
+    'oracao.sqlite-journal',
   };
-  const xmlDir = 'android/app/src/main/res/xml';
+  const prayerFiles = ['oracao.sqlite', 'oracao.sqlite-journal'];
+
+  String section(String xml, String tag) =>
+      RegExp('<$tag>(.*?)</$tag>', dotAll: true).firstMatch(xml)!.group(1)!;
+
+  test('diário de oração fora do backup na nuvem', () {
+    final old = File('$xmlDir/backup_rules.xml').readAsStringSync();
+    final rules = File('$xmlDir/data_extraction_rules.xml').readAsStringSync();
+    for (final f in prayerFiles) {
+      expect(old, contains('path="$f"'), reason: 'Android 11-: $f');
+      expect(
+        section(rules, 'cloud-backup'),
+        contains('path="$f"'),
+        reason: 'nuvem: $f',
+      );
+      expect(
+        section(rules, 'device-transfer'),
+        isNot(contains('path="$f"')),
+        reason: 'celular a celular pode levar',
+      );
+    }
+  });
+
+  test('oracao.sqlite fica na pasta de suporte (domínio file)', () {
+    final src = File('lib/data/prayer/prayer_database.dart').readAsStringSync();
+    expect(src, contains("getApplicationSupportDirectory()"));
+    expect(src, contains("'\${dir.path}/oracao.sqlite'"));
+  });
 
   for (final name in ['backup_rules.xml', 'data_extraction_rules.xml']) {
-    test('$name exclui só os arquivos da Bíblia', () {
+    test('$name exclui só a Bíblia e o diário', () {
       final xml = File('$xmlDir/$name').readAsStringSync();
       final excludes = RegExp(
         r'<exclude\s+domain="([^"]+)"\s+path="([^"]+)"',

@@ -45,6 +45,9 @@ Future<void> openSettings(WidgetTester t) async {
     200,
     scrollable: find.byType(Scrollable).first,
   );
+  // Leva o item ao topo: no fim da lista ele fica atrás da barra de abas.
+  await t.ensureVisible(find.text('Notificações'));
+  await t.pumpAndSettle();
   await t.tap(find.text('Notificações'));
   await flush(t);
   expect(find.byType(NotificationSettingsScreen), findsOneWidget);

@@ -359,5 +359,143 @@
         "type": "String"
       }
     }
-  }
+  },
+  "supporterTitle": "Seja Apoiador",
+  "supporterIntro": "Tudo o que é essencial continua grátis para sempre. Como Apoiador, você ganha extras novos.",
+  "supporterHelps": "Você ajuda a manter o app sem propaganda.",
+  "extraSpurgeon": "Manhã e Noite com Spurgeon",
+  "extraSpurgeonHint": "732 leituras clássicas, uma de manhã e outra à noite",
+  "extraStudy": "Estudo do versículo",
+  "extraStudyHint": "Referências cruzadas e notas de contexto",
+  "extraTopicalPlans": "Planos por tema",
+  "extraTopicalPlansHint": "20 planos: ansiedade, luto, casamento e mais",
+  "extraPrayerJournal": "Diário de oração",
+  "extraPrayerJournalHint": "Pedidos, lembrete para orar e \"Deus respondeu ✅\"",
+  "extraPremiumImages": "Imagens e widget premium",
+  "extraPremiumImagesHint": "34 modelos de imagem a mais e temas para o widget",
+  "extraThemes": "Cores do app e selo",
+  "extraThemesHint": "Temas de cor e o selo de Apoiador",
+  "planMonthly": "Mensal",
+  "planAnnual": "Anual",
+  "planLifetime": "Vitalício",
+  "planMonthlyPer": "{price} por mês",
+  "@planMonthlyPer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planAnnualPer": "{price} por ano",
+  "@planAnnualPer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planLifetimePer": "{price} uma vez só",
+  "@planLifetimePer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "bestPrice": "Melhor preço",
+  "freeTrial7": "7 dias grátis",
+  "subscribe": "Assinar",
+  "restorePurchase": "Restaurar compra",
+  "cancelAnytime": "Cancele quando quiser na Play Store, em Assinaturas.",
+  "storeUnavailable": "Não foi possível falar com a loja agora. Verifique a internet e tente de novo.",
+  "purchasePending": "Pagamento em processamento. Os extras abrem quando a loja confirmar.",
+  "purchaseFailed": "Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".",
+  "thanksSupporter": "Obrigado por apoiar o Sarça!",
+  "restoreNone": "Nenhuma compra encontrada nesta conta Google.",
+  "restoreDone": "Compra restaurada. Obrigado por apoiar o Sarça!",
+  "supporterInviteTitle": "Conheça o Apoiador",
+  "supporterInviteBody": "Extras novos para quem quer ajudar a manter o Sarça sem propaganda.",
+  "supporterInviteOpen": "Conhecer",
+  "subscriptionTitle": "Assinatura",
+  "supporterBadge": "Apoiador",
+  "supporterOnly": "Extra do Apoiador",
+  "subNone": "Você ainda não é Apoiador",
+  "subRenews": "Apoiador ativo · renova em {date}",
+  "@subRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subEnds": "Apoiador ativo · termina em {date}, sem renovar",
+  "@subEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrial": "Teste grátis · termina em {date}",
+  "@subTrial": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subLifetime": "Apoiador vitalício · obrigado!",
+  "subManage": "Gerenciar ou cancelar",
+  "subKnow": "Conhecer o Apoiador",
+  "subFreeStays": "Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.",
+  "supporterChannel": "Assinatura",
+  "trialEndingTitle": "Seu teste termina em 2 dias",
+  "trialEndingBody": "Toque para ver ou cancelar sua assinatura.",
+  "spurgeonMorning": "Manhã",
+  "spurgeonEvening": "Noite",
+  "spurgeonNotes": "Notas",
+  "spurgeonCardHint": "Leituras clássicas de C. H. Spurgeon (1865)",
+  "shareVerse": "Compartilhar versículo",
+  "studyVerse": "Estudar este versículo",
+  "studyContext": "Contexto",
+  "studySeeAlso": "Veja também",
+  "studyNoRefs": "Nenhuma referência para este versículo.",
+  "seeMore": "Ver mais",
+  "topicalPlansTitle": "Planos por tema",
+  "openInReader": "Abrir no leitor",
+  "planNotFound": "Plano não encontrado.",
+  "prayerPraying": "Orando",
+  "prayerAnswered": "Respondidos",
+  "prayerNew": "Novo pedido",
+  "prayerEdit": "Editar pedido",
+  "prayerTitleLabel": "Pedido",
+  "prayerTitleRequired": "Escreva o pedido.",
+  "prayerBodyLabel": "Detalhes (opcional)",
+  "prayerGodAnswered": "Deus respondeu ✅",
+  "prayerAnswerNoteLabel": "Como Deus respondeu? (opcional)",
+  "prayerAnsweredOn": "Respondido em {date}",
+  "@prayerAnsweredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerBackToPraying": "Voltar para Orando",
+  "prayerDelete": "Apagar pedido",
+  "prayerDeleteConfirm": "Apagar este pedido?",
+  "delete": "Apagar",
+  "prayerEmptyPraying": "Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.",
+  "prayerEmptyAnswered": "Quando Deus responder, marque o pedido e ele aparece aqui.",
+  "prayerLocked": "Seus pedidos estão guardados. Volte a ser Apoiador para editar.",
+  "prayerBeSupporterAgain": "Voltar a ser Apoiador",
+  "prayerOnlyHere": "Seus pedidos ficam só neste aparelho.",
+  "prayerReminder": "Lembrete para orar",
+  "prayerReminderTitle": "Hora de orar",
+  "prayerReminderBody": "Seus pedidos estão no diário de oração.",
+  "prayerChannel": "Lembrete de oração",
+  "appearanceTitle": "Aparência",
+  "appearanceAppColors": "Cores do app",
+  "appearanceWidget": "Widget da tela inicial",
+  "appearanceWidgetHint": "Cores do versículo do dia na tela inicial do celular."
 }

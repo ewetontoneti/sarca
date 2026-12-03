@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../settings/reader_settings.dart';
+import '../supporter/supporter_gate.dart';
+import '../supporter/supporter_providers.dart';
 import 'share_service.dart';
 import 'share_templates.dart';
 import 'verse_image.dart';
@@ -13,7 +15,8 @@ import 'verse_image.dart';
 const kShareTemplatePref = 'share.template';
 
 /// Folha para compartilhar o versículo como imagem: a escolhida em destaque,
-/// as 6 miniaturas lado a lado e o botão Compartilhar.
+/// as miniaturas (6 grátis + 34 do Apoiador, com cadeado para quem não
+/// apoia) e o botão Compartilhar.
 Future<void> showShareSheet(
   BuildContext context, {
   required String text,
@@ -37,12 +40,18 @@ class ShareSheet extends ConsumerStatefulWidget {
 
 class _ShareSheetState extends ConsumerState<ShareSheet> {
   final _imageKey = GlobalKey();
-  late ShareTemplate _template = shareTemplateById(
+  late ShareTemplate _template = effectiveShareTemplate(
     ref.read(sharedPreferencesProvider).getString(kShareTemplatePref),
+    supporter: ref.read(isSupporterProvider),
   );
   bool _sharing = false;
 
-  void _select(ShareTemplate t) {
+  Future<void> _select(ShareTemplate t) async {
+    if (t.premium &&
+        !await ensureSupporter(context, ref, SupporterExtra.premiumImages)) {
+      return;
+    }
+    if (!mounted) return;
     setState(() => _template = t);
     ref.read(sharedPreferencesProvider).setString(kShareTemplatePref, t.id);
   }
@@ -85,6 +94,8 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final supporter = ref.watch(isSupporterProvider);
+    final templates = allShareTemplates();
     final previewHeight = min(MediaQuery.sizeOf(context).height * 0.32, 360.0);
     // Rola se não couber (tela pequena ou letra do aparelho grande).
     return SafeArea(
@@ -110,13 +121,14 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
               height: 104,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                itemCount: kShareTemplates.length,
+                itemCount: templates.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, i) {
-                  final t = kShareTemplates[i];
+                  final t = templates[i];
                   final selected = t.id == _template.id;
+                  final locked = t.premium && !supporter;
                   return Semantics(
-                    label: t.name,
+                    label: locked ? '${t.name} (${l.supporterOnly})' : t.name,
                     button: true,
                     selected: selected,
                     excludeSemantics: true,
@@ -138,7 +150,31 @@ class _ShareSheetState extends ConsumerState<ShareSheet> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(4),
-                          child: _image(t),
+                          child: Stack(
+                            fit: StackFit.passthrough,
+                            children: [
+                              _image(t),
+                              if (locked)
+                                Positioned(
+                                  right: 4,
+                                  top: 4,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: theme.colorScheme.surface,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(3),
+                                      child: Icon(
+                                        Icons.lock_outline,
+                                        size: 16,
+                                        color: theme.colorScheme.onSurface,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
