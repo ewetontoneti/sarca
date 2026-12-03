@@ -1773,6 +1773,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Lembrete de oração'**
   String get prayerChannel;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceAppColors.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do app'**
+  String get appearanceAppColors;
+
+  /// No description provided for @appearanceWidget.
+  ///
+  /// In pt, this message translates to:
+  /// **'Widget da tela inicial'**
+  String get appearanceWidget;
+
+  /// No description provided for @appearanceWidgetHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do versículo do dia na tela inicial do celular.'**
+  String get appearanceWidgetHint;
 }
 
 class _AppLocalizationsDelegate

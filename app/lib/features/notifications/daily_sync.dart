@@ -10,6 +10,7 @@ import '../../core/clock.dart';
 import '../../core/progress/day_key.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../appearance/appearance_settings.dart';
 import '../prayer/prayer_settings.dart';
 import '../reader/reader_providers.dart';
 import '../supporter/supporter_providers.dart';
@@ -165,7 +166,10 @@ class DailySync {
     final service = await _ref.read(verseOfDayServiceProvider.future);
     final translation = await _ref.read(currentTranslationProvider.future);
     DateTime day(int i) => DateTime(today.year, today.month, today.day + i);
-    final data = <String, String?>{kWidgetMissingKey: l.widgetMissing};
+    final data = <String, String?>{
+      kWidgetMissingKey: l.widgetMissing,
+      kWidgetThemeKey: _ref.read(effectiveAppearanceProvider).widget.name,
+    };
     for (var i = 1; i <= 7; i++) {
       data[widgetTextKey(day(-i))] = null;
       data[widgetRefKey(day(-i))] = null;
@@ -184,6 +188,9 @@ class DailySync {
 /// Dias de versículo gravados de uma vez para o widget.
 const kWidgetDays = 60;
 const kWidgetMissingKey = 'vod_missing';
+
+/// Tema do widget (nome de [WidgetTheme]); o Kotlin usa Brasa se faltar.
+const kWidgetThemeKey = 'widget_theme';
 String widgetTextKey(DateTime d) => 'vod_${dayKey(d)}_text';
 String widgetRefKey(DateTime d) => 'vod_${dayKey(d)}_ref';
 

@@ -8,6 +8,7 @@ import 'core/clock.dart';
 import 'core/current_day.dart';
 import 'core/router.dart';
 import 'core/theme/sarca_theme.dart';
+import 'features/appearance/appearance_settings.dart';
 import 'features/notifications/daily_sync.dart';
 import 'features/notifications/notification_settings.dart';
 import 'features/notifications/notifier_port.dart';
@@ -54,6 +55,7 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
       )
       ..listenManual(notificationSettingsProvider, (_, _) => sync())
       ..listenManual(prayerReminderProvider, (_, _) => sync())
+      ..listenManual(effectiveAppearanceProvider, (_, _) => sync())
       ..listenManual(isSupporterProvider, (a, b) {
         if (a != b) sync();
       })
@@ -103,14 +105,17 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
 
   @override
   Widget build(BuildContext context) {
+    final accent = ref.watch(
+      effectiveAppearanceProvider.select((a) => a.accent),
+    );
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
       debugShowCheckedModeBanner: false,
       locale: const Locale('pt'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: sarcaLightTheme(),
-      darkTheme: sarcaDarkTheme(),
+      theme: sarcaLightTheme(accent: accent),
+      darkTheme: sarcaDarkTheme(accent: accent),
       themeMode: ThemeMode.system,
       routerConfig: ref.watch(routerProvider),
     );

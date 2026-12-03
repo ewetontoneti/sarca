@@ -956,4 +956,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get prayerChannel => 'Lembrete de oração';
+
+  @override
+  String get appearanceTitle => 'Aparência';
+
+  @override
+  String get appearanceAppColors => 'Cores do app';
+
+  @override
+  String get appearanceWidget => 'Widget da tela inicial';
+
+  @override
+  String get appearanceWidgetHint =>
+      'Cores do versículo do dia na tela inicial do celular.';
 }

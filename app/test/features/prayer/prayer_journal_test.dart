@@ -34,6 +34,9 @@ Future<void> tapJournal(WidgetTester t) async {
     200,
     scrollable: find.byType(Scrollable).last,
   );
+  // No fim da lista o item fica atrás da barra de abas: traz para o topo.
+  await t.ensureVisible(item);
+  await t.pumpAndSettle();
   await tapAndFlush(t, item);
 }
 

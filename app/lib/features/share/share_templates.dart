@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/sarca_colors.dart';
+import 'share_templates_premium.dart';
 
 /// Um modelo de imagem para compartilhar o versículo.
 class ShareTemplate {
@@ -13,6 +14,7 @@ class ShareTemplate {
     this.gradient,
     this.fontFamily = 'Atkinson',
     this.align = TextAlign.center,
+    this.premium = false,
   });
 
   final String id;
@@ -25,6 +27,9 @@ class ShareTemplate {
   final Color accent;
   final String fontFamily;
   final TextAlign align;
+
+  /// Modelo do Apoiador ("Imagens e widget premium").
+  final bool premium;
 }
 
 /// Os 6 modelos, nesta ordem.
@@ -85,7 +90,20 @@ const kShareTemplates = <ShareTemplate>[
   ),
 ];
 
-ShareTemplate shareTemplateById(String? id) => kShareTemplates.firstWhere(
+/// Os 40 modelos: os 6 grátis primeiro, depois os 34 do Apoiador.
+List<ShareTemplate> allShareTemplates() => const [
+  ...kShareTemplates,
+  ...kPremiumShareTemplates,
+];
+
+ShareTemplate shareTemplateById(String? id) => allShareTemplates().firstWhere(
   (t) => t.id == id,
   orElse: () => kShareTemplates.first,
 );
+
+/// Modelo em uso: um premium guardado volta ao primeiro grátis sem Apoiador
+/// (a escolha fica gravada e volta ao assinar de novo).
+ShareTemplate effectiveShareTemplate(String? id, {required bool supporter}) {
+  final t = shareTemplateById(id);
+  return t.premium && !supporter ? kShareTemplates.first : t;
+}

@@ -493,5 +493,9 @@
   "prayerReminder": "Lembrete para orar",
   "prayerReminderTitle": "Hora de orar",
   "prayerReminderBody": "Seus pedidos estão no diário de oração.",
-  "prayerChannel": "Lembrete de oração"
+  "prayerChannel": "Lembrete de oração",
+  "appearanceTitle": "Aparência",
+  "appearanceAppColors": "Cores do app",
+  "appearanceWidget": "Widget da tela inicial",
+  "appearanceWidgetHint": "Cores do versículo do dia na tela inicial do celular."
 }

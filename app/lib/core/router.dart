@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/about/credits_screen.dart';
 import '../features/notifications/notification_settings_screen.dart';
+import '../features/appearance/appearance_screen.dart';
 import '../features/prayer/prayer_editor_screen.dart';
 import '../features/prayer/prayer_list_screen.dart';
 import '../features/progress/marks_list_screen.dart';
@@ -187,6 +188,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'assinatura',
                     builder: (_, _) => const SubscriptionScreen(),
+                  ),
+                  GoRoute(
+                    path: 'aparencia',
+                    builder: (_, _) => const AppearanceScreen(),
                   ),
                   GoRoute(
                     path: 'oracao',

@@ -23,7 +23,7 @@ void main() {
     await t.tap(find.text('Eu'));
     await t.pumpAndSettle();
     expect(find.byType(MeScreen), findsOneWidget);
-    expect(find.text('Leitura'), findsOneWidget);
+    expect(find.text('Leitura', skipOffstage: false), findsOneWidget);
     expect(
       find.text('Créditos e licenças', skipOffstage: false),
       findsOneWidget,
@@ -36,6 +36,8 @@ void main() {
     );
     await t.pumpAndSettle();
     await t.tap(find.text('Eu'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('Leitura'));
     await t.pumpAndSettle();
     await t.tap(find.text('Leitura'));
     await t.pumpAndSettle();

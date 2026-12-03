@@ -58,6 +58,12 @@ class MeScreen extends ConsumerWidget {
             onTap: () => context.go('/eu/leitura'),
           ),
           ListTile(
+            leading: const Icon(Icons.palette_outlined),
+            title: Text(l.appearanceTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/eu/aparencia'),
+          ),
+          ListTile(
             leading: const Icon(Icons.notifications_outlined),
             title: Text(l.notifications),
             trailing: const Icon(Icons.chevron_right),

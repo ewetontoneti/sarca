@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/appearance/appearance_settings.dart';
 import 'sarca_colors.dart';
 
 const kBodyFont = 'Atkinson';
@@ -74,7 +75,23 @@ ThemeData _theme(ColorScheme scheme) {
   );
 }
 
-ThemeData sarcaLightTheme() => _theme(
+/// Tema de outra cor (Apoiador): tudo sai da cor base, com contraste AA.
+ThemeData _accentTheme(Color seed, Brightness b) =>
+    _theme(ColorScheme.fromSeed(seedColor: seed, brightness: b));
+
+ThemeData sarcaLightTheme({AppAccent accent = AppAccent.sarca}) =>
+    switch (kAccentSeeds[accent]) {
+      final seed? => _accentTheme(seed, Brightness.light),
+      null => _sarcaLight(),
+    };
+
+ThemeData sarcaDarkTheme({AppAccent accent = AppAccent.sarca}) =>
+    switch (kAccentSeeds[accent]) {
+      final seed? => _accentTheme(seed, Brightness.dark),
+      null => _sarcaDark(),
+    };
+
+ThemeData _sarcaLight() => _theme(
   ColorScheme.fromSeed(
     seedColor: SarcaColors.brasa,
     brightness: Brightness.light,
@@ -103,7 +120,7 @@ ThemeData sarcaLightTheme() => _theme(
   ),
 );
 
-ThemeData sarcaDarkTheme() => _theme(
+ThemeData _sarcaDark() => _theme(
   ColorScheme.fromSeed(
     seedColor: SarcaColors.brasa,
     brightness: Brightness.dark,
