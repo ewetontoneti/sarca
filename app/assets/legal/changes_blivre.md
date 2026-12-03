@@ -12,3 +12,6 @@
 - Salmos 25:16: "e mim" repetido removido; 1 Tessalonicenses 4:11: "trantando" corrigido para "tratando"; Êxodo 2:19: "as as ovelhas" corrigido para "às ovelhas"; Levítico 13:38-39 e 14:37: "machas" corrigido para "manchas".
 - Marcos 5:18: no original o texto do versículo 19 está junto do 18; exibido como 18-19.
 - Atos 28:29: vazio no original; não é exibido.
+- Espaço que faltava depois da pontuação posto em dezenas de versículos (ex.: "mim.Porém" virou "mim. Porém").
+- Palavras repetidas por engano removidas em vários versículos (ex.: Jó 13:11 "sobre sobre"; Provérbios 23:25 "aquela te te gerou" virou "aquela que te gerou"); hífen solto juntado em vários versículos (ex.: "Todo- Poderoso", "meio- dia").
+- Oseias 3:1: "assim como SENHOR" virou "assim como o SENHOR"; Ezequiel 36:37: "permitirei serei buscado" virou "permitirei ser buscado"; Isaías 62:12: "Desemparada" virou "Desamparada"; Isaías 58:3: "nos dia" virou "no dia"; Juízes 20:42: "das das cidade" virou "das cidades".
