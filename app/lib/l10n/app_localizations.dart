@@ -2007,6 +2007,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Usar outro e-mail'**
   String get emailOther;
+
+  /// No description provided for @protectBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.'**
+  String get protectBody;
+
+  /// No description provided for @protectButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proteger'**
+  String get protectButton;
 }
 
 class _AppLocalizationsDelegate

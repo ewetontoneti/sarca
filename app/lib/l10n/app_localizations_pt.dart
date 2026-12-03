@@ -1087,4 +1087,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get emailOther => 'Usar outro e-mail';
+
+  @override
+  String get protectBody =>
+      'Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.';
+
+  @override
+  String get protectButton => 'Proteger';
 }

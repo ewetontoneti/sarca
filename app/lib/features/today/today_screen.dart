@@ -10,6 +10,7 @@ import '../../core/plans/basic_plans.dart';
 import '../../core/plans/plan_progress.dart';
 import '../../core/plans/topical_ids.dart';
 import '../../l10n/app_localizations.dart';
+import '../account/protect_progress_card.dart';
 import '../notifications/notification_settings_screen.dart';
 import '../listen/listen_sources.dart';
 import '../listen/read_aloud_controller.dart';
@@ -49,6 +50,7 @@ class TodayScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           const VerseOfDayCard(),
           const NotificationInviteCard(),
+          const ProtectProgressCard(),
           const SizedBox(height: 12),
           const _DevotionalCard(),
           const SizedBox(height: 12),

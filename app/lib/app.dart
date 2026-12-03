@@ -10,6 +10,7 @@ import 'core/router.dart';
 import 'core/theme/sarca_theme.dart';
 import 'data/user/user_data_repository.dart';
 import 'features/account/account_providers.dart';
+import 'features/account/protect_progress_card.dart';
 import 'features/account/sync_scheduler.dart';
 import 'features/appearance/appearance_settings.dart';
 import 'features/notifications/daily_sync.dart';
@@ -35,8 +36,17 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   // (viagem) e se a pessoa liberou ou bloqueou as notificações.
   late final _lifecycle = AppLifecycleListener(
     // Indo para o segundo plano: sobe o que mudou.
-    onPause: () => _cloudSync.now(),
+    onPause: () {
+      _pausedAt = ref.read(clockProvider).now();
+      _cloudSync.now();
+    },
     onResume: () {
+      final away = _pausedAt == null
+          ? Duration.zero
+          : ref.read(clockProvider).now().difference(_pausedAt!);
+      if (away >= const Duration(minutes: 30)) {
+        ref.read(sessionCountProvider.notifier).opened();
+      }
       ref.read(currentDayProvider.notifier).refresh();
       ref.invalidate(notificationPermissionProvider);
       unawaited(ref.read(dailySyncProvider).checkTimezone());
@@ -45,6 +55,7 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   StreamSubscription<String>? _taps;
   StreamSubscription<void>? _widgetTaps;
   StreamSubscription<void>? _dbChanges;
+  DateTime? _pausedAt;
 
   // Nuvem: ao abrir, ao entrar, ao ir para o segundo plano e 3 s depois da
   // última mudança no banco. Sem conta, não faz nada.
@@ -75,6 +86,10 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
         if (a?.value != b.value) sync();
       });
     sync();
+    // Conta esta abertura (depois da montagem: não pode mudar o estado nela).
+    Future.microtask(() {
+      if (mounted) ref.read(sessionCountProvider.notifier).opened();
+    });
     _cloudSync.now();
     ref.listenManual(cloudUserProvider, (a, b) {
       if (a?.value == null && b.value != null) _cloudSync.now();
