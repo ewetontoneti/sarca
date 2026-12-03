@@ -58,7 +58,7 @@ class _SupporterScreenState extends ConsumerState<SupporterScreen> {
         _snack(l.purchasePending);
       case PurchaseOutcome.unavailable:
         _snack(l.storeUnavailable);
-      case PurchaseOutcome.failed:
+      case PurchaseOutcome.failed || PurchaseOutcome.alreadyOwned:
         _snack(l.purchaseFailed);
     }
   }
@@ -66,15 +66,18 @@ class _SupporterScreenState extends ConsumerState<SupporterScreen> {
   Future<void> _restore() async {
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
-    await ref.read(supporterProvider.notifier).restore();
+    final out = await ref.read(supporterProvider.notifier).restore();
     if (!mounted) return;
     setState(() => _busy = false);
-    if (ref.read(isSupporterProvider)) {
-      final messenger = ScaffoldMessenger.of(context);
-      _close();
-      messenger.showSnackBar(SnackBar(content: Text(l.restoreDone)));
-    } else {
-      _snack(l.restoreNone);
+    switch (out) {
+      case RestoreOutcome.restored:
+        final messenger = ScaffoldMessenger.of(context);
+        _close();
+        messenger.showSnackBar(SnackBar(content: Text(l.restoreDone)));
+      case RestoreOutcome.none:
+        _snack(l.restoreNone);
+      case RestoreOutcome.unavailable:
+        _snack(l.storeUnavailable);
     }
   }
 

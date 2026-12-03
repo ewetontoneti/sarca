@@ -70,7 +70,20 @@ class SupporterOffer {
   final bool hasTrial;
 }
 
-enum PurchaseOutcome { success, cancelled, pending, failed, unavailable }
+/// Resultado da compra. [alreadyOwned]: a loja diz que esta conta já comprou
+/// (ex.: app reinstalado); o app então restaura em vez de falhar.
+enum PurchaseOutcome {
+  success,
+  cancelled,
+  pending,
+  failed,
+  unavailable,
+  alreadyOwned,
+}
+
+/// Resultado do "Restaurar compra": achou, não achou, ou a loja não
+/// respondeu (sem internet / sem loja) — este nunca vira "não achou".
+enum RestoreOutcome { restored, none, unavailable }
 
 /// Se os extras estão abertos agora: ativo e (vitalício, sem vencimento
 /// conhecido ou ainda antes do vencimento).

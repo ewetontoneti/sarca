@@ -20,6 +20,7 @@ import '../settings/reader_settings.dart';
 import '../spurgeon/spurgeon_screen.dart';
 import '../supporter/supporter_gate.dart';
 import '../supporter/supporter_invite_card.dart';
+import '../supporter/supporter_providers.dart';
 import 'today_providers.dart';
 import 'verse_of_day_card.dart';
 
@@ -129,7 +130,14 @@ class _PlanCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final enrollments = ref.watch(activeEnrollmentsProvider).value;
-    final current = enrollments?.firstOrNull;
+    // Sem Apoiador, um plano grátis em andamento vem antes de um por tema
+    // (que estaria trancado): nada do grátis muda quando a assinatura vence.
+    final current = ref.watch(isSupporterProvider)
+        ? enrollments?.firstOrNull
+        : enrollments
+                  ?.where((e) => topicalPlanIdOf(e.planId) == null)
+                  .firstOrNull ??
+              enrollments?.firstOrNull;
     final topical = current == null ? null : topicalPlanIdOf(current.planId);
     if (current != null && topical != null) {
       return _TopicalPlanCard(planId: topical, enrollmentId: current.id);

@@ -774,7 +774,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get purchaseFailed =>
-      'A compra não foi concluída. Nenhum valor foi cobrado. Tente de novo.';
+      'Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".';
 
   @override
   String get thanksSupporter => 'Obrigado por apoiar o Sarça!';

@@ -25,6 +25,24 @@ void main() {
     await t.tap(find.text('Restaurar compra'));
     await t.pumpAndSettle();
     expect(billing.restoreCalls, 1);
+    expect(
+      find.text('Nenhuma compra encontrada nesta conta Google.'),
+      findsOneWidget,
+    );
+    // Sem resposta da loja, diz isso (e não "nenhuma compra").
+    billing.throwOnRestore = true;
+    ScaffoldMessenger.of(
+      t.element(find.byType(Scaffold).last),
+    ).hideCurrentSnackBar();
+    await t.pumpAndSettle();
+    await t.tap(find.text('Restaurar compra'));
+    await t.pumpAndSettle();
+    expect(
+      find.text(
+        'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.',
+      ),
+      findsOneWidget,
+    );
     await t.tap(find.text('Conhecer o Apoiador'));
     await t.pumpAndSettle();
     expect(find.text('Seja Apoiador'), findsOneWidget);

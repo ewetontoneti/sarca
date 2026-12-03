@@ -1435,7 +1435,7 @@ abstract class AppLocalizations {
   /// No description provided for @purchaseFailed.
   ///
   /// In pt, this message translates to:
-  /// **'A compra não foi concluída. Nenhum valor foi cobrado. Tente de novo.'**
+  /// **'Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".'**
   String get purchaseFailed;
 
   /// No description provided for @thanksSupporter.

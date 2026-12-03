@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/user/user_data_repository.dart';
+import '../../data/prayer/prayer_database.dart';
 import '../../l10n/app_localizations.dart';
 import 'prayer_list_screen.dart';
 
@@ -37,30 +37,51 @@ class _PrayerEditorState extends ConsumerState<PrayerEditorScreen> {
     }
   }
 
-  Future<void> _run(Future<void> Function(UserDataRepository r) work) async {
+  Future<void> _run(Future<void> Function(PrayerRepository r) work) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      await work(await ref.read(userDataRepositoryProvider.future));
+      await work(await ref.read(prayerRepositoryProvider.future));
       if (mounted) _back();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _save() async {
+  /// Título e texto da tela; null (e mostra o aviso) se falta o título.
+  (String, String)? _fields() {
     final title = _title.text.trim();
     if (title.isEmpty) {
       setState(() => _missingTitle = true);
-      return;
+      return null;
     }
-    final body = _body.text.trim();
+    return (title, _body.text.trim());
+  }
+
+  Future<void> _save() async {
+    final f = _fields();
+    if (f == null) return;
+    final (title, body) = f;
     final id = widget.id;
     await _run(
       (r) => id == null
           ? r.addPrayer(title, body)
           : r.updatePrayer(id, title: title, body: body),
     );
+  }
+
+  /// Marca/desmarca "respondido" sem perder o que foi mudado no texto.
+  Future<void> _saveAnd(
+    String id,
+    Future<void> Function(PrayerRepository r) then,
+  ) async {
+    final f = _fields();
+    if (f == null) return;
+    final (title, body) = f;
+    await _run((r) async {
+      await r.updatePrayer(id, title: title, body: body);
+      await then(r);
+    });
   }
 
   Future<void> _answered(String id) async {
@@ -70,7 +91,7 @@ class _PrayerEditorState extends ConsumerState<PrayerEditorScreen> {
       builder: (_) => const _AnswerDialog(),
     );
     if (note == null) return;
-    await _run((r) => r.markAnswered(id, note.isEmpty ? null : note));
+    await _saveAnd(id, (r) => r.markAnswered(id, note.isEmpty ? null : note));
   }
 
   Future<void> _delete(String id) async {
@@ -163,7 +184,10 @@ class _PrayerEditorState extends ConsumerState<PrayerEditorScreen> {
                       ),
                       onPressed: _busy
                           ? null
-                          : () => _run((r) => r.unmarkAnswered(current.id)),
+                          : () => _saveAnd(
+                              current.id,
+                              (r) => r.unmarkAnswered(current.id),
+                            ),
                       child: Text(l.prayerBackToPraying),
                     ),
                   const SizedBox(height: 8),

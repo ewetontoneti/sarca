@@ -132,6 +132,24 @@ void main() {
     expect(find.text('Eclesiastes 3:1-8'), findsOneWidget);
   });
 
+  testWidgets('sem Apoiador, a Hoje mostra o plano grátis, não o por tema', (
+    t,
+  ) async {
+    await open(
+      t,
+      toPlans: false,
+      billing: FakeBilling(),
+      seed: (r) async {
+        await r.startPlan('gospels30', '2026-12-01');
+        await r.startPlan('tema:luto', '2026-12-20');
+      },
+    );
+    final card = find.text('Evangelhos em 30 dias');
+    await scrollTo(t, card);
+    expect(card, findsOneWidget);
+    expect(find.text('Luto', skipOffstage: false), findsNothing);
+  });
+
   testWidgets('assinatura vencida: progresso guardado, oferta ao tocar', (
     t,
   ) async {

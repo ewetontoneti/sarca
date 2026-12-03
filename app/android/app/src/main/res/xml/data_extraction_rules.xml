@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+. A Bíblia vem dentro do app; não ocupa a cota de backup. -->
+<!-- Android 12+. A Bíblia vem dentro do app; não ocupa a cota de backup.
+     O diário de oração nunca vai para a nuvem (LGPD), mas pode passar de um
+     celular para outro direto (device-transfer). -->
 <data-extraction-rules>
   <cloud-backup>
         <exclude domain="file" path="biblia.sqlite" />
         <exclude domain="file" path="biblia.sqlite.tmp" />
         <exclude domain="file" path="biblia.version" />
+        <exclude domain="file" path="oracao.sqlite" />
+        <exclude domain="file" path="oracao.sqlite-journal" />
   </cloud-backup>
   <device-transfer>
         <exclude domain="file" path="biblia.sqlite" />

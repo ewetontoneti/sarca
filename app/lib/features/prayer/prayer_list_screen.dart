@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../data/user/user_data_repository.dart';
+import '../../data/prayer/prayer_database.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notifier_port.dart';
 import '../supporter/supporter_gate.dart';
@@ -14,7 +14,7 @@ import 'prayer_settings.dart';
 final prayersProvider = StreamProvider.autoDispose<List<PrayerRow>>((
   ref,
 ) async* {
-  final repo = await ref.watch(userDataRepositoryProvider.future);
+  final repo = await ref.watch(prayerRepositoryProvider.future);
   yield* repo.watchPrayers();
 });
 
@@ -22,7 +22,7 @@ final prayersProvider = StreamProvider.autoDispose<List<PrayerRow>>((
 /// oferta (ou, se já tem pedidos, mostra a lista só para leitura).
 Future<void> openPrayerJournal(BuildContext context, WidgetRef ref) async {
   if (!ref.read(isSupporterProvider)) {
-    final repo = await ref.read(userDataRepositoryProvider.future);
+    final repo = await ref.read(prayerRepositoryProvider.future);
     final hasAny = (await repo.watchPrayers().first).isNotEmpty;
     if (!context.mounted) return;
     if (!hasAny &&

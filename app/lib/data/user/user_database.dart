@@ -163,28 +163,6 @@ class PlanDayCompletions extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// Pedido do diário de oração (extra do Apoiador). Só no aparelho: nunca
-/// vai para a nuvem (ver [kLocalOnlyTables]).
-@TableIndex(name: 'prayer_requests_created', columns: {#createdAt})
-class PrayerRequests extends Table {
-  TextColumn get id => text()();
-  TextColumn get title => text()();
-  TextColumn get body => text()();
-  IntColumn get answeredAt => integer().nullable()();
-  TextColumn get answerNote => text().nullable()();
-  IntColumn get createdAt => integer()();
-  IntColumn get updatedAt => integer()();
-  IntColumn get deletedAt => integer().nullable()();
-  TextColumn get app => text().withDefault(const Constant('biblia'))();
-
-  @override
-  Set<Column> get primaryKey => {id};
-}
-
-/// Tabelas que ficam só no aparelho: a sincronização do Plano 5 nunca as
-/// envia (o diário de oração é pessoal — LGPD).
-const kLocalOnlyTables = {'prayer_requests'};
-
 @DriftDatabase(
   tables: [
     Highlights,
@@ -196,7 +174,6 @@ const kLocalOnlyTables = {'prayer_requests'};
     DevotionalReads,
     PlanEnrollments,
     PlanDayCompletions,
-    PrayerRequests,
   ],
 )
 class UserDatabase extends _$UserDatabase {
@@ -213,7 +190,7 @@ class UserDatabase extends _$UserDatabase {
       UserDatabase(NativeDatabase.createInBackground(file));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 3;
 
   // Cada mudança de esquema: subir schemaVersion, rodar
   // `dart run drift_dev make-migrations` e escrever o passo abaixo. O teste
@@ -254,11 +231,6 @@ class UserDatabase extends _$UserDatabase {
         await m.create(schema.devotionalReadsDay);
         await m.create(schema.planEnrollmentsPlan);
         await m.create(schema.planDayCompletionsDay);
-      },
-      from3To4: (m, schema) async {
-        // Plano 6: diário de oração (só tabela nova).
-        await m.createTable(schema.prayerRequests);
-        await m.create(schema.prayerRequestsCreated);
       },
     ),
   );

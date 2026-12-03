@@ -409,7 +409,7 @@
   "cancelAnytime": "Cancele quando quiser na Play Store, em Assinaturas.",
   "storeUnavailable": "Não foi possível falar com a loja agora. Verifique a internet e tente de novo.",
   "purchasePending": "Pagamento em processamento. Os extras abrem quando a loja confirmar.",
-  "purchaseFailed": "A compra não foi concluída. Nenhum valor foi cobrado. Tente de novo.",
+  "purchaseFailed": "Não foi possível concluir a compra. Se houve cobrança, toque em \"Restaurar compra\".",
   "thanksSupporter": "Obrigado por apoiar o Sarça!",
   "restoreNone": "Nenhuma compra encontrada nesta conta Google.",
   "restoreDone": "Compra restaurada. Obrigado por apoiar o Sarça!",

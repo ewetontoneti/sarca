@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sarca/features/about/credits_screen.dart';
 import 'package:sarca/data/content/bible_repository.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
+import 'package:sarca/data/prayer/prayer_database.dart';
 import 'package:sarca/data/user/user_database.dart';
 import 'package:sarca/features/listen/read_aloud_controller.dart';
 import 'package:sarca/features/listen/speaker.dart';
@@ -42,6 +43,7 @@ Future<List<Override>> testOverrides({
   Set<String> withoutDevotionals = const {},
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
+  PrayerDatabase? prayerDb,
 }) async {
   final r = repo ?? FakeBibleRepository();
   SharedPreferences.setMockInitialValues(prefs);
@@ -52,6 +54,12 @@ Future<List<Override>> testOverrides({
     userDatabaseProvider.overrideWith((ref) async {
       if (userDb != null) return userDb;
       final db = UserDatabase.forTesting(NativeDatabase.memory());
+      ref.onDispose(db.close);
+      return db;
+    }),
+    prayerDatabaseProvider.overrideWith((ref) async {
+      if (prayerDb != null) return prayerDb;
+      final db = PrayerDatabase.forTesting(NativeDatabase.memory());
       ref.onDispose(db.close);
       return db;
     }),

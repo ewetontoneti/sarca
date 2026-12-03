@@ -130,6 +130,27 @@ void main() {
     );
   });
 
+  testWidgets('restaurar sem resposta da loja não diz "nenhuma compra"', (
+    t,
+  ) async {
+    final billing = FakeBilling()..throwOnRestore = true;
+    await pumpUserApp(t, billing: billing);
+    await openSupporter(t);
+    await scrollTo(t, find.text('Restaurar compra'));
+    await t.tap(find.text('Restaurar compra'));
+    await t.pump();
+    expect(
+      find.text(
+        'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.',
+      ),
+      findsWidgets,
+    );
+    expect(
+      find.text('Nenhuma compra encontrada nesta conta Google.'),
+      findsNothing,
+    );
+  });
+
   testWidgets('compra concluída fecha a tela e agradece', (t) async {
     await pumpUserApp(t, billing: FakeBilling());
     await openSupporter(t);

@@ -39,14 +39,16 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   Future<void> _restore() async {
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
-    await ref.read(supporterProvider.notifier).restore();
+    final out = await ref.read(supporterProvider.notifier).restore();
     if (!mounted) return;
     setState(() => _busy = false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          ref.read(isSupporterProvider) ? l.restoreDone : l.restoreNone,
-        ),
+        content: Text(switch (out) {
+          RestoreOutcome.restored => l.restoreDone,
+          RestoreOutcome.none => l.restoreNone,
+          RestoreOutcome.unavailable => l.storeUnavailable,
+        }),
       ),
     );
   }

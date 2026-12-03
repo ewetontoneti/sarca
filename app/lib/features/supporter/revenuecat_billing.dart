@@ -115,6 +115,9 @@ class RevenueCatBilling implements BillingPort {
       return switch (PurchasesErrorHelper.getErrorCode(e)) {
         PurchasesErrorCode.purchaseCancelledError => PurchaseOutcome.cancelled,
         PurchasesErrorCode.paymentPendingError => PurchaseOutcome.pending,
+        PurchasesErrorCode.productAlreadyPurchasedError ||
+        PurchasesErrorCode.receiptAlreadyInUseError =>
+          PurchaseOutcome.alreadyOwned,
         PurchasesErrorCode.purchaseNotAllowedError ||
         PurchasesErrorCode.storeProblemError ||
         PurchasesErrorCode.networkError ||

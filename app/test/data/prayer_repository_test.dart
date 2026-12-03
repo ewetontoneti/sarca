@@ -1,24 +1,29 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sarca/data/user/user_data_repository.dart';
+import 'package:sarca/data/prayer/prayer_database.dart';
 import 'package:sarca/data/user/user_database.dart';
 
-import '../../helpers/fixed_clock.dart';
+import '../helpers/fixed_clock.dart';
 
 void main() {
-  late UserDatabase db;
-  late UserDataRepository repo;
+  late PrayerDatabase db;
+  late PrayerRepository repo;
   late FixedClock clock;
 
   setUp(() {
-    db = UserDatabase.forTesting(NativeDatabase.memory());
+    db = PrayerDatabase.forTesting(NativeDatabase.memory());
     clock = FixedClock(DateTime.utc(2026, 12, 1, 12));
-    repo = UserDataRepository(db, clock);
+    repo = PrayerRepository(db, clock);
   });
   tearDown(() => db.close());
 
-  test('diário de oração é só do aparelho', () {
-    expect(kLocalOnlyTables, contains('prayer_requests'));
+  test('diário fica fora do banco do usuário (que vai no backup)', () async {
+    final user = UserDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(user.close);
+    expect(
+      user.allTables.map((t) => t.actualTableName),
+      isNot(contains('prayer_requests')),
+    );
     expect(db.prayerRequests.actualTableName, 'prayer_requests');
   });
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/app.dart';
 import 'package:sarca/core/clock.dart';
+import 'package:sarca/data/prayer/prayer_database.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/user/user_database.dart';
 
@@ -24,6 +25,7 @@ Future<UserDatabase> pumpUserApp(
   WidgetTester t, {
   Map<String, Object> prefs = const {},
   Future<void> Function(UserDataRepository repo)? seed,
+  Future<void> Function(PrayerRepository repo)? seedPrayers,
   FixedClock? clock,
   FakeBibleRepository? repo,
   FakeSpeaker? speaker,
@@ -41,6 +43,11 @@ Future<UserDatabase> pumpUserApp(
   addTearDown(() => t.pumpWidget(const SizedBox()));
   clock ??= FixedClock(kTestNow);
   if (seed != null) await seed(UserDataRepository(db, clock));
+  final prayerDb = PrayerDatabase.forTesting(NativeDatabase.memory());
+  addTearDown(prayerDb.close);
+  if (seedPrayers != null) {
+    await seedPrayers(PrayerRepository(prayerDb, clock));
+  }
   await t.pumpWidget(
     ProviderScope(
       overrides: [
@@ -48,6 +55,7 @@ Future<UserDatabase> pumpUserApp(
           repo: repo,
           prefs: prefs,
           userDb: db,
+          prayerDb: prayerDb,
           speaker: speaker,
           notifier: notifier,
           homeWidget: homeWidget,

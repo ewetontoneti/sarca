@@ -11,7 +11,17 @@ abstract class BillingPort {
   /// Preços da loja; vazio quando a loja não responde.
   Future<List<SupporterOffer>> offers();
   Future<PurchaseOutcome> buy(SupporterPlan plan);
+
+  /// Restaura a compra da conta. Lança [StoreUnavailable] (ou outro erro)
+  /// quando a loja não responde.
   Future<Supporter> restore();
+}
+
+/// A loja não respondeu (sem internet, sem Google Play ou sem a chave).
+class StoreUnavailable implements Exception {
+  const StoreUnavailable();
+  @override
+  String toString() => 'StoreUnavailable';
 }
 
 /// Sem loja: nunca trava, só diz que não há o que comprar.
@@ -32,7 +42,7 @@ class NoStoreBilling implements BillingPort {
       PurchaseOutcome.unavailable;
 
   @override
-  Future<Supporter> restore() async => Supporter.none;
+  Future<Supporter> restore() async => throw const StoreUnavailable();
 }
 
 /// Só em modo debug (`--dart-define=SUPPORTER_DEBUG=true`): finge um

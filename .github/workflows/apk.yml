@@ -27,11 +27,26 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Chave pública da RevenueCat (segredo do GitHub). Sem o segredo, vai
+      # vazia e o app mostra "loja indisponível" na tela do Apoiador.
       - name: Montar o APK
-        run: flutter build apk --debug
+        env:
+          REVENUECAT_ANDROID_KEY: ${{ secrets.REVENUECAT_ANDROID_KEY }}
+        run: >-
+          flutter build apk --debug
+          --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY"
       - uses: actions/upload-artifact@v4
         with:
           name: Sarca-teste
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
+      # Segundo APK só para teste: Apoiador ligado sem pagar (o modo
+      # SUPPORTER_DEBUG não existe em versão de loja).
+      - name: Montar o APK com Apoiador de teste
+        run: flutter build apk --debug --dart-define=SUPPORTER_DEBUG=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sarca-teste-apoiador
           path: app/build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
       # Versões exatas usadas no APK (o notebook não roda o pub get).

@@ -38,6 +38,12 @@ class FakeBilling implements BillingPort {
   /// Estado depois de uma compra bem-sucedida (padrão: anual ativo).
   Supporter? afterPurchase;
   bool throwOnStatus = false;
+
+  /// Simula a loja sem responder ao "Restaurar" (sem internet).
+  bool throwOnRestore = false;
+
+  /// O que "Restaurar" encontra (padrão: o estado atual).
+  Supporter? restored;
   int restoreCalls = 0;
   final bought = <SupporterPlan>[];
   final _changes = StreamController<Supporter>.broadcast();
@@ -78,6 +84,7 @@ class FakeBilling implements BillingPort {
   @override
   Future<Supporter> restore() async {
     restoreCalls++;
-    return current;
+    if (throwOnRestore) throw Exception('sem internet');
+    return current = restored ?? current;
   }
 }

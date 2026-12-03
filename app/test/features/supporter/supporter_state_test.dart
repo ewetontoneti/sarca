@@ -97,7 +97,42 @@ void main() {
     expect(await b.buy(SupporterPlan.annual), PurchaseOutcome.unavailable);
     expect(await b.offers(), isEmpty);
     expect((await b.status()).active, isFalse);
-    expect((await b.restore()).active, isFalse);
+    await expectLater(b.restore(), throwsA(isA<StoreUnavailable>()));
+  });
+
+  test('restaurar: resultado diz se achou, se não achou ou se a loja '
+      'não respondeu', () async {
+    final billing = FakeBilling();
+    final (c, _) = await make(billing);
+    final n = c.read(supporterProvider.notifier);
+    expect(await n.restore(), RestoreOutcome.none);
+    billing.throwOnRestore = true;
+    expect(await n.restore(), RestoreOutcome.unavailable);
+    billing
+      ..throwOnRestore = false
+      ..restored = const Supporter(active: true, lifetime: true);
+    expect(await n.restore(), RestoreOutcome.restored);
+  });
+
+  test('"já comprado" na loja: restaura e vale como compra', () async {
+    final billing = FakeBilling(nextOutcome: PurchaseOutcome.alreadyOwned)
+      ..restored = const Supporter(active: true, lifetime: true);
+    final (c, _) = await make(billing);
+    final out = await c
+        .read(supporterProvider.notifier)
+        .buy(SupporterPlan.lifetime);
+    expect(out, PurchaseOutcome.success);
+    expect(billing.restoreCalls, 1);
+    expect(c.read(isSupporterProvider), isTrue);
+  });
+
+  test('"já comprado" mas a loja não confirma: falha', () async {
+    final billing = FakeBilling(nextOutcome: PurchaseOutcome.alreadyOwned);
+    final (c, _) = await make(billing);
+    final out = await c
+        .read(supporterProvider.notifier)
+        .buy(SupporterPlan.lifetime);
+    expect(out, PurchaseOutcome.failed);
   });
 
   test('compra bem-sucedida atualiza o estado', () async {

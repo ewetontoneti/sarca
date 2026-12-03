@@ -68,17 +68,26 @@ class SupporterNotifier extends Notifier<Supporter> {
   Future<PurchaseOutcome> buy(SupporterPlan plan) async {
     final out = await _billing.buy(plan);
     if (out == PurchaseOutcome.success) await refresh();
+    if (out == PurchaseOutcome.alreadyOwned) {
+      // A conta já comprou (ex.: reinstalou): restaura em vez de falhar.
+      return await restore() == RestoreOutcome.restored
+          ? PurchaseOutcome.success
+          : PurchaseOutcome.failed;
+    }
     return out;
   }
 
   /// Restaura a compra feita com a mesma conta Google.
-  Future<Supporter> restore() async {
+  Future<RestoreOutcome> restore() async {
     try {
       _set(await _billing.restore());
     } catch (e) {
       debugPrint('Apoiador (restaurar): $e');
+      return RestoreOutcome.unavailable;
     }
-    return state;
+    return isSupporter(state, ref.read(clockProvider).now())
+        ? RestoreOutcome.restored
+        : RestoreOutcome.none;
   }
 }
 

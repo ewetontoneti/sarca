@@ -9,7 +9,6 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
-import 'generated/schema_v4.dart' as v4;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -343,84 +342,6 @@ void main() {
         expect(await newDb.select(newDb.devotionalReads).get(), isEmpty);
         expect(await newDb.select(newDb.planEnrollments).get(), isEmpty);
         expect(await newDb.select(newDb.planDayCompletions).get(), isEmpty);
-      },
-    );
-  });
-
-  test('v3 → v4 mantém os planos e cria o diário de oração vazio', () async {
-    const app = 'biblia';
-    final hl = [
-      const v3.HighlightsData(
-        id: 'h1',
-        book: 43,
-        chapter: 3,
-        verse: 16,
-        color: 2,
-        createdAt: 1,
-        updatedAt: 5,
-        app: app,
-      ),
-    ];
-    final dev = [
-      const v3.DevotionalReadsData(
-        id: 'd1',
-        dayKey: '2026-12-01',
-        createdAt: 1,
-        updatedAt: 1,
-        app: app,
-      ),
-    ];
-    final enr = [
-      const v3.PlanEnrollmentsData(
-        id: 'e1',
-        planId: 'tema:ansiedade',
-        startDay: '2026-12-01',
-        createdAt: 1,
-        updatedAt: 1,
-        app: app,
-      ),
-    ];
-    final done = [
-      const v3.PlanDayCompletionsData(
-        id: 'p1',
-        enrollmentId: 'e1',
-        day: 1,
-        createdAt: 1,
-        updatedAt: 1,
-        app: app,
-      ),
-    ];
-
-    await verifier.testWithDataIntegrity(
-      oldVersion: 3,
-      newVersion: 4,
-      createOld: v3.DatabaseAtV3.new,
-      createNew: v4.DatabaseAtV4.new,
-      openTestedDatabase: UserDatabase.new,
-      createItems: (batch, oldDb) {
-        batch.insertAll(oldDb.highlights, hl);
-        batch.insertAll(oldDb.devotionalReads, dev);
-        batch.insertAll(oldDb.planEnrollments, enr);
-        batch.insertAll(oldDb.planDayCompletions, done);
-      },
-      validateItems: (newDb) async {
-        expect(
-          (await newDb.select(newDb.highlights).get()).single.toJson(),
-          hl.single.toJson(),
-        );
-        expect(
-          (await newDb.select(newDb.devotionalReads).get()).single.toJson(),
-          dev.single.toJson(),
-        );
-        expect(
-          (await newDb.select(newDb.planEnrollments).get()).single.toJson(),
-          enr.single.toJson(),
-        );
-        expect(
-          (await newDb.select(newDb.planDayCompletions).get()).single.toJson(),
-          done.single.toJson(),
-        );
-        expect(await newDb.select(newDb.prayerRequests).get(), isEmpty);
       },
     );
   });

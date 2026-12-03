@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/core/clock.dart';
 import 'package:sarca/core/router.dart';
+import 'package:sarca/data/prayer/prayer_database.dart';
 import 'package:sarca/features/notifications/daily_sync.dart';
 import 'package:sarca/features/notifications/notifier_port.dart';
 import 'package:sarca/features/prayer/prayer_settings.dart';
@@ -56,7 +57,7 @@ void main() {
   testWidgets('Apoiador: novo pedido, título obrigatório, Deus respondeu', (
     t,
   ) async {
-    final db = await pumpUserApp(t, billing: supporter());
+    await pumpUserApp(t, billing: supporter());
     await openJournal(t);
     expect(find.text('Orando'), findsOneWidget);
     expect(find.text('Respondidos'), findsOneWidget);
@@ -67,6 +68,7 @@ void main() {
     await t.enterText(find.widgetWithText(TextField, 'Pedido'), 'Saúde da mãe');
     await tapAndFlush(t, find.text('Salvar'));
     expect(find.text('Saúde da mãe'), findsOneWidget);
+    final db = await containerOf(t).read(prayerDatabaseProvider.future);
     expect(await db.select(db.prayerRequests).get(), hasLength(1));
 
     await tapAndFlush(t, find.text('Saúde da mãe'));
@@ -84,11 +86,31 @@ void main() {
     expect(find.textContaining('Exame limpo'), findsOneWidget);
   });
 
+  testWidgets('"Deus respondeu" guarda também o texto mudado', (t) async {
+    await pumpUserApp(
+      t,
+      billing: supporter(),
+      seedPrayers: (r) => r.addPrayer('Emprego', ''),
+    );
+    await openJournal(t);
+    await tapAndFlush(t, find.text('Emprego'));
+    await t.enterText(
+      find.widgetWithText(TextField, 'Emprego'),
+      'Emprego novo',
+    );
+    await tapAndFlush(t, find.text('Deus respondeu ✅'));
+    await tapAndFlush(t, find.text('Salvar').last);
+    final db = await containerOf(t).read(prayerDatabaseProvider.future);
+    final row = (await db.select(db.prayerRequests).get()).single;
+    expect(row.title, 'Emprego novo');
+    expect(row.answeredAt, isNotNull);
+  });
+
   testWidgets('assinatura venceu: lista só para ler, nada apagado', (t) async {
-    final db = await pumpUserApp(
+    await pumpUserApp(
       t,
       billing: FakeBilling(),
-      seed: (r) async {
+      seedPrayers: (r) async {
         await r.addPrayer('Emprego', '');
         final id = await r.addPrayer('Viagem', '');
         await r.markAnswered(id, null);
@@ -106,6 +128,7 @@ void main() {
     // Tocar no pedido não abre o editor.
     await tapAndFlush(t, find.text('Emprego'));
     expect(find.text('Deus respondeu ✅'), findsNothing);
+    final db = await containerOf(t).read(prayerDatabaseProvider.future);
     expect(await db.select(db.prayerRequests).get(), hasLength(2));
 
     await tapAndFlush(t, find.text('Voltar a ser Apoiador'));
