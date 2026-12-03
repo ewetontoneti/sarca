@@ -13,8 +13,16 @@ class FakeBilling implements BillingPort {
   }) : offersList = offersList ?? defaultOffers;
 
   static const defaultOffers = [
-    SupporterOffer(plan: SupporterPlan.monthly, price: r'R$ 4,99', hasTrial: true),
-    SupporterOffer(plan: SupporterPlan.annual, price: r'R$ 24,90', hasTrial: true),
+    SupporterOffer(
+      plan: SupporterPlan.monthly,
+      price: r'R$ 4,99',
+      hasTrial: true,
+    ),
+    SupporterOffer(
+      plan: SupporterPlan.annual,
+      price: r'R$ 24,90',
+      hasTrial: true,
+    ),
     SupporterOffer(
       plan: SupporterPlan.lifetime,
       price: r'R$ 49,90',

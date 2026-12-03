@@ -450,5 +450,15 @@
   "subFreeStays": "Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.",
   "supporterChannel": "Assinatura",
   "trialEndingTitle": "Seu teste termina em 2 dias",
-  "trialEndingBody": "Toque para ver ou cancelar sua assinatura."
+  "trialEndingBody": "Toque para ver ou cancelar sua assinatura.",
+  "spurgeonMorning": "Manhã",
+  "spurgeonEvening": "Noite",
+  "spurgeonNotes": "Notas",
+  "spurgeonCardHint": "Leituras clássicas de C. H. Spurgeon (1865)",
+  "shareVerse": "Compartilhar versículo",
+  "studyVerse": "Estudar este versículo",
+  "studyContext": "Contexto",
+  "studySeeAlso": "Veja também",
+  "studyNoRefs": "Nenhuma referência para este versículo.",
+  "seeMore": "Ver mais"
 }

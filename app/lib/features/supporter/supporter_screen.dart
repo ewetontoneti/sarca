@@ -8,9 +8,10 @@ import 'supporter_gate.dart';
 import 'supporter_providers.dart';
 
 /// Ofertas da loja, pedidas ao abrir a tela do Apoiador.
-final supporterOffersProvider = FutureProvider.autoDispose<List<SupporterOffer>>(
-  (ref) => ref.watch(billingProvider).offers(),
-);
+final supporterOffersProvider =
+    FutureProvider.autoDispose<List<SupporterOffer>>(
+      (ref) => ref.watch(billingProvider).offers(),
+    );
 
 /// Tela do Apoiador: os 6 extras (o tocado primeiro), os 3 preços com o
 /// anual destacado, "Assinar", "Restaurar compra" e como cancelar.

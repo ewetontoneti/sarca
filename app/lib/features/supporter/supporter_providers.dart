@@ -29,10 +29,10 @@ class SupporterNotifier extends Notifier<Supporter> {
 
   @override
   Supporter build() {
-    final sub = ref.watch(billingProvider).changes.listen(
-      _set,
-      onError: (Object e) => debugPrint('Apoiador: $e'),
-    );
+    final sub = ref
+        .watch(billingProvider)
+        .changes
+        .listen(_set, onError: (Object e) => debugPrint('Apoiador: $e'));
     ref.onDispose(sub.cancel);
     unawaited(refresh());
     return _readCache();
@@ -88,8 +88,6 @@ final supporterProvider = NotifierProvider<SupporterNotifier, Supporter>(
 
 /// Se os extras estão abertos agora.
 final isSupporterProvider = Provider<bool>(
-  (ref) => isSupporter(
-    ref.watch(supporterProvider),
-    ref.watch(clockProvider).now(),
-  ),
+  (ref) =>
+      isSupporter(ref.watch(supporterProvider), ref.watch(clockProvider).now()),
 );

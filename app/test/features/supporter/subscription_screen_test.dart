@@ -50,8 +50,10 @@ void main() {
     expect(find.text('Apoiador ativo · renova em 12/03/2027'), findsOneWidget);
     await t.tap(find.text('Gerenciar ou cancelar'));
     await t.pumpAndSettle();
-    expect(opened.single.toString(),
-        'https://play.google.com/store/account/subscriptions?package=app.sarca.biblia');
+    expect(
+      opened.single.toString(),
+      'https://play.google.com/store/account/subscriptions?package=app.sarca.biblia',
+    );
   });
 
   testWidgets('cancelado: mostra até quando vale', (t) async {

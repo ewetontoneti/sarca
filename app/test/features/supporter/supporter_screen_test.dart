@@ -13,17 +13,14 @@ ProviderContainer containerOf(WidgetTester t) =>
     ProviderScope.containerOf(t.element(find.byType(Scaffold).first));
 
 Future<void> openSupporter(WidgetTester t, {String? extra}) async {
-  containerOf(
-    t,
-  ).read(routerProvider).push(extra == null ? '/apoiador' : '/apoiador?extra=$extra');
+  containerOf(t)
+      .read(routerProvider)
+      .push(extra == null ? '/apoiador' : '/apoiador?extra=$extra');
   await t.pumpAndSettle();
 }
 
-Future<void> scrollTo(WidgetTester t, Finder f) => t.scrollUntilVisible(
-  f,
-  300,
-  scrollable: find.byType(Scrollable).last,
-);
+Future<void> scrollTo(WidgetTester t, Finder f) =>
+    t.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).last);
 
 void main() {
   testWidgets('mostra os 6 extras, 3 preços e restaurar', (t) async {
@@ -150,9 +147,7 @@ void main() {
     final installed = kTestNow.subtract(const Duration(days: 10));
     final prefs = {'offer.firstSeenAt': installed.millisecondsSinceEpoch};
 
-    testWidgets('aparece depois da 1ª semana e "Agora não" esconde', (
-      t,
-    ) async {
+    testWidgets('aparece depois da 1ª semana e "Agora não" esconde', (t) async {
       await pumpUserApp(t, billing: FakeBilling(), prefs: prefs);
       await scrollTo(t, invite);
       expect(invite, findsOneWidget);
@@ -168,7 +163,10 @@ void main() {
 
     testWidgets('nunca na 1ª semana de uso', (t) async {
       await pumpUserApp(t, billing: FakeBilling());
-      expect(find.text('Conheça o Apoiador', skipOffstage: false), findsNothing);
+      expect(
+        find.text('Conheça o Apoiador', skipOffstage: false),
+        findsNothing,
+      );
     });
 
     testWidgets('nunca para Apoiador', (t) async {
@@ -179,7 +177,10 @@ void main() {
           current: Supporter(active: true, expiresAt: DateTime.utc(2099)),
         ),
       );
-      expect(find.text('Conheça o Apoiador', skipOffstage: false), findsNothing);
+      expect(
+        find.text('Conheça o Apoiador', skipOffstage: false),
+        findsNothing,
+      );
     });
 
     testWidgets('não volta antes de 7 dias', (t) async {
@@ -190,7 +191,10 @@ void main() {
         clock: FixedClock(kTestNow),
         prefs: {...prefs, 'offer.lastShownAt': shown.millisecondsSinceEpoch},
       );
-      expect(find.text('Conheça o Apoiador', skipOffstage: false), findsNothing);
+      expect(
+        find.text('Conheça o Apoiador', skipOffstage: false),
+        findsNothing,
+      );
     });
   });
 }

@@ -843,4 +843,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trialEndingBody => 'Toque para ver ou cancelar sua assinatura.';
+
+  @override
+  String get spurgeonMorning => 'Manhã';
+
+  @override
+  String get spurgeonEvening => 'Noite';
+
+  @override
+  String get spurgeonNotes => 'Notas';
+
+  @override
+  String get spurgeonCardHint => 'Leituras clássicas de C. H. Spurgeon (1865)';
+
+  @override
+  String get shareVerse => 'Compartilhar versículo';
+
+  @override
+  String get studyVerse => 'Estudar este versículo';
+
+  @override
+  String get studyContext => 'Contexto';
+
+  @override
+  String get studySeeAlso => 'Veja também';
+
+  @override
+  String get studyNoRefs => 'Nenhuma referência para este versículo.';
+
+  @override
+  String get seeMore => 'Ver mais';
 }

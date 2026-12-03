@@ -1557,6 +1557,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Toque para ver ou cancelar sua assinatura.'**
   String get trialEndingBody;
+
+  /// No description provided for @spurgeonMorning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manhã'**
+  String get spurgeonMorning;
+
+  /// No description provided for @spurgeonEvening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Noite'**
+  String get spurgeonEvening;
+
+  /// No description provided for @spurgeonNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get spurgeonNotes;
+
+  /// No description provided for @spurgeonCardHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leituras clássicas de C. H. Spurgeon (1865)'**
+  String get spurgeonCardHint;
+
+  /// No description provided for @shareVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar versículo'**
+  String get shareVerse;
+
+  /// No description provided for @studyVerse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estudar este versículo'**
+  String get studyVerse;
+
+  /// No description provided for @studyContext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contexto'**
+  String get studyContext;
+
+  /// No description provided for @studySeeAlso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja também'**
+  String get studySeeAlso;
+
+  /// No description provided for @studyNoRefs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma referência para este versículo.'**
+  String get studyNoRefs;
+
+  /// No description provided for @seeMore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver mais'**
+  String get seeMore;
 }
 
 class _AppLocalizationsDelegate

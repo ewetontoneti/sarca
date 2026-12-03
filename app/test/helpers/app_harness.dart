@@ -65,9 +65,8 @@ Future<List<Override>> testOverrides({
         if (withoutDevotionals.isEmpty || !key.endsWith('devocionais.json')) {
           return text;
         }
-        final all = (jsonDecode(text) as Map)..removeWhere(
-          (k, _) => withoutDevotionals.contains(k),
-        );
+        final all = (jsonDecode(text) as Map)
+          ..removeWhere((k, _) => withoutDevotionals.contains(k));
         return jsonEncode(all);
       }),
     ),
