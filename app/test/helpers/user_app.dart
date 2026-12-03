@@ -13,6 +13,7 @@ import 'fake_auth.dart';
 import 'fake_bible_repository.dart';
 import 'fake_billing.dart';
 import 'fake_cloud.dart';
+import 'fake_review.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
 import 'fake_share_service.dart';
@@ -39,6 +40,7 @@ Future<UserDatabase> pumpUserApp(
   Set<String> withoutDevotionals = const {},
   FakeAuth? auth,
   FakeCloud? cloud,
+  FakeReview? review,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
@@ -69,6 +71,7 @@ Future<UserDatabase> pumpUserApp(
           withoutDevotionals: withoutDevotionals,
           auth: auth,
           cloud: cloud,
+          review: review,
         ),
         clockProvider.overrideWithValue(clock),
       ],

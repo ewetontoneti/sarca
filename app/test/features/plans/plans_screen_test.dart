@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/features/plans/plan_day_screen.dart';
 import 'package:sarca/features/plans/plans_screen.dart';
 
+import '../../helpers/fake_review.dart';
 import '../../helpers/fake_bible_repository.dart';
 import '../../helpers/fixed_clock.dart';
 import '../../helpers/user_app.dart';
@@ -124,9 +125,12 @@ void main() {
     expect(find.text('Concluí o dia 1'), findsOneWidget);
   });
 
-  testWidgets('concluir o último dia mostra "Plano concluído! 🎉"', (t) async {
+  testWidgets('concluir o último dia mostra "Plano concluído! 🎉" e pede a '
+      'avaliação uma vez', (t) async {
+    final review = FakeReview();
     await pumpUserApp(
       t,
+      review: review,
       clock: FixedClock(hoje),
       repo: FakeBibleRepository(versesPerChapter: 40),
       seed: (repo) async {
@@ -186,6 +190,7 @@ void main() {
       findsOneWidget,
       reason: 'avisos vistos: $seen',
     );
+    expect(review.requests, 1);
   });
 
   testWidgets(

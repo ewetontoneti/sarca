@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:sarca/features/about/credits_screen.dart';
+import 'package:sarca/core/clock.dart';
+import 'package:sarca/features/review/review_prompter.dart';
 import 'package:sarca/data/content/bible_repository.dart';
 import 'package:sarca/data/user/user_data_repository.dart';
 import 'package:sarca/data/prayer/prayer_database.dart';
@@ -25,6 +27,7 @@ import 'package:sarca/features/account/account_providers.dart';
 import 'fake_auth.dart';
 import 'fake_billing.dart';
 import 'fake_cloud.dart';
+import 'fake_review.dart';
 import 'fake_bible_repository.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
@@ -50,6 +53,7 @@ Future<List<Override>> testOverrides({
   PrayerDatabase? prayerDb,
   FakeAuth? auth,
   FakeCloud? cloud,
+  FakeReview? review,
 }) async {
   final r = repo ?? FakeBibleRepository();
   SharedPreferences.setMockInitialValues(prefs);
@@ -101,5 +105,14 @@ Future<List<Override>> testOverrides({
     billingProvider.overrideWithValue(billing ?? FakeBilling()),
     authProvider.overrideWithValue(auth ?? FakeAuth()),
     cloudProvider.overrideWithValue(cloud ?? FakeCloud()),
+    // Avaliação da loja falsa e sem espera (nenhum timer pendente no teste).
+    reviewPrompterProvider.overrideWith(
+      (ref) => ReviewPrompter(
+        review ?? FakeReview(),
+        ref.read(sharedPreferencesProvider),
+        ref.read(clockProvider).now,
+        delay: Duration.zero,
+      ),
+    ),
   ];
 }

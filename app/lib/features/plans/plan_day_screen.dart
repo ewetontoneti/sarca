@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import '../progress/progress_providers.dart';
 import '../progress/progress_texts.dart';
 import '../reader/reader_providers.dart';
 import '../settings/reader_settings.dart';
+import '../review/review_prompter.dart';
 import 'plan_providers.dart';
 import 'plan_texts.dart';
 
@@ -55,9 +58,15 @@ class _PlanDayScreenState extends ConsumerState<PlanDayScreen> {
           ),
         );
       }
-      if (await service.isFinished(enrollmentId, widget.plan)) {
+      final finished = await service.isFinished(enrollmentId, widget.plan);
+      if (finished) {
         messenger.showSnackBar(SnackBar(content: Text(l.planFinished)));
       }
+      unawaited(
+        ref
+            .read(reviewPrompterProvider)
+            .after(unlocked: unlocked, planFinished: finished),
+      );
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l.saveError)));
     } finally {

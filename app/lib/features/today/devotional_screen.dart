@@ -18,6 +18,7 @@ import '../progress/progress_texts.dart';
 import '../settings/reader_settings.dart';
 import 'today_providers.dart';
 import '../report/report_error.dart';
+import '../review/review_prompter.dart';
 import 'verse_of_day_card.dart';
 
 /// Devocional de hoje: data, título, versículo-chave, reflexão, aplicação,
@@ -55,6 +56,7 @@ class _DevotionalScreenState extends ConsumerState<DevotionalScreen> {
           ),
         );
       }
+      unawaited(ref.read(reviewPrompterProvider).after(unlocked: unlocked));
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l.saveError)));
     } finally {
