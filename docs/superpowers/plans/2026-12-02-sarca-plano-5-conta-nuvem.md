@@ -20,7 +20,7 @@
 
 ## Global Constraints
 
-- **Formas de entrar (decisão do dono 2026-12-02):** Google e código por e-mail neste plano (Android). **Entrar com a Apple fica para quando o app for ao iPhone**: só faz sentido lá e exige a conta de desenvolvedor da Apple (US$ 99/ano), que hoje não existe. O `AuthPort` já fica pronto para receber um terceiro jeito de entrar.
+- **Formas de entrar (decisão do dono 2026-12-02):** código por e-mail, Google e Apple (atualizado 2026-12-03: o dono já tem conta de desenvolvedor da Apple). O botão da Apple aparece só no iPhone; a parte nativa do iPhone (pasta `ios/`, permissão "Sign in with Apple") vai junto com a montagem do iPhone no Plano 8.
 - **O app funciona inteiro sem conta.** Nada pede login para ler, marcar ou fazer planos. Usuários anônimos **não** são criados no Supabase.
 - **O diário de oração nunca sobe.** A sincronização trabalha com uma **lista fechada** de tipos (`kSyncedKinds`). Uma tabela nova só sobe se for incluída de propósito; o diário (Plano 6) nunca entra nessa lista.
 - **Consentimento explícito (LGPD).** Antes do Google, uma tela diz o que sobe (progresso, destaques, notas, favoritos e planos) e o que não sobe (diário de oração). Os botões são "Concordo e entrar com o Google" e "Concordo e entrar com e-mail", com link para a política de privacidade. A versão do consentimento (`kConsentVersion = 1`) e a data ficam gravadas no aparelho e na nuvem.
@@ -284,7 +284,7 @@ test('SyncScheduler: 5 mudanças em 1 s viram uma sincronização 3 s depois', .
 
 ---
 
-### Task 6: Entrar com código por e-mail
+### Task 6: Entrar com código por e-mail e com a Apple
 
 **Files:**
 - Create: `app/lib/features/account/email_sign_in_screen.dart`, `supabase/templates/codigo-email.html`
@@ -296,6 +296,8 @@ test('SyncScheduler: 5 mudanças em 1 s viram uma sincronização 3 s depois', .
 - Produces:
   - em `AuthPort`: `Future<void> sendEmailCode(String email)` e `Future<CloudUser?> verifyEmailCode(String email, String code)`; código errado ou vencido devolve `null`; sem internet lança `AuthOffline`.
   - `SupabaseGoogleAuth` passa a se chamar `SupabaseAuth`: `signInWithOtp(email: …, shouldCreateUser: true)` e `verifyOTP(type: OtpType.email, email: …, token: …)`.
+  - em `AuthPort`: `Future<CloudUser?> signInWithApple()` — pacote `sign_in_with_apple`; gera um `nonce` aleatório, manda o SHA-256 dele à Apple e o original ao Supabase: `signInWithIdToken(provider: OAuthProvider.apple, idToken: credential.identityToken, nonce: rawNonce)`; cancelar devolve `null`. A Apple só manda o nome na 1ª vez: se vier, gravar com `updateUser(data: {'name': …})`.
+  - Botão "Concordo e entrar com a Apple" **só no iPhone** (`defaultTargetPlatform == TargetPlatform.iOS`), no consentimento, acima do Google (regra 4.8 da App Store: quem oferece Google precisa oferecer Apple).
   - Tela em 2 passos: e-mail → "Enviar código"; depois campo de 6 dígitos (teclado numérico, preenchimento automático `oneTimeCode`) → "Entrar". "Reenviar código" só depois de 60 s. "Usar outro e-mail" volta ao 1º passo.
 
 - [ ] **Step 1: Configuração externa (com o dono)**
@@ -303,8 +305,11 @@ test('SyncScheduler: 5 mudanças em 1 s viram uma sincronização 3 s depois', .
   - Supabase → Authentication → **Email Templates → Magic Link**: modelo em português de `supabase/templates/codigo-email.html`, com o código `{{ .Token }}` em destaque (sem link), assunto "Seu código do Sarça: {{ .Token }}".
   - Supabase → Authentication → Providers → Email: ligado, "Confirm email" ligado, código de 6 dígitos, validade de 10 min.
   - Limite de envio do Supabase com SMTP próprio: 30 e-mails/hora (suficiente no começo; aumentar depois, se precisar).
+  - **Apple (parte do iPhone, fica para a etapa do iPhone no Plano 8):** o projeto ainda não tem a pasta `ios/`. Lá: criar `ios/`, ligar "Sign in with Apple" no App ID do Sarça (conta Apple do dono) e no `Runner.entitlements`, e no Supabase → Providers → Apple colocar o bundle id em "Client IDs". Neste plano fica só o código em Dart, testado com `FakeAuth`.
 - [ ] **Step 2: Testes que falham**
 ```dart
+testWidgets('Android não mostra o botão da Apple; iPhone mostra acima do Google', ...);
+testWidgets('Apple: entrar grava o consentimento e volta para Conta; cancelar não entra', ...);
 testWidgets('consentimento: "Concordo e entrar com e-mail" grava a versão e abre a tela do e-mail', ...);
 testWidgets('e-mail inválido não envia e mostra "Confira o e-mail"', ...);
 testWidgets('código certo entra e volta para Conta já sincronizando', ...);
@@ -314,7 +319,7 @@ testWidgets('sem internet ao enviar: "Sem internet agora", sem tela de erro', ..
 ```
 - [ ] **Step 3:** Push → CI: FALHA. **Step 4:** Implementar. **Step 5:** Push → CI: PASSA; `flutter analyze` limpo.
 - [ ] **Step 6: Conferir de verdade** (depois do APK, na Tarefa 9): o e-mail chega de contato@ e não cai no spam do Gmail. Se cair, ajustar SPF/DKIM do domínio na Hostinger (o painel da Hostinger mostra os registros).
-- [ ] **Step 7:** Commit `feat: entrar com código por e-mail` + push.
+- [ ] **Step 7:** Commit `feat: entrar com código por e-mail e com a Apple` + push.
 
 ---
 
