@@ -558,5 +558,13 @@
   "protectButton": "Proteger",
   "termsOfUse": "Termos de uso",
   "accountConsentNeeded": "Para guardar seu progresso na nuvem, confirme que você concorda.",
-  "accountConsentAgree": "Concordo e guardar na nuvem"
+  "accountConsentAgree": "Concordo e guardar na nuvem",
+  "authFailed": "Não foi possível entrar agora. Tente de novo daqui a pouco.",
+  "@authFailed": {
+    "description": "Erro inesperado ao entrar na conta (não é falta de internet)."
+  },
+  "studyLoadError": "Não foi possível carregar o estudo agora.",
+  "@studyLoadError": {
+    "description": "A folha de estudo do versículo falhou ao carregar."
+  }
 }

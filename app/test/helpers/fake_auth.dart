@@ -14,6 +14,9 @@ class FakeAuth implements AuthPort {
   CloudUser? nextGoogle = (id: 'u1', email: 'ana@gmail.com', name: 'Ana');
   CloudUser? nextApple = (id: 'u2', email: 'ana@icloud.com', name: 'Ana');
   bool offline = false;
+
+  /// Erro inesperado (nem internet, nem desistência) ao entrar.
+  Object? unexpected;
   int signOuts = 0;
   final codesSent = <String>[];
 
@@ -31,6 +34,7 @@ class FakeAuth implements AuthPort {
   @override
   Future<CloudUser?> signInWithGoogle() async {
     if (offline) throw const AuthOffline();
+    if (unexpected != null) throw unexpected!;
     _enter(nextGoogle);
     return signedIn;
   }
@@ -45,6 +49,7 @@ class FakeAuth implements AuthPort {
   @override
   Future<void> sendEmailCode(String email) async {
     if (offline) throw const AuthOffline();
+    if (unexpected != null) throw unexpected!;
     codesSent.add(email);
   }
 

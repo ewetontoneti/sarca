@@ -35,6 +35,13 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(l.authOffline)));
+    } catch (_) {
+      // Erro que não é falta de internet nem desistência: avisa em vez de
+      // deixar a tela parada sem resposta.
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.authFailed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

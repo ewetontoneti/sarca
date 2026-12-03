@@ -101,10 +101,17 @@ class SyncController extends Notifier<SyncStatus> {
   /// Apaga a conta e tudo dela na nuvem. False se não conseguiu (sem
   /// internet); nesse caso nada muda.
   Future<bool> deleteAccount() async {
+    final cloud = ref.read(cloudProvider);
     try {
-      await ref.read(cloudProvider).deleteAccount();
+      await cloud.deleteAccount();
     } on CloudOffline {
-      return false;
+      // A resposta pode ter se perdido depois de a conta ser apagada:
+      // confere no servidor antes de dizer que não deu.
+      try {
+        if (await cloud.accountStillExists()) return false;
+      } on CloudOffline {
+        return false;
+      }
     }
     await signOut();
     return true;

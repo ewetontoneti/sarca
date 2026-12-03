@@ -87,4 +87,8 @@ abstract class CloudPort {
 
   /// Apaga a conta e tudo o que ela tem na nuvem.
   Future<void> deleteAccount();
+
+  /// A conta ainda existe no servidor? Serve para conferir uma exclusão
+  /// cuja resposta se perdeu. Sem internet: [CloudOffline].
+  Future<bool> accountStillExists();
 }

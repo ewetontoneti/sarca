@@ -176,4 +176,18 @@ void main() {
       expect(find.byKey(const ValueKey('email-field')), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'erro inesperado ao mandar o código: aviso e continua no 1º passo',
+    (t) async {
+      final auth = FakeAuth()..unexpected = StateError('falha do servidor');
+      await pumpUserApp(t, auth: auth, cloud: FakeCloud());
+      await sendCode(t, 'ana@gmail.com');
+      expect(
+        find.textContaining('Não foi possível entrar agora'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('email-field')), findsOneWidget);
+    },
+  );
 }

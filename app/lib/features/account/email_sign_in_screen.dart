@@ -45,6 +45,12 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
     );
   }
 
+  void _failed() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).authFailed)),
+    );
+  }
+
   void _startWait() {
     _timer?.cancel();
     _wait = _resendAfter;
@@ -74,6 +80,8 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
       _startWait();
     } on AuthOffline {
       if (mounted) _offline();
+    } catch (_) {
+      if (mounted) _failed();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -99,6 +107,8 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
       if (mounted) context.go('/eu/conta');
     } on AuthOffline {
       if (mounted) _offline();
+    } catch (_) {
+      if (mounted) _failed();
     } finally {
       if (mounted) setState(() => _busy = false);
     }

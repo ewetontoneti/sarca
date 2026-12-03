@@ -49,8 +49,13 @@ class FakeBibleRepository implements BibleRepository {
   final Map<String, List<BibleRef>> crossRefMap = {};
 
   @override
-  Future<List<BibleRef>> crossRefs(int book, int chapter, int verse) async =>
-      crossRefMap['$book $chapter $verse'] ?? const [];
+  Future<List<BibleRef>> crossRefs(int book, int chapter, int verse) async {
+    if (failCrossRefs) throw StateError('banco ilegível');
+    return crossRefMap['$book $chapter $verse'] ?? const [];
+  }
+
+  /// As referências cruzadas falham (banco ilegível).
+  bool failCrossRefs = false;
 
   @override
   Future<List<Translation>> translations() async => translationList;

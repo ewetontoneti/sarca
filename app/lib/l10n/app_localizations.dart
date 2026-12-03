@@ -2037,6 +2037,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Concordo e guardar na nuvem'**
   String get accountConsentAgree;
+
+  /// Erro inesperado ao entrar na conta (não é falta de internet).
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível entrar agora. Tente de novo daqui a pouco.'**
+  String get authFailed;
+
+  /// A folha de estudo do versículo falhou ao carregar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar o estudo agora.'**
+  String get studyLoadError;
 }
 
 class _AppLocalizationsDelegate
