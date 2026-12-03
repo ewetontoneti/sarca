@@ -969,4 +969,79 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get appearanceWidgetHint =>
       'Cores do versículo do dia na tela inicial do celular.';
+
+  @override
+  String get accountTitle => 'Conta';
+
+  @override
+  String get accountSubtitleOut => 'Guarde seu progresso na nuvem';
+
+  @override
+  String get accountWhatGoes =>
+      'Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.';
+
+  @override
+  String get accountPrayerStays =>
+      'Seu diário de oração nunca sai deste aparelho.';
+
+  @override
+  String get accountSignIn => 'Entrar';
+
+  @override
+  String get accountSyncNow => 'Sincronizar agora';
+
+  @override
+  String get accountSyncing => 'Sincronizando…';
+
+  @override
+  String get accountSyncedNow => 'Sincronizado agora';
+
+  @override
+  String accountSyncedAt(String time) {
+    return 'Sincronizado às $time';
+  }
+
+  @override
+  String get accountSyncError => 'Não foi possível sincronizar agora';
+
+  @override
+  String get accountSignOut => 'Sair';
+
+  @override
+  String get accountSignedOut =>
+      'Você saiu. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDelete => 'Excluir conta';
+
+  @override
+  String get accountDeleteBody =>
+      'Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDeleted =>
+      'Conta excluída. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDeleteFailed =>
+      'Não foi possível excluir agora. Tente de novo com internet.';
+
+  @override
+  String get consentTitle => 'Proteja seu progresso';
+
+  @override
+  String get consentOtherAccount =>
+      'Se você entrar com outra conta, o que está neste aparelho também vai para ela.';
+
+  @override
+  String get consentPrivacy => 'Política de privacidade';
+
+  @override
+  String get consentGoogle => 'Concordo e entrar com o Google';
+
+  @override
+  String get consentNotNow => 'Agora não';
+
+  @override
+  String get authOffline => 'Sem internet agora. Tente de novo daqui a pouco.';
 }

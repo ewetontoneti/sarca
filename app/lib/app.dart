@@ -8,6 +8,9 @@ import 'core/clock.dart';
 import 'core/current_day.dart';
 import 'core/router.dart';
 import 'core/theme/sarca_theme.dart';
+import 'data/user/user_data_repository.dart';
+import 'features/account/account_providers.dart';
+import 'features/account/sync_scheduler.dart';
 import 'features/appearance/appearance_settings.dart';
 import 'features/notifications/daily_sync.dart';
 import 'features/notifications/notification_settings.dart';
@@ -31,6 +34,8 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   // Ao voltar do segundo plano: confere se o dia virou, se o fuso mudou
   // (viagem) e se a pessoa liberou ou bloqueou as notificações.
   late final _lifecycle = AppLifecycleListener(
+    // Indo para o segundo plano: sobe o que mudou.
+    onPause: () => _cloudSync.now(),
     onResume: () {
       ref.read(currentDayProvider.notifier).refresh();
       ref.invalidate(notificationPermissionProvider);
@@ -39,6 +44,13 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   );
   StreamSubscription<String>? _taps;
   StreamSubscription<void>? _widgetTaps;
+  StreamSubscription<void>? _dbChanges;
+
+  // Nuvem: ao abrir, ao entrar, ao ir para o segundo plano e 3 s depois da
+  // última mudança no banco. Sem conta, não faz nada.
+  late final _cloudSync = SyncScheduler(
+    () => ref.read(syncProvider.notifier).sync(),
+  );
 
   @override
   void initState() {
@@ -63,6 +75,16 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
         if (a?.value != b.value) sync();
       });
     sync();
+    _cloudSync.now();
+    ref.listenManual(cloudUserProvider, (a, b) {
+      if (a?.value == null && b.value != null) _cloudSync.now();
+    });
+    unawaited(
+      ref.read(userDatabaseProvider.future).then((db) {
+        if (!mounted) return;
+        _dbChanges = db.tableUpdates().listen((_) => _cloudSync.changed());
+      }),
+    );
     // Aviso do fim do teste grátis acompanha a situação do Apoiador.
     void trial(Supporter s) => unawaited(
       syncTrialReminder(
@@ -99,6 +121,8 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   void dispose() {
     _taps?.cancel();
     _widgetTaps?.cancel();
+    _dbChanges?.cancel();
+    _cloudSync.dispose();
     _lifecycle.dispose();
     super.dispose();
   }

@@ -1797,6 +1797,138 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Cores do versículo do dia na tela inicial do celular.'**
   String get appearanceWidgetHint;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get accountTitle;
+
+  /// No description provided for @accountSubtitleOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarde seu progresso na nuvem'**
+  String get accountSubtitleOut;
+
+  /// No description provided for @accountWhatGoes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.'**
+  String get accountWhatGoes;
+
+  /// No description provided for @accountPrayerStays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu diário de oração nunca sai deste aparelho.'**
+  String get accountPrayerStays;
+
+  /// No description provided for @accountSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get accountSignIn;
+
+  /// No description provided for @accountSyncNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar agora'**
+  String get accountSyncNow;
+
+  /// No description provided for @accountSyncing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando…'**
+  String get accountSyncing;
+
+  /// No description provided for @accountSyncedNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado agora'**
+  String get accountSyncedNow;
+
+  /// No description provided for @accountSyncedAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado às {time}'**
+  String accountSyncedAt(String time);
+
+  /// No description provided for @accountSyncError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível sincronizar agora'**
+  String get accountSyncError;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignedOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você saiu. O que está neste aparelho continua aqui.'**
+  String get accountSignedOut;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir conta'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta excluída. O que está neste aparelho continua aqui.'**
+  String get accountDeleted;
+
+  /// No description provided for @accountDeleteFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir agora. Tente de novo com internet.'**
+  String get accountDeleteFailed;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proteja seu progresso'**
+  String get consentTitle;
+
+  /// No description provided for @consentOtherAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se você entrar com outra conta, o que está neste aparelho também vai para ela.'**
+  String get consentOtherAccount;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get consentPrivacy;
+
+  /// No description provided for @consentGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com o Google'**
+  String get consentGoogle;
+
+  /// No description provided for @consentNotNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get consentNotNow;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem internet agora. Tente de novo daqui a pouco.'**
+  String get authOffline;
 }
 
 class _AppLocalizationsDelegate
