@@ -67,6 +67,20 @@ void main() {
     expect(_find(n, 2, 32, 24).text, 'e — veja só! — surgiu esse bezerro!”');
   });
 
+  test('espaço que falta depois da pontuação é posto', () {
+    expect(
+      cleanVerseText('escarneçam de mim.Porém seu escudeiro'),
+      'escarneçam de mim. Porém seu escudeiro',
+    );
+    expect(
+      cleanVerseText('E os levitas foram:Jesua, Binui'),
+      'E os levitas foram: Jesua, Binui',
+    );
+    expect(cleanVerseText('o SENHOR?Nem'), 'o SENHOR? Nem');
+    expect(cleanVerseText('Sobre Moabe.Assim diz'), 'Sobre Moabe. Assim diz');
+    expect(cleanVerseText('Maer-Salal-Has-Baz.'), 'Maer-Salal-Has-Baz.');
+  });
+
   test('nenhum texto com marcação ou espaço sobrando', () {
     for (final f in ['mini_blivre_vpl.txt', 'mini_nbv_vpl.txt']) {
       for (final v in _parse(f)) {

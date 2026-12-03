@@ -60,6 +60,11 @@ String cleanVerseText(String raw) {
       .replaceAll(RegExp(r'\s+'), ' ');
   t = t.replaceAllMapped(RegExp(r' ([.,;:!?”’)\]])'), (m) => m[1]!);
   t = t.replaceAllMapped(RegExp(r'([“‘(\[]) '), (m) => m[1]!);
+  // Espaço que falta entre a pontuação e a palavra seguinte ("mim.Porém").
+  t = t.replaceAllMapped(
+    RegExp(r'([A-Za-zÀ-ÿ\])”’])([.?!;:])([A-ZÀ-Ý“‘(\[])'),
+    (m) => '${m[1]}${m[2]} ${m[3]}',
+  );
   return t.trim();
 }
 

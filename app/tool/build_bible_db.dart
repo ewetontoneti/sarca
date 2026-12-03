@@ -22,14 +22,52 @@ const _blivreFixes = [
   TextCorrection(42, 18, 4, 'ningúem', 'ninguém'),
   TextCorrection(43, 1, 18, 'Ningúem', 'Ninguém'),
   TextCorrection(19, 94, 19, 'mulitdão', 'multidão'),
-  TextCorrection(20, 30, 9, 'SENHOR?Nem', 'SENHOR? Nem'),
-  TextCorrection(60, 1, 25, 'sempre.E', 'sempre. E'),
   TextCorrection(19, 25, 16, 'mim, e mim, e tem', 'mim, e tem'),
   TextCorrection(52, 4, 11, 'trantando', 'tratando'),
   TextCorrection(2, 2, 19, 'beber as as ovelhas', 'beber às ovelhas'),
   TextCorrection(3, 13, 38, 'machas, machas', 'manchas, manchas'),
   TextCorrection(3, 13, 39, 'machas', 'manchas'),
   TextCorrection(3, 14, 37, 'machas', 'manchas'),
+  TextCorrection(22, 1, 7, 'meio- dia', 'meio-dia'),
+  TextCorrection(28, 3, 1, 'assim como SENHOR ama', 'assim como o SENHOR ama'),
+  TextCorrection(26, 36, 37, 'permitirei serei buscado', 'permitirei ser buscado'),
+  TextCorrection(23, 62, 12, 'Desemparada', 'Desamparada'),
+  TextCorrection(18, 34, 10, 'Todo- Poderoso', 'Todo-Poderoso'),
+  TextCorrection(23, 8, 1, 'Salal- Has', 'Salal-Has'),
+  TextCorrection(23, 16, 11, 'Quir- Heres', 'Quir-Heres'),
+  TextCorrection(24, 18, 15, 'fazem- lhes', 'fazem-lhes'),
+  TextCorrection(24, 46, 23, 'enumerá- los', 'enumerá-los'),
+  TextCorrection(26, 22, 28, 'adivinhando- lhes', 'adivinhando-lhes'),
+  TextCorrection(32, 3, 8, 'convertam- se', 'convertam-se'),
+  TextCorrection(41, 9, 19, 'respondendo- lhe', 'respondendo-lhe'),
+  TextCorrection(60, 2, 21, 'deixando- nos', 'deixando-nos'),
+  TextCorrection(7, 20, 42, 'das das cidade', 'das cidades'),
+  TextCorrection(14, 22, 9, 'para para', 'para'),
+  TextCorrection(15, 6, 10, 'ao ao Deus', 'ao Deus'),
+  TextCorrection(18, 13, 11, 'sobre sobre', 'sobre'),
+  TextCorrection(18, 20, 2, 'meus meus', 'meus'),
+  TextCorrection(19, 104, 25, 'há há', 'há'),
+  TextCorrection(20, 23, 25, 'aquela te te gerou', 'aquela que te gerou'),
+  TextCorrection(23, 1, 25, 'minha minha', 'minha'),
+  TextCorrection(23, 43, 9, 'isto isto', 'isto'),
+  TextCorrection(23, 58, 3, 'nos dia', 'no dia'),
+  TextCorrection(23, 58, 4, 'vossa vossa', 'vossa'),
+  TextCorrection(23, 66, 14, 'do do', 'do'),
+  TextCorrection(24, 14, 9, 'de nós nós', 'de nós'),
+  TextCorrection(24, 17, 16, 'ser ser', 'ser'),
+  TextCorrection(26, 17, 18, 'todas todas', 'todas'),
+  TextCorrection(26, 47, 9, 'este este', 'este'),
+  TextCorrection(27, 5, 16, 'puderes puderes', 'puderes'),
+  TextCorrection(27, 8, 27, 'do do rei', 'do rei'),
+  TextCorrection(30, 6, 10, 'da da casa', 'da casa'),
+  TextCorrection(35, 1, 14, 'como como', 'como'),
+  TextCorrection(42, 11, 8, 'seu seu', 'seu'),
+  TextCorrection(43, 9, 20, 'seus Seus', 'seus'),
+  TextCorrection(43, 9, 40, 'dos dos', 'dos'),
+  TextCorrection(44, 14, 16, 'os os gentios', 'os gentios'),
+  TextCorrection(44, 21, 27, 'quase quase', 'quase'),
+  TextCorrection(48, 2, 2, 'eu eu', 'eu'),
+  TextCorrection(61, 1, 14, 'meu meu', 'meu'),
 ];
 
 const _noEndorsement =
@@ -75,6 +113,17 @@ const _sources = [
     'Marcos 5:18: no original o texto do versículo 19 está junto do 18; '
         'exibido como 18-19.',
     'Atos 28:29: vazio no original; não é exibido.',
+    'Espaço que faltava depois da pontuação posto em dezenas de versículos '
+        '(ex.: "mim.Porém" virou "mim. Porém").',
+    'Palavras repetidas por engano removidas em vários versículos (ex.: Jó 13:11 '
+        '"sobre sobre"; Provérbios 23:25 "aquela te te gerou" virou "aquela '
+        'que te gerou"); hífen solto juntado em vários versículos (ex.: '
+        '"Todo- Poderoso", "meio- dia").',
+    'Oseias 3:1: "assim como SENHOR" virou "assim como o SENHOR"; '
+        'Ezequiel 36:37: "permitirei serei buscado" virou "permitirei ser '
+        'buscado"; Isaías 62:12: "Desemparada" virou "Desamparada"; '
+        'Isaías 58:3: "nos dia" virou "no dia"; Juízes 20:42: "das das '
+        'cidade" virou "das cidades".',
   ]),
   _Source(kNbvInfo, 'poronbv', false, [], [_noEndorsement, _typographyNote]),
 ];
