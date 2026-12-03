@@ -415,5 +415,40 @@
   "restoreDone": "Compra restaurada. Obrigado por apoiar o Sarça!",
   "supporterInviteTitle": "Conheça o Apoiador",
   "supporterInviteBody": "Extras novos para quem quer ajudar a manter o Sarça sem propaganda.",
-  "supporterInviteOpen": "Conhecer"
+  "supporterInviteOpen": "Conhecer",
+  "subscriptionTitle": "Assinatura",
+  "supporterBadge": "Apoiador",
+  "supporterOnly": "Extra do Apoiador",
+  "subNone": "Você ainda não é Apoiador",
+  "subRenews": "Apoiador ativo · renova em {date}",
+  "@subRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subEnds": "Apoiador ativo · termina em {date}, sem renovar",
+  "@subEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrial": "Teste grátis · termina em {date}",
+  "@subTrial": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subLifetime": "Apoiador vitalício · obrigado!",
+  "subManage": "Gerenciar ou cancelar",
+  "subKnow": "Conhecer o Apoiador",
+  "subFreeStays": "Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.",
+  "supporterChannel": "Assinatura",
+  "trialEndingTitle": "Seu teste termina em 2 dias",
+  "trialEndingBody": "Toque para ver ou cancelar sua assinatura."
 }

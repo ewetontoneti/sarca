@@ -18,6 +18,7 @@ import '../features/plans/plans_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
 import '../features/supporter/supporter_gate.dart';
+import '../features/supporter/subscription_screen.dart';
 import '../features/supporter/supporter_screen.dart';
 import '../features/today/devotional_screen.dart';
 import '../features/today/today_screen.dart';
@@ -151,6 +152,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'notificacoes',
                     builder: (_, _) => const NotificationSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'assinatura',
+                    builder: (_, _) => const SubscriptionScreen(),
                   ),
                   GoRoute(
                     path: 'progresso',

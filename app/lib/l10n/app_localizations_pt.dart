@@ -794,4 +794,53 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get supporterInviteOpen => 'Conhecer';
+
+  @override
+  String get subscriptionTitle => 'Assinatura';
+
+  @override
+  String get supporterBadge => 'Apoiador';
+
+  @override
+  String get supporterOnly => 'Extra do Apoiador';
+
+  @override
+  String get subNone => 'Você ainda não é Apoiador';
+
+  @override
+  String subRenews(String date) {
+    return 'Apoiador ativo · renova em $date';
+  }
+
+  @override
+  String subEnds(String date) {
+    return 'Apoiador ativo · termina em $date, sem renovar';
+  }
+
+  @override
+  String subTrial(String date) {
+    return 'Teste grátis · termina em $date';
+  }
+
+  @override
+  String get subLifetime => 'Apoiador vitalício · obrigado!';
+
+  @override
+  String get subManage => 'Gerenciar ou cancelar';
+
+  @override
+  String get subKnow => 'Conhecer o Apoiador';
+
+  @override
+  String get subFreeStays =>
+      'Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.';
+
+  @override
+  String get supporterChannel => 'Assinatura';
+
+  @override
+  String get trialEndingTitle => 'Seu teste termina em 2 dias';
+
+  @override
+  String get trialEndingBody => 'Toque para ver ou cancelar sua assinatura.';
 }

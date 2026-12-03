@@ -69,7 +69,7 @@ class SupporterLock extends ConsumerWidget {
     return Icon(
       Icons.lock_outline,
       size: 20,
-      semanticLabel: AppLocalizations.of(context).supporterTitle,
+      semanticLabel: AppLocalizations.of(context).supporterOnly,
     );
   }
 }

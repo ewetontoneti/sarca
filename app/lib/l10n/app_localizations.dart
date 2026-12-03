@@ -1473,6 +1473,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Conhecer'**
   String get supporterInviteOpen;
+
+  /// No description provided for @subscriptionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura'**
+  String get subscriptionTitle;
+
+  /// No description provided for @supporterBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador'**
+  String get supporterBadge;
+
+  /// No description provided for @supporterOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extra do Apoiador'**
+  String get supporterOnly;
+
+  /// No description provided for @subNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não é Apoiador'**
+  String get subNone;
+
+  /// No description provided for @subRenews.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador ativo · renova em {date}'**
+  String subRenews(String date);
+
+  /// No description provided for @subEnds.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador ativo · termina em {date}, sem renovar'**
+  String subEnds(String date);
+
+  /// No description provided for @subTrial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teste grátis · termina em {date}'**
+  String subTrial(String date);
+
+  /// No description provided for @subLifetime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apoiador vitalício · obrigado!'**
+  String get subLifetime;
+
+  /// No description provided for @subManage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar ou cancelar'**
+  String get subManage;
+
+  /// No description provided for @subKnow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer o Apoiador'**
+  String get subKnow;
+
+  /// No description provided for @subFreeStays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo o que é grátis continua grátis, assinando ou não. Se cancelar, nada seu é apagado.'**
+  String get subFreeStays;
+
+  /// No description provided for @supporterChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinatura'**
+  String get supporterChannel;
+
+  /// No description provided for @trialEndingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu teste termina em 2 dias'**
+  String get trialEndingTitle;
+
+  /// No description provided for @trialEndingBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para ver ou cancelar sua assinatura.'**
+  String get trialEndingBody;
 }
 
 class _AppLocalizationsDelegate

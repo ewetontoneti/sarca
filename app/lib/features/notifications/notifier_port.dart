@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 abstract final class NotifChannel {
   static const verse = 'verse';
   static const devotional = 'devotional';
+  static const supporter = 'supporter';
 }
 
 /// As notificações do aparelho. Nos testes entra uma versão falsa.
@@ -68,6 +69,7 @@ class FlutterLocalNotifier implements NotifierPort {
     for (final (id, name) in [
       (NotifChannel.verse, _l.verseChannel),
       (NotifChannel.devotional, _l.devotionalChannel),
+      (NotifChannel.supporter, _l.supporterChannel),
     ]) {
       await _android?.createNotificationChannel(
         AndroidNotificationChannel(

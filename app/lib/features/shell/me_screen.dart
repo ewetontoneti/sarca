@@ -6,6 +6,7 @@ import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/marks_list_screen.dart';
 import '../progress/streak_card.dart';
+import '../supporter/subscription_screen.dart';
 
 /// Aba Eu: progresso, marcas, ajustes e informações.
 class MeScreen extends ConsumerWidget {
@@ -28,6 +29,13 @@ class MeScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: StreakCard(onTap: () => context.go('/eu/progresso')),
           ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: SupporterBadge(),
+            ),
+          ),
           marks(MarkKind.highlight, Icons.format_color_fill, l.highlightsTitle),
           marks(MarkKind.note, Icons.edit_note, l.notesTitle),
           marks(MarkKind.favorite, Icons.star_outline, l.favoritesTitle),
@@ -43,6 +51,12 @@ class MeScreen extends ConsumerWidget {
             title: Text(l.notifications),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/eu/notificacoes'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l.subscriptionTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/eu/assinatura'),
           ),
           ListTile(
             leading: const Icon(Icons.info_outline),
