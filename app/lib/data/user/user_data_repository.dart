@@ -31,6 +31,9 @@ enum MarkKind { highlight, note, favorite }
 
 typedef PlanEnrollmentRow = ({String id, String planId, String startDay});
 
+/// Pedido do diário de oração (linha da tabela prayer_requests).
+typedef PrayerRow = PrayerRequest;
+
 class MarkEntry {
   const MarkEntry({
     required this.ref,
@@ -384,6 +387,70 @@ class UserDataRepository {
             ..where((d) => d.dayKey.equals(dayKey) & d.deletedAt.isNull()))
           .watch()
           .map((rows) => rows.isNotEmpty);
+
+  // ---------- Diário de oração (só no aparelho) ----------
+
+  /// Cria um pedido e devolve o id.
+  Future<String> addPrayer(String title, String body) async {
+    final id = _uuid.v4();
+    final now = _now;
+    await _db
+        .into(_db.prayerRequests)
+        .insert(
+          PrayerRequestsCompanion.insert(
+            id: id,
+            title: title,
+            body: body,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+    return id;
+  }
+
+  Future<void> _writePrayer(String id, PrayerRequestsCompanion c) =>
+      (_db.update(_db.prayerRequests)
+            ..where((p) => p.id.equals(id) & p.deletedAt.isNull()))
+          .write(c.copyWith(updatedAt: Value(_now)));
+
+  /// Muda o título e/ou o texto do pedido.
+  Future<void> updatePrayer(String id, {String? title, String? body}) =>
+      _writePrayer(
+        id,
+        PrayerRequestsCompanion(
+          title: title == null ? const Value.absent() : Value(title),
+          body: body == null ? const Value.absent() : Value(body),
+        ),
+      );
+
+  /// "Deus respondeu": guarda a data e a nota (opcional).
+  Future<void> markAnswered(String id, String? note) => _writePrayer(
+    id,
+    PrayerRequestsCompanion(answeredAt: Value(_now), answerNote: Value(note)),
+  );
+
+  /// Volta o pedido para "Orando".
+  Future<void> unmarkAnswered(String id) => _writePrayer(
+    id,
+    const PrayerRequestsCompanion(
+      answeredAt: Value(null),
+      answerNote: Value(null),
+    ),
+  );
+
+  /// Apaga (exclusão lógica: grava deleted_at).
+  Future<void> deletePrayer(String id) =>
+      _writePrayer(id, PrayerRequestsCompanion(deletedAt: Value(_now)));
+
+  /// Pedidos não apagados, o mais recente primeiro.
+  Stream<List<PrayerRow>> watchPrayers() =>
+      (_db.select(_db.prayerRequests)
+            ..where((p) => p.deletedAt.isNull())
+            ..orderBy([
+              (p) => OrderingTerm.desc(p.createdAt),
+              (p) => OrderingTerm.desc(p.id),
+            ]))
+          .watch();
 
   // ---------- Planos de leitura ----------
 

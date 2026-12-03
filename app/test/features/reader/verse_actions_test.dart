@@ -33,6 +33,9 @@ Future<UserDatabase> openReader(
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
+  // Desmonta a tela antes de fechar o banco: se o teste falhar, o
+  // encerramento não trava esperando consultas abertas.
+  addTearDown(() => t.pumpWidget(const SizedBox()));
   await t.pumpWidget(
     ProviderScope(
       overrides: await testOverrides(repo: repo, prefs: prefs, userDb: db),

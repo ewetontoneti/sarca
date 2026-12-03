@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../prayer/prayer_list_screen.dart';
 import '../progress/marks_list_screen.dart';
 import '../progress/streak_card.dart';
 import '../supporter/subscription_screen.dart';
+import '../supporter/supporter_gate.dart';
 
 /// Aba Eu: progresso, marcas, ajustes e informações.
 class MeScreen extends ConsumerWidget {
@@ -39,6 +41,15 @@ class MeScreen extends ConsumerWidget {
           marks(MarkKind.highlight, Icons.format_color_fill, l.highlightsTitle),
           marks(MarkKind.note, Icons.edit_note, l.notesTitle),
           marks(MarkKind.favorite, Icons.star_outline, l.favoritesTitle),
+          ListTile(
+            leading: const Icon(Icons.volunteer_activism_outlined),
+            title: Text(l.extraPrayerJournal),
+            trailing: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [SupporterLock(), Icon(Icons.chevron_right)],
+            ),
+            onTap: () => openPrayerJournal(context, ref),
+          ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.text_fields),

@@ -463,5 +463,35 @@
   "seeMore": "Ver mais",
   "topicalPlansTitle": "Planos por tema",
   "openInReader": "Abrir no leitor",
-  "planNotFound": "Plano não encontrado."
+  "planNotFound": "Plano não encontrado.",
+  "prayerPraying": "Orando",
+  "prayerAnswered": "Respondidos",
+  "prayerNew": "Novo pedido",
+  "prayerEdit": "Editar pedido",
+  "prayerTitleLabel": "Pedido",
+  "prayerTitleRequired": "Escreva o pedido.",
+  "prayerBodyLabel": "Detalhes (opcional)",
+  "prayerGodAnswered": "Deus respondeu ✅",
+  "prayerAnswerNoteLabel": "Como Deus respondeu? (opcional)",
+  "prayerAnsweredOn": "Respondido em {date}",
+  "@prayerAnsweredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerBackToPraying": "Voltar para Orando",
+  "prayerDelete": "Apagar pedido",
+  "prayerDeleteConfirm": "Apagar este pedido?",
+  "delete": "Apagar",
+  "prayerEmptyPraying": "Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.",
+  "prayerEmptyAnswered": "Quando Deus responder, marque o pedido e ele aparece aqui.",
+  "prayerLocked": "Seus pedidos estão guardados. Volte a ser Apoiador para editar.",
+  "prayerBeSupporterAgain": "Voltar a ser Apoiador",
+  "prayerOnlyHere": "Seus pedidos ficam só neste aparelho.",
+  "prayerReminder": "Lembrete para orar",
+  "prayerReminderTitle": "Hora de orar",
+  "prayerReminderBody": "Seus pedidos estão no diário de oração.",
+  "prayerChannel": "Lembrete de oração"
 }

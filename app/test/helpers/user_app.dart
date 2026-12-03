@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/app.dart';
@@ -35,6 +36,9 @@ Future<UserDatabase> pumpUserApp(
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
+  // Desmonta a tela antes de fechar o banco: se o teste falhar, o
+  // encerramento não trava esperando consultas abertas.
+  addTearDown(() => t.pumpWidget(const SizedBox()));
   clock ??= FixedClock(kTestNow);
   if (seed != null) await seed(UserDataRepository(db, clock));
   await t.pumpWidget(

@@ -11,6 +11,7 @@ import 'core/theme/sarca_theme.dart';
 import 'features/notifications/daily_sync.dart';
 import 'features/notifications/notification_settings.dart';
 import 'features/notifications/notifier_port.dart';
+import 'features/prayer/prayer_settings.dart';
 import 'features/settings/reader_settings.dart';
 import 'features/supporter/supporter.dart';
 import 'features/supporter/supporter_providers.dart';
@@ -52,6 +53,10 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
         (_, _) => sync(),
       )
       ..listenManual(notificationSettingsProvider, (_, _) => sync())
+      ..listenManual(prayerReminderProvider, (_, _) => sync())
+      ..listenManual(isSupporterProvider, (a, b) {
+        if (a != b) sync();
+      })
       ..listenManual(notificationPermissionProvider, (a, b) {
         if (a?.value != b.value) sync();
       });

@@ -52,14 +52,16 @@ void main() {
     await scrollToCard(t);
     await t.tap(card);
     await t.pumpAndSettle();
-    final tabs = t.widget<TabBar>(find.byType(TabBar));
-    expect(tabs.controller!.index, 0);
+    expect(DefaultTabController.of(t.element(find.byType(TabBar))).index, 0);
     expect(find.text('Manhã'), findsOneWidget);
     expect(find.text('Noite'), findsOneWidget);
-    expect(
-      find.textContaining('Reportar erro', skipOffstage: false),
-      findsWidgets,
+    final report = find.textContaining('Reportar erro');
+    await t.dragUntilVisible(
+      report,
+      find.byType(ListView).first,
+      const Offset(0, -300),
     );
+    expect(report, findsWidgets);
   });
 
   testWidgets('às 18h abre na Noite', (t) async {
@@ -71,8 +73,7 @@ void main() {
     await scrollToCard(t);
     await t.tap(card);
     await t.pumpAndSettle();
-    final tabs = t.widget<TabBar>(find.byType(TabBar));
-    expect(tabs.controller!.index, 1);
+    expect(DefaultTabController.of(t.element(find.byType(TabBar))).index, 1);
   });
 
   testWidgets('leitura de 1º de janeiro: versículo, corpo e notas', (t) async {

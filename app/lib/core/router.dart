@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/about/credits_screen.dart';
 import '../features/notifications/notification_settings_screen.dart';
+import '../features/prayer/prayer_editor_screen.dart';
+import '../features/prayer/prayer_list_screen.dart';
 import '../features/progress/marks_list_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/reader/book_picker_screen.dart';
@@ -185,6 +187,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'assinatura',
                     builder: (_, _) => const SubscriptionScreen(),
+                  ),
+                  GoRoute(
+                    path: 'oracao',
+                    builder: (_, _) => const PrayerListScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'novo',
+                        redirect: (_, _) =>
+                            supporterOnly(ref, SupporterExtra.prayerJournal),
+                        builder: (_, _) => const PrayerEditorScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        redirect: (_, _) =>
+                            supporterOnly(ref, SupporterExtra.prayerJournal),
+                        builder: (_, state) =>
+                            PrayerEditorScreen(id: state.pathParameters['id']),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'progresso',

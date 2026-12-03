@@ -882,4 +882,78 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get planNotFound => 'Plano não encontrado.';
+
+  @override
+  String get prayerPraying => 'Orando';
+
+  @override
+  String get prayerAnswered => 'Respondidos';
+
+  @override
+  String get prayerNew => 'Novo pedido';
+
+  @override
+  String get prayerEdit => 'Editar pedido';
+
+  @override
+  String get prayerTitleLabel => 'Pedido';
+
+  @override
+  String get prayerTitleRequired => 'Escreva o pedido.';
+
+  @override
+  String get prayerBodyLabel => 'Detalhes (opcional)';
+
+  @override
+  String get prayerGodAnswered => 'Deus respondeu ✅';
+
+  @override
+  String get prayerAnswerNoteLabel => 'Como Deus respondeu? (opcional)';
+
+  @override
+  String prayerAnsweredOn(String date) {
+    return 'Respondido em $date';
+  }
+
+  @override
+  String get prayerBackToPraying => 'Voltar para Orando';
+
+  @override
+  String get prayerDelete => 'Apagar pedido';
+
+  @override
+  String get prayerDeleteConfirm => 'Apagar este pedido?';
+
+  @override
+  String get delete => 'Apagar';
+
+  @override
+  String get prayerEmptyPraying =>
+      'Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.';
+
+  @override
+  String get prayerEmptyAnswered =>
+      'Quando Deus responder, marque o pedido e ele aparece aqui.';
+
+  @override
+  String get prayerLocked =>
+      'Seus pedidos estão guardados. Volte a ser Apoiador para editar.';
+
+  @override
+  String get prayerBeSupporterAgain => 'Voltar a ser Apoiador';
+
+  @override
+  String get prayerOnlyHere => 'Seus pedidos ficam só neste aparelho.';
+
+  @override
+  String get prayerReminder => 'Lembrete para orar';
+
+  @override
+  String get prayerReminderTitle => 'Hora de orar';
+
+  @override
+  String get prayerReminderBody => 'Seus pedidos estão no diário de oração.';
+
+  @override
+  String get prayerChannel => 'Lembrete de oração';
 }

@@ -10,7 +10,9 @@ import '../../core/clock.dart';
 import '../../core/progress/day_key.dart';
 import '../../data/user/user_data_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../prayer/prayer_settings.dart';
 import '../reader/reader_providers.dart';
+import '../supporter/supporter_providers.dart';
 import '../today/today_providers.dart';
 import '../widget/home_widget_port.dart';
 import 'notification_schedule.dart';
@@ -98,6 +100,23 @@ class DailySync {
     for (var i = 0; i < 30; i++) {
       await port.cancel(kVerseNotifBase + i);
       await port.cancel(kDevotionalNotifBase + i);
+      await port.cancel(kPrayerReminderNotifId + i);
+    }
+
+    // Lembrete de oração (extra do Apoiador). O texto nunca mostra um pedido.
+    final prayer = _ref.read(prayerReminderProvider);
+    if (prayer.enabled && _ref.read(isSupporterProvider)) {
+      final times = nextOccurrences(now, prayer.minutes);
+      for (var i = 0; i < times.length; i++) {
+        await port.schedule(
+          id: kPrayerReminderNotifId + i,
+          at: times[i],
+          channel: NotifChannel.prayer,
+          title: l.prayerReminderTitle,
+          body: l.prayerReminderBody,
+          route: '/eu/oracao',
+        );
+      }
     }
 
     if (settings.verseOn) {

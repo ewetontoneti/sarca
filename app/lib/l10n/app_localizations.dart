@@ -1635,6 +1635,144 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Plano não encontrado.'**
   String get planNotFound;
+
+  /// No description provided for @prayerPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Orando'**
+  String get prayerPraying;
+
+  /// No description provided for @prayerAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Respondidos'**
+  String get prayerAnswered;
+
+  /// No description provided for @prayerNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo pedido'**
+  String get prayerNew;
+
+  /// No description provided for @prayerEdit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar pedido'**
+  String get prayerEdit;
+
+  /// No description provided for @prayerTitleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pedido'**
+  String get prayerTitleLabel;
+
+  /// No description provided for @prayerTitleRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreva o pedido.'**
+  String get prayerTitleRequired;
+
+  /// No description provided for @prayerBodyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes (opcional)'**
+  String get prayerBodyLabel;
+
+  /// No description provided for @prayerGodAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deus respondeu ✅'**
+  String get prayerGodAnswered;
+
+  /// No description provided for @prayerAnswerNoteLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como Deus respondeu? (opcional)'**
+  String get prayerAnswerNoteLabel;
+
+  /// No description provided for @prayerAnsweredOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Respondido em {date}'**
+  String prayerAnsweredOn(String date);
+
+  /// No description provided for @prayerBackToPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar para Orando'**
+  String get prayerBackToPraying;
+
+  /// No description provided for @prayerDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar pedido'**
+  String get prayerDelete;
+
+  /// No description provided for @prayerDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar este pedido?'**
+  String get prayerDeleteConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get delete;
+
+  /// No description provided for @prayerEmptyPraying.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pedido ainda. Toque em \"Novo pedido\" para começar.'**
+  String get prayerEmptyPraying;
+
+  /// No description provided for @prayerEmptyAnswered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quando Deus responder, marque o pedido e ele aparece aqui.'**
+  String get prayerEmptyAnswered;
+
+  /// No description provided for @prayerLocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos estão guardados. Volte a ser Apoiador para editar.'**
+  String get prayerLocked;
+
+  /// No description provided for @prayerBeSupporterAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar a ser Apoiador'**
+  String get prayerBeSupporterAgain;
+
+  /// No description provided for @prayerOnlyHere.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos ficam só neste aparelho.'**
+  String get prayerOnlyHere;
+
+  /// No description provided for @prayerReminder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete para orar'**
+  String get prayerReminder;
+
+  /// No description provided for @prayerReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora de orar'**
+  String get prayerReminderTitle;
+
+  /// No description provided for @prayerReminderBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus pedidos estão no diário de oração.'**
+  String get prayerReminderBody;
+
+  /// No description provided for @prayerChannel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete de oração'**
+  String get prayerChannel;
 }
 
 class _AppLocalizationsDelegate
