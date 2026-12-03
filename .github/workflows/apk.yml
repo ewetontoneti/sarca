@@ -27,6 +27,28 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Chave fixa do Sarça (segredos do GitHub). Sem os segredos, o APK sai
+      # com a chave de teste padrão.
+      - name: Chave do app
+        env:
+          KEYSTORE_B64: ${{ secrets.SARCA_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SARCA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SARCA_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SARCA_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/sarca-upload.jks
+            {
+              echo "storeFile=sarca-upload.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > android/key.properties
+            keytool -list -v -keystore android/sarca-upload.jks \
+              -storepass "$KEYSTORE_PASSWORD" | grep -E 'SHA1:|SHA256:'
+          else
+            echo "Sem a chave do Sarça: usando a chave de teste."
+          fi
       # Chave pública da RevenueCat (segredo do GitHub). Sem o segredo, vai
       # vazia e o app mostra "loja indisponível" na tela do Apoiador.
       - name: Montar o APK
