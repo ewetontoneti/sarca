@@ -1044,4 +1044,47 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get authOffline => 'Sem internet agora. Tente de novo daqui a pouco.';
+
+  @override
+  String get consentApple => 'Concordo e entrar com a Apple';
+
+  @override
+  String get consentEmail => 'Concordo e entrar com e-mail';
+
+  @override
+  String get emailTitle => 'Entrar com e-mail';
+
+  @override
+  String get emailLabel => 'Seu e-mail';
+
+  @override
+  String get emailSend => 'Enviar código';
+
+  @override
+  String get emailInvalid => 'Confira o e-mail';
+
+  @override
+  String emailCodeSent(String email) {
+    return 'Mandamos um código de 6 dígitos para $email. Ele vale por 10 minutos.';
+  }
+
+  @override
+  String get emailSpamHint => 'Não chegou? Olhe também a pasta de spam.';
+
+  @override
+  String get emailCodeLabel => 'Código de 6 dígitos';
+
+  @override
+  String get emailWrongCode => 'Código errado ou vencido';
+
+  @override
+  String get emailResend => 'Reenviar código';
+
+  @override
+  String emailResendIn(int seconds) {
+    return 'Reenviar código em $seconds s';
+  }
+
+  @override
+  String get emailOther => 'Usar outro e-mail';
 }

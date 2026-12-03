@@ -29,6 +29,7 @@ import '../features/supporter/subscription_screen.dart';
 import '../features/supporter/supporter_screen.dart';
 import '../features/account/account_screen.dart';
 import '../features/account/consent_screen.dart';
+import '../features/account/email_sign_in_screen.dart';
 import '../features/today/devotional_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/worship/worship_mode_screen.dart';
@@ -198,6 +199,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                       GoRoute(
                         path: 'consentimento',
                         builder: (_, _) => const ConsentScreen(),
+                      ),
+                      GoRoute(
+                        path: 'email',
+                        builder: (_, _) => const EmailSignInScreen(),
                       ),
                     ],
                   ),

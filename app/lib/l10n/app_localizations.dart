@@ -1929,6 +1929,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sem internet agora. Tente de novo daqui a pouco.'**
   String get authOffline;
+
+  /// No description provided for @consentApple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com a Apple'**
+  String get consentApple;
+
+  /// No description provided for @consentEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com e-mail'**
+  String get consentEmail;
+
+  /// No description provided for @emailTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar com e-mail'**
+  String get emailTitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu e-mail'**
+  String get emailLabel;
+
+  /// No description provided for @emailSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar código'**
+  String get emailSend;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o e-mail'**
+  String get emailInvalid;
+
+  /// No description provided for @emailCodeSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mandamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.'**
+  String emailCodeSent(String email);
+
+  /// No description provided for @emailSpamHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não chegou? Olhe também a pasta de spam.'**
+  String get emailSpamHint;
+
+  /// No description provided for @emailCodeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código de 6 dígitos'**
+  String get emailCodeLabel;
+
+  /// No description provided for @emailWrongCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código errado ou vencido'**
+  String get emailWrongCode;
+
+  /// No description provided for @emailResend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar código'**
+  String get emailResend;
+
+  /// No description provided for @emailResendIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar código em {seconds} s'**
+  String emailResendIn(int seconds);
+
+  /// No description provided for @emailOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar outro e-mail'**
+  String get emailOther;
 }
 
 class _AppLocalizationsDelegate

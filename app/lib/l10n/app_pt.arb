@@ -526,5 +526,32 @@
   "consentPrivacy": "Política de privacidade",
   "consentGoogle": "Concordo e entrar com o Google",
   "consentNotNow": "Agora não",
-  "authOffline": "Sem internet agora. Tente de novo daqui a pouco."
+  "authOffline": "Sem internet agora. Tente de novo daqui a pouco.",
+  "consentApple": "Concordo e entrar com a Apple",
+  "consentEmail": "Concordo e entrar com e-mail",
+  "emailTitle": "Entrar com e-mail",
+  "emailLabel": "Seu e-mail",
+  "emailSend": "Enviar código",
+  "emailInvalid": "Confira o e-mail",
+  "emailCodeSent": "Mandamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.",
+  "@emailCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailSpamHint": "Não chegou? Olhe também a pasta de spam.",
+  "emailCodeLabel": "Código de 6 dígitos",
+  "emailWrongCode": "Código errado ou vencido",
+  "emailResend": "Reenviar código",
+  "emailResendIn": "Reenviar código em {seconds} s",
+  "@emailResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "emailOther": "Usar outro e-mail"
 }

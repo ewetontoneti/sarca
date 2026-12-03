@@ -1,6 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/cloud_config.dart';
@@ -20,6 +25,16 @@ abstract class AuthPort {
 
   /// Devolve null se a pessoa desistir na escolha da conta.
   Future<CloudUser?> signInWithGoogle();
+
+  /// Só no iPhone. Null se a pessoa desistir.
+  Future<CloudUser?> signInWithApple();
+
+  /// Manda o código de 6 dígitos para [email] (cria a conta se não existir).
+  Future<void> sendEmailCode(String email);
+
+  /// Null se o código estiver errado ou vencido.
+  Future<CloudUser?> verifyEmailCode(String email, String code);
+
   Future<void> signOut();
 }
 
@@ -70,6 +85,80 @@ class SupabaseAuth implements AuthPort {
         idToken: idToken,
       );
       return _toCloudUser(res.user);
+    } catch (e) {
+      throw AuthOffline(e);
+    }
+  }
+
+  @override
+  Future<CloudUser?> signInWithApple() async {
+    // A Apple recebe o resumo (SHA-256) do número; o Supabase, o original.
+    final rnd = Random.secure();
+    final rawNonce = base64Url.encode(
+      List<int>.generate(32, (_) => rnd.nextInt(256)),
+    );
+    final AuthorizationCredentialAppleID credential;
+    try {
+      credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        nonce: sha256.convert(utf8.encode(rawNonce)).toString(),
+      );
+    } on SignInWithAppleAuthorizationException catch (e) {
+      if (e.code == AuthorizationErrorCode.canceled) return null;
+      throw AuthOffline(e);
+    }
+    final idToken = credential.identityToken;
+    if (idToken == null) throw const AuthOffline('sem identityToken');
+    try {
+      final res = await _client.auth.signInWithIdToken(
+        provider: OAuthProvider.apple,
+        idToken: idToken,
+        nonce: rawNonce,
+      );
+      // A Apple só manda o nome na primeira vez.
+      final name = [
+        credential.givenName,
+        credential.familyName,
+      ].whereType<String>().join(' ').trim();
+      if (name.isNotEmpty) {
+        try {
+          await _client.auth.updateUser(UserAttributes(data: {'name': name}));
+        } catch (_) {
+          // O nome é só enfeite; entrar já deu certo.
+        }
+      }
+      return _toCloudUser(_client.auth.currentUser ?? res.user);
+    } catch (e) {
+      throw AuthOffline(e);
+    }
+  }
+
+  @override
+  Future<void> sendEmailCode(String email) async {
+    try {
+      await _client.auth.signInWithOtp(email: email, shouldCreateUser: true);
+    } catch (e) {
+      throw AuthOffline(e);
+    }
+  }
+
+  @override
+  Future<CloudUser?> verifyEmailCode(String email, String code) async {
+    try {
+      final res = await _client.auth.verifyOTP(
+        type: OtpType.email,
+        email: email,
+        token: code,
+      );
+      return _toCloudUser(res.user);
+    } on AuthException catch (e) {
+      // 4xx = código errado/vencido; o resto é falha de rede ou do servidor.
+      final status = int.tryParse(e.statusCode ?? '');
+      if (status != null && status >= 400 && status < 500) return null;
+      throw AuthOffline(e);
     } catch (e) {
       throw AuthOffline(e);
     }

@@ -83,6 +83,11 @@ void main() {
     final auth = FakeAuth();
     await pumpUserApp(t, auth: auth, cloud: FakeCloud());
     await go(t, '/eu/conta/consentimento');
+    await t.scrollUntilVisible(
+      find.text('Agora não'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tap(t, find.text('Agora não'));
     expect(auth.current, isNull);
     expect(find.text('Entrar'), findsOneWidget);

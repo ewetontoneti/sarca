@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,11 +20,11 @@ class ConsentScreen extends ConsumerStatefulWidget {
 class _ConsentScreenState extends ConsumerState<ConsentScreen> {
   bool _busy = false;
 
-  Future<void> _google() async {
+  Future<void> _signIn(Future<CloudUser?> Function(AuthPort) how) async {
     setState(() => _busy = true);
     final l = AppLocalizations.of(context);
     try {
-      final user = await ref.read(authProvider).signInWithGoogle();
+      final user = await how(ref.read(authProvider));
       if (!mounted) return;
       if (user != null) {
         await ref.read(syncProvider.notifier).signedIn();
@@ -85,12 +86,33 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
               ),
             ),
             const SizedBox(height: 16),
+            // Regra da App Store: quem oferece Google oferece Apple, e antes.
+            if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+              FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: big),
+                onPressed: _busy
+                    ? null
+                    : () => _signIn((a) => a.signInWithApple()),
+                icon: const Icon(Icons.apple),
+                label: Text(l.consentApple),
+              ),
+              const SizedBox(height: 8),
+            ],
             FilledButton.icon(
               key: const ValueKey('consent-google'),
               style: FilledButton.styleFrom(minimumSize: big),
-              onPressed: _busy ? null : _google,
+              onPressed: _busy
+                  ? null
+                  : () => _signIn((a) => a.signInWithGoogle()),
               icon: const Icon(Icons.account_circle_outlined),
               label: Text(l.consentGoogle),
+            ),
+            const SizedBox(height: 8),
+            FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(minimumSize: big),
+              onPressed: _busy ? null : () => context.go('/eu/conta/email'),
+              icon: const Icon(Icons.mail_outline),
+              label: Text(l.consentEmail),
             ),
             const SizedBox(height: 8),
             OutlinedButton(
