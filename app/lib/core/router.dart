@@ -17,6 +17,8 @@ import '../features/plans/plan_detail_screen.dart';
 import '../features/plans/plans_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/me_screen.dart';
+import '../features/supporter/supporter_gate.dart';
+import '../features/supporter/supporter_screen.dart';
 import '../features/today/devotional_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/worship/worship_mode_screen.dart';
@@ -28,6 +30,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/hoje',
     routes: [
+      GoRoute(
+        path: '/apoiador',
+        builder: (_, state) => SupporterScreen(
+          extra: supporterExtraFromName(state.uri.queryParameters['extra']),
+        ),
+      ),
       GoRoute(
         path: '/culto',
         builder: (_, _) => const WorshipModeScreen(),

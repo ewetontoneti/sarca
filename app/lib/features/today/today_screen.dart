@@ -16,6 +16,7 @@ import '../plans/plan_providers.dart';
 import '../plans/plan_texts.dart';
 import '../progress/streak_card.dart';
 import '../settings/reader_settings.dart';
+import '../supporter/supporter_invite_card.dart';
 import 'today_providers.dart';
 import 'verse_of_day_card.dart';
 
@@ -52,6 +53,7 @@ class TodayScreen extends ConsumerWidget {
           const _ContinueReadingCard(),
           const SizedBox(height: 12),
           const _ListenCard(),
+          const SupporterInviteCard(),
         ],
       ),
     );

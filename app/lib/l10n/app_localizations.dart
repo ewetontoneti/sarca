@@ -1263,6 +1263,216 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ouvir {ref}'**
   String listenTo(String ref);
+
+  /// No description provided for @supporterTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seja Apoiador'**
+  String get supporterTitle;
+
+  /// No description provided for @supporterIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo o que é essencial continua grátis para sempre. Como Apoiador, você ganha extras novos.'**
+  String get supporterIntro;
+
+  /// No description provided for @supporterHelps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ajuda a manter o app sem propaganda.'**
+  String get supporterHelps;
+
+  /// No description provided for @extraSpurgeon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manhã e Noite com Spurgeon'**
+  String get extraSpurgeon;
+
+  /// No description provided for @extraSpurgeonHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'732 leituras clássicas, uma de manhã e outra à noite'**
+  String get extraSpurgeonHint;
+
+  /// No description provided for @extraStudy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estudo do versículo'**
+  String get extraStudy;
+
+  /// No description provided for @extraStudyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Referências cruzadas e notas de contexto'**
+  String get extraStudyHint;
+
+  /// No description provided for @extraTopicalPlans.
+  ///
+  /// In pt, this message translates to:
+  /// **'Planos por tema'**
+  String get extraTopicalPlans;
+
+  /// No description provided for @extraTopicalPlansHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'20 planos: ansiedade, luto, casamento e mais'**
+  String get extraTopicalPlansHint;
+
+  /// No description provided for @extraPrayerJournal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diário de oração'**
+  String get extraPrayerJournal;
+
+  /// No description provided for @extraPrayerJournalHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pedidos, lembrete para orar e \"Deus respondeu ✅\"'**
+  String get extraPrayerJournalHint;
+
+  /// No description provided for @extraPremiumImages.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagens e widget premium'**
+  String get extraPremiumImages;
+
+  /// No description provided for @extraPremiumImagesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'34 modelos de imagem a mais e temas para o widget'**
+  String get extraPremiumImagesHint;
+
+  /// No description provided for @extraThemes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cores do app e selo'**
+  String get extraThemes;
+
+  /// No description provided for @extraThemesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Temas de cor e o selo de Apoiador'**
+  String get extraThemesHint;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mensal'**
+  String get planMonthly;
+
+  /// No description provided for @planAnnual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anual'**
+  String get planAnnual;
+
+  /// No description provided for @planLifetime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vitalício'**
+  String get planLifetime;
+
+  /// No description provided for @planMonthlyPer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} por mês'**
+  String planMonthlyPer(String price);
+
+  /// No description provided for @planAnnualPer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} por ano'**
+  String planAnnualPer(String price);
+
+  /// No description provided for @planLifetimePer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} uma vez só'**
+  String planLifetimePer(String price);
+
+  /// No description provided for @bestPrice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor preço'**
+  String get bestPrice;
+
+  /// No description provided for @freeTrial7.
+  ///
+  /// In pt, this message translates to:
+  /// **'7 dias grátis'**
+  String get freeTrial7;
+
+  /// No description provided for @subscribe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assinar'**
+  String get subscribe;
+
+  /// No description provided for @restorePurchase.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar compra'**
+  String get restorePurchase;
+
+  /// No description provided for @cancelAnytime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancele quando quiser na Play Store, em Assinaturas.'**
+  String get cancelAnytime;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.'**
+  String get storeUnavailable;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento em processamento. Os extras abrem quando a loja confirmar.'**
+  String get purchasePending;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'A compra não foi concluída. Nenhum valor foi cobrado. Tente de novo.'**
+  String get purchaseFailed;
+
+  /// No description provided for @thanksSupporter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Obrigado por apoiar o Sarça!'**
+  String get thanksSupporter;
+
+  /// No description provided for @restoreNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma compra encontrada nesta conta Google.'**
+  String get restoreNone;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra restaurada. Obrigado por apoiar o Sarça!'**
+  String get restoreDone;
+
+  /// No description provided for @supporterInviteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conheça o Apoiador'**
+  String get supporterInviteTitle;
+
+  /// No description provided for @supporterInviteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extras novos para quem quer ajudar a manter o Sarça sem propaganda.'**
+  String get supporterInviteBody;
+
+  /// No description provided for @supporterInviteOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conhecer'**
+  String get supporterInviteOpen;
 }
 
 class _AppLocalizationsDelegate

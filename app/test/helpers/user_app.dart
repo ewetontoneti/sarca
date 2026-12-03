@@ -8,6 +8,7 @@ import 'package:sarca/data/user/user_database.dart';
 
 import 'app_harness.dart';
 import 'fake_bible_repository.dart';
+import 'fake_billing.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
 import 'fake_share_service.dart';
@@ -29,6 +30,7 @@ Future<UserDatabase> pumpUserApp(
   FakeHomeWidget? homeWidget,
   FakeShareService? share,
   Future<bool> Function(Uri)? launcher,
+  FakeBilling? billing,
   Set<String> withoutDevotionals = const {},
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
@@ -47,6 +49,7 @@ Future<UserDatabase> pumpUserApp(
           homeWidget: homeWidget,
           share: share,
           launcher: launcher,
+          billing: billing,
           withoutDevotionals: withoutDevotionals,
         ),
         clockProvider.overrideWithValue(clock),

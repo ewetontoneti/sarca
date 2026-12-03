@@ -673,4 +673,125 @@ class AppLocalizationsPt extends AppLocalizations {
   String listenTo(String ref) {
     return 'Ouvir $ref';
   }
+
+  @override
+  String get supporterTitle => 'Seja Apoiador';
+
+  @override
+  String get supporterIntro =>
+      'Tudo o que é essencial continua grátis para sempre. Como Apoiador, você ganha extras novos.';
+
+  @override
+  String get supporterHelps => 'Você ajuda a manter o app sem propaganda.';
+
+  @override
+  String get extraSpurgeon => 'Manhã e Noite com Spurgeon';
+
+  @override
+  String get extraSpurgeonHint =>
+      '732 leituras clássicas, uma de manhã e outra à noite';
+
+  @override
+  String get extraStudy => 'Estudo do versículo';
+
+  @override
+  String get extraStudyHint => 'Referências cruzadas e notas de contexto';
+
+  @override
+  String get extraTopicalPlans => 'Planos por tema';
+
+  @override
+  String get extraTopicalPlansHint =>
+      '20 planos: ansiedade, luto, casamento e mais';
+
+  @override
+  String get extraPrayerJournal => 'Diário de oração';
+
+  @override
+  String get extraPrayerJournalHint =>
+      'Pedidos, lembrete para orar e \"Deus respondeu ✅\"';
+
+  @override
+  String get extraPremiumImages => 'Imagens e widget premium';
+
+  @override
+  String get extraPremiumImagesHint =>
+      '34 modelos de imagem a mais e temas para o widget';
+
+  @override
+  String get extraThemes => 'Cores do app e selo';
+
+  @override
+  String get extraThemesHint => 'Temas de cor e o selo de Apoiador';
+
+  @override
+  String get planMonthly => 'Mensal';
+
+  @override
+  String get planAnnual => 'Anual';
+
+  @override
+  String get planLifetime => 'Vitalício';
+
+  @override
+  String planMonthlyPer(String price) {
+    return '$price por mês';
+  }
+
+  @override
+  String planAnnualPer(String price) {
+    return '$price por ano';
+  }
+
+  @override
+  String planLifetimePer(String price) {
+    return '$price uma vez só';
+  }
+
+  @override
+  String get bestPrice => 'Melhor preço';
+
+  @override
+  String get freeTrial7 => '7 dias grátis';
+
+  @override
+  String get subscribe => 'Assinar';
+
+  @override
+  String get restorePurchase => 'Restaurar compra';
+
+  @override
+  String get cancelAnytime =>
+      'Cancele quando quiser na Play Store, em Assinaturas.';
+
+  @override
+  String get storeUnavailable =>
+      'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.';
+
+  @override
+  String get purchasePending =>
+      'Pagamento em processamento. Os extras abrem quando a loja confirmar.';
+
+  @override
+  String get purchaseFailed =>
+      'A compra não foi concluída. Nenhum valor foi cobrado. Tente de novo.';
+
+  @override
+  String get thanksSupporter => 'Obrigado por apoiar o Sarça!';
+
+  @override
+  String get restoreNone => 'Nenhuma compra encontrada nesta conta Google.';
+
+  @override
+  String get restoreDone => 'Compra restaurada. Obrigado por apoiar o Sarça!';
+
+  @override
+  String get supporterInviteTitle => 'Conheça o Apoiador';
+
+  @override
+  String get supporterInviteBody =>
+      'Extras novos para quem quer ajudar a manter o Sarça sem propaganda.';
+
+  @override
+  String get supporterInviteOpen => 'Conhecer';
 }
