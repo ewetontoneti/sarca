@@ -24,7 +24,10 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(MeScreen), findsOneWidget);
     expect(find.text('Leitura'), findsOneWidget);
-    expect(find.text('Créditos e licenças'), findsOneWidget);
+    expect(
+      find.text('Créditos e licenças', skipOffstage: false),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Eu → Leitura abre os ajustes de leitura', (t) async {
