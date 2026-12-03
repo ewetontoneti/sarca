@@ -95,7 +95,9 @@ void main() {
     expect(find.textContaining('Salmos 94:16 blivre'), findsOneWidget);
     expect(find.textContaining('Salmos 94:22 blivre'), findsOneWidget);
     expect(find.textContaining('Salmos 94:23 blivre'), findsNothing);
+    await scrollTo(t, find.text('Salmos 131'));
     expect(find.text('Salmos 131'), findsOneWidget);
+    await scrollTo(t, find.textContaining('Deus não se assusta'));
     expect(find.textContaining('Deus não se assusta'), findsOneWidget);
     await scrollTo(t, find.text('Concluí o dia 1'));
     await tapAndFlush(t, find.text('Concluí o dia 1'));

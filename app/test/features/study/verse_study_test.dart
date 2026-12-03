@@ -51,6 +51,10 @@ Future<FakeBibleRepository> openVerse(
   return repo;
 }
 
+/// Rola a folha de estudo até [f] aparecer.
+Future<void> scrollSheet(WidgetTester t, Finder f) =>
+    t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).last);
+
 Future<void> tapStudy(WidgetTester t) async {
   final f = find.text('Estudar este versículo');
   await t.ensureVisible(f);
@@ -90,9 +94,12 @@ void main() {
     );
     await tapStudy(t);
     expect(find.text('Contexto'), findsOneWidget);
+    await scrollSheet(t, find.text('Veja também'));
     expect(find.text('Veja também'), findsOneWidget);
+    await scrollSheet(t, find.textContaining('Romanos 5:8 blivre'));
     expect(find.text('Romanos 5:8'), findsOneWidget);
     expect(find.textContaining('Romanos 5:8 blivre'), findsOneWidget);
+    await scrollSheet(t, find.text('1 João 4:9-10'));
     expect(find.text('1 João 4:9-10'), findsOneWidget);
   });
 
@@ -138,6 +145,7 @@ void main() {
       },
     );
     await tapStudy(t);
+    await scrollSheet(t, find.text('Romanos 5:8'));
     await t.tap(find.text('Romanos 5:8'));
     await t.pumpAndSettle();
     final c = ProviderScope.containerOf(t.element(find.byType(Scaffold).first));
