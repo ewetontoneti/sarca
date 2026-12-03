@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/cloud_config.dart';
 import '../../data/content/bible_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../reader/reader_providers.dart';
+import '../report/report_error.dart';
 
 /// Lê um arquivo de texto do app (substituível nos testes).
 final assetTextLoaderProvider = Provider<Future<String> Function(String key)>(
@@ -78,6 +80,20 @@ class CreditsScreen extends ConsumerWidget {
                 showLicensePage(context: context, applicationName: l.appTitle),
             child: Text(l.packageLicenses),
           ),
+          const SizedBox(height: 8),
+          for (final (label, page) in [
+            (l.consentPrivacy, 'privacidade.html'),
+            (l.termsOfUse, 'termos.html'),
+          ])
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () =>
+                    ref.read(urlLauncherProvider)(Uri.parse('$kSiteUrl/$page')),
+                child: Text(label),
+              ),
+            ),
         ],
       ),
     );

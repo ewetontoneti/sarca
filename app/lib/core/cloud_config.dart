@@ -10,6 +10,6 @@ const kSupabasePublishableKey =
 const kGoogleWebClientId =
     '231624667848-7r01l67cnvtidalh5970f999atfufdm0.apps.googleusercontent.com';
 
-/// Site do Sarça (privacidade, termos, excluir conta). Endereço definitivo
-/// na Tarefa 8 do Plano 5.
-const kSiteUrl = 'https://sarca.invalid';
+/// Site do Sarça (privacidade, termos, excluir conta), no Easypanel do dono
+/// (pasta site/ do repositório).
+const kSiteUrl = 'https://sarca-site.gqkqsd.easypanel.host';

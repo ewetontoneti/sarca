@@ -555,5 +555,6 @@
   },
   "emailOther": "Usar outro e-mail",
   "protectBody": "Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.",
-  "protectButton": "Proteger"
+  "protectButton": "Proteger",
+  "termsOfUse": "Termos de uso"
 }

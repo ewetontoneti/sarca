@@ -97,7 +97,10 @@ void main() {
       cloud: FakeCloud(),
     );
     final card = find.byType(ProtectProgressCard);
-    await reveal(t, find.descendant(of: card, matching: find.text('Agora não')));
+    await reveal(
+      t,
+      find.descendant(of: card, matching: find.text('Agora não')),
+    );
     await t.tap(find.descendant(of: card, matching: find.text('Agora não')));
     await t.pumpAndSettle();
     expect(find.text('Proteger'), findsNothing);

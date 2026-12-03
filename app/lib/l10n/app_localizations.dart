@@ -2019,6 +2019,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Proteger'**
   String get protectButton;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de uso'**
+  String get termsOfUse;
 }
 
 class _AppLocalizationsDelegate

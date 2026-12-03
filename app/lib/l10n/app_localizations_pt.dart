@@ -1094,4 +1094,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get protectButton => 'Proteger';
+
+  @override
+  String get termsOfUse => 'Termos de uso';
 }
