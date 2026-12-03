@@ -71,7 +71,10 @@ void main() {
           expect(size, greaterThanOrEqualTo(34), reason: '$tr ${t.id}');
           // Cabe de verdade nesse tamanho (não foi cortado).
           final painter = TextPainter(
-            text: TextSpan(text: text, style: verseImageStyle(t.fontFamily, size)),
+            text: TextSpan(
+              text: text,
+              style: verseImageStyle(t.fontFamily, size),
+            ),
             textDirection: TextDirection.ltr,
           )..layout(maxWidth: kVerseTextBox.width);
           expect(

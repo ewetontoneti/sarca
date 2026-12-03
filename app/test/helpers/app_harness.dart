@@ -20,7 +20,11 @@ import 'package:sarca/features/supporter/supporter_providers.dart';
 import 'package:sarca/features/widget/home_widget_port.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:sarca/features/account/account_providers.dart';
+
+import 'fake_auth.dart';
 import 'fake_billing.dart';
+import 'fake_cloud.dart';
 import 'fake_bible_repository.dart';
 import 'fake_home_widget.dart';
 import 'fake_notifier.dart';
@@ -44,6 +48,8 @@ Future<List<Override>> testOverrides({
   Map<String, Object> prefs = const {},
   UserDatabase? userDb,
   PrayerDatabase? prayerDb,
+  FakeAuth? auth,
+  FakeCloud? cloud,
 }) async {
   final r = repo ?? FakeBibleRepository();
   SharedPreferences.setMockInitialValues(prefs);
@@ -93,5 +99,7 @@ Future<List<Override>> testOverrides({
     appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
     // Loja falsa (padrão: ainda não é Apoiador).
     billingProvider.overrideWithValue(billing ?? FakeBilling()),
+    authProvider.overrideWithValue(auth ?? FakeAuth()),
+    cloudProvider.overrideWithValue(cloud ?? FakeCloud()),
   ];
 }

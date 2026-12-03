@@ -102,31 +102,36 @@ void main() {
     expect(notifier.inChannel(NotifChannel.devotional), hasLength(30));
   });
 
-  test('voltou de viagem com outro fuso: reagenda às 7h do fuso novo', () async {
-    var zone = 'America/Sao_Paulo';
-    notifier = FakeNotifier();
-    final c = ProviderContainer(
-      overrides: [
-        ...await testOverrides(
-          notifier: notifier,
-          timezone: () async => zone,
-          repo: FakeBibleRepository(versesPerChapter: 20),
-        ),
-        clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 25, 9))),
-      ],
-    );
-    addTearDown(c.dispose);
-    // Mesmo fuso: nada a refazer.
-    await c.read(dailySyncProvider).checkTimezone();
-    expect(notifier.scheduled, isEmpty);
+  test(
+    'voltou de viagem com outro fuso: reagenda às 7h do fuso novo',
+    () async {
+      var zone = 'America/Sao_Paulo';
+      notifier = FakeNotifier();
+      final c = ProviderContainer(
+        overrides: [
+          ...await testOverrides(
+            notifier: notifier,
+            timezone: () async => zone,
+            repo: FakeBibleRepository(versesPerChapter: 20),
+          ),
+          clockProvider.overrideWithValue(
+            FixedClock(DateTime(2026, 12, 25, 9)),
+          ),
+        ],
+      );
+      addTearDown(c.dispose);
+      // Mesmo fuso: nada a refazer.
+      await c.read(dailySyncProvider).checkTimezone();
+      expect(notifier.scheduled, isEmpty);
 
-    zone = 'Europe/Lisbon';
-    await c.read(dailySyncProvider).checkTimezone();
-    expect(tz.local.name, 'Europe/Lisbon');
-    final first = notifier.inChannel(NotifChannel.verse).first;
-    expect(first.at.location.name, 'Europe/Lisbon');
-    expect((first.at.day, first.at.hour, first.at.minute), (26, 7, 0));
-  });
+      zone = 'Europe/Lisbon';
+      await c.read(dailySyncProvider).checkTimezone();
+      expect(tz.local.name, 'Europe/Lisbon');
+      final first = notifier.inChannel(NotifChannel.verse).first;
+      expect(first.at.location.name, 'Europe/Lisbon');
+      expect((first.at.day, first.at.hour, first.at.minute), (26, 7, 0));
+    },
+  );
 
   test(
     'DailySync reagenda ao trocar a tradução (texto passa a ser da NBV)',

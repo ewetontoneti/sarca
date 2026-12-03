@@ -497,5 +497,66 @@
   "appearanceTitle": "Aparência",
   "appearanceAppColors": "Cores do app",
   "appearanceWidget": "Widget da tela inicial",
-  "appearanceWidgetHint": "Cores do versículo do dia na tela inicial do celular."
+  "appearanceWidgetHint": "Cores do versículo do dia na tela inicial do celular.",
+  "accountTitle": "Conta",
+  "accountSubtitleOut": "Guarde seu progresso na nuvem",
+  "accountWhatGoes": "Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.",
+  "accountPrayerStays": "Seu diário de oração nunca sai deste aparelho.",
+  "accountSignIn": "Entrar",
+  "accountSyncNow": "Sincronizar agora",
+  "accountSyncing": "Sincronizando…",
+  "accountSyncedNow": "Sincronizado agora",
+  "accountSyncedAt": "Sincronizado às {time}",
+  "@accountSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSyncError": "Não foi possível sincronizar agora",
+  "accountSignOut": "Sair",
+  "accountSignedOut": "Você saiu. O que está neste aparelho continua aqui.",
+  "accountDelete": "Excluir conta",
+  "accountDeleteBody": "Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.",
+  "accountDeleted": "Conta excluída. O que está neste aparelho continua aqui.",
+  "accountDeleteFailed": "Não foi possível excluir agora. Tente de novo com internet.",
+  "consentTitle": "Proteja seu progresso",
+  "consentOtherAccount": "Se você entrar com outra conta, o que está neste aparelho também vai para ela.",
+  "consentPrivacy": "Política de privacidade",
+  "consentGoogle": "Concordo e entrar com o Google",
+  "consentNotNow": "Agora não",
+  "authOffline": "Sem internet agora. Tente de novo daqui a pouco.",
+  "consentApple": "Concordo e entrar com a Apple",
+  "consentEmail": "Concordo e entrar com e-mail",
+  "emailTitle": "Entrar com e-mail",
+  "emailLabel": "Seu e-mail",
+  "emailSend": "Enviar código",
+  "emailInvalid": "Confira o e-mail",
+  "emailCodeSent": "Mandamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.",
+  "@emailCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailSpamHint": "Não chegou? Olhe também a pasta de spam.",
+  "emailCodeLabel": "Código de 6 dígitos",
+  "emailWrongCode": "Código errado ou vencido",
+  "emailResend": "Reenviar código",
+  "emailResendIn": "Reenviar código em {seconds} s",
+  "@emailResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "emailOther": "Usar outro e-mail",
+  "protectBody": "Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.",
+  "protectButton": "Proteger",
+  "termsOfUse": "Termos de uso",
+  "accountConsentNeeded": "Para guardar seu progresso na nuvem, confirme que você concorda.",
+  "accountConsentAgree": "Concordo e guardar na nuvem"
 }

@@ -1797,6 +1797,246 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Cores do versículo do dia na tela inicial do celular.'**
   String get appearanceWidgetHint;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get accountTitle;
+
+  /// No description provided for @accountSubtitleOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarde seu progresso na nuvem'**
+  String get accountSubtitleOut;
+
+  /// No description provided for @accountWhatGoes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.'**
+  String get accountWhatGoes;
+
+  /// No description provided for @accountPrayerStays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu diário de oração nunca sai deste aparelho.'**
+  String get accountPrayerStays;
+
+  /// No description provided for @accountSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get accountSignIn;
+
+  /// No description provided for @accountSyncNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar agora'**
+  String get accountSyncNow;
+
+  /// No description provided for @accountSyncing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando…'**
+  String get accountSyncing;
+
+  /// No description provided for @accountSyncedNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado agora'**
+  String get accountSyncedNow;
+
+  /// No description provided for @accountSyncedAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado às {time}'**
+  String accountSyncedAt(String time);
+
+  /// No description provided for @accountSyncError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível sincronizar agora'**
+  String get accountSyncError;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignedOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você saiu. O que está neste aparelho continua aqui.'**
+  String get accountSignedOut;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir conta'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta excluída. O que está neste aparelho continua aqui.'**
+  String get accountDeleted;
+
+  /// No description provided for @accountDeleteFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir agora. Tente de novo com internet.'**
+  String get accountDeleteFailed;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proteja seu progresso'**
+  String get consentTitle;
+
+  /// No description provided for @consentOtherAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se você entrar com outra conta, o que está neste aparelho também vai para ela.'**
+  String get consentOtherAccount;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get consentPrivacy;
+
+  /// No description provided for @consentGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com o Google'**
+  String get consentGoogle;
+
+  /// No description provided for @consentNotNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get consentNotNow;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem internet agora. Tente de novo daqui a pouco.'**
+  String get authOffline;
+
+  /// No description provided for @consentApple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com a Apple'**
+  String get consentApple;
+
+  /// No description provided for @consentEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e entrar com e-mail'**
+  String get consentEmail;
+
+  /// No description provided for @emailTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar com e-mail'**
+  String get emailTitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu e-mail'**
+  String get emailLabel;
+
+  /// No description provided for @emailSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar código'**
+  String get emailSend;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o e-mail'**
+  String get emailInvalid;
+
+  /// No description provided for @emailCodeSent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mandamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.'**
+  String emailCodeSent(String email);
+
+  /// No description provided for @emailSpamHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não chegou? Olhe também a pasta de spam.'**
+  String get emailSpamHint;
+
+  /// No description provided for @emailCodeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código de 6 dígitos'**
+  String get emailCodeLabel;
+
+  /// No description provided for @emailWrongCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código errado ou vencido'**
+  String get emailWrongCode;
+
+  /// No description provided for @emailResend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar código'**
+  String get emailResend;
+
+  /// No description provided for @emailResendIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar código em {seconds} s'**
+  String emailResendIn(int seconds);
+
+  /// No description provided for @emailOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar outro e-mail'**
+  String get emailOther;
+
+  /// No description provided for @protectBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.'**
+  String get protectBody;
+
+  /// No description provided for @protectButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proteger'**
+  String get protectButton;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de uso'**
+  String get termsOfUse;
+
+  /// No description provided for @accountConsentNeeded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para guardar seu progresso na nuvem, confirme que você concorda.'**
+  String get accountConsentNeeded;
+
+  /// No description provided for @accountConsentAgree.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concordo e guardar na nuvem'**
+  String get accountConsentAgree;
 }
 
 class _AppLocalizationsDelegate

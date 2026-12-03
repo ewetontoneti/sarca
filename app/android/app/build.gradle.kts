@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -28,12 +30,25 @@ android {
         versionName = flutter.versionName
     }
 
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+    // Chave fixa do Sarça (android/key.properties, fora do git). O Google
+    // confere a impressão digital dela no login e na Play. Sem o arquivo
+    // (quem só roda os testes), fica a chave de teste padrão.
+    val keyFile = rootProject.file("key.properties")
+    val sarcaKey = keyFile.exists()
+    if (sarcaKey) {
+        val props = Properties().apply { keyFile.inputStream().use { load(it) } }
+        signingConfigs.create("sarca") {
+            storeFile = rootProject.file(props.getProperty("storeFile"))
+            storePassword = props.getProperty("storePassword")
+            keyAlias = props.getProperty("keyAlias")
+            keyPassword = props.getProperty("keyPassword")
         }
+    }
+    val signing = signingConfigs.getByName(if (sarcaKey) "sarca" else "debug")
+
+    buildTypes {
+        debug { signingConfig = signing }
+        release { signingConfig = signing }
     }
 }
 

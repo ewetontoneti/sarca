@@ -969,4 +969,139 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get appearanceWidgetHint =>
       'Cores do versículo do dia na tela inicial do celular.';
+
+  @override
+  String get accountTitle => 'Conta';
+
+  @override
+  String get accountSubtitleOut => 'Guarde seu progresso na nuvem';
+
+  @override
+  String get accountWhatGoes =>
+      'Vão para a nuvem do Sarça: seus destaques, notas, favoritos, capítulos lidos, planos e a sequência de dias.';
+
+  @override
+  String get accountPrayerStays =>
+      'Seu diário de oração nunca sai deste aparelho.';
+
+  @override
+  String get accountSignIn => 'Entrar';
+
+  @override
+  String get accountSyncNow => 'Sincronizar agora';
+
+  @override
+  String get accountSyncing => 'Sincronizando…';
+
+  @override
+  String get accountSyncedNow => 'Sincronizado agora';
+
+  @override
+  String accountSyncedAt(String time) {
+    return 'Sincronizado às $time';
+  }
+
+  @override
+  String get accountSyncError => 'Não foi possível sincronizar agora';
+
+  @override
+  String get accountSignOut => 'Sair';
+
+  @override
+  String get accountSignedOut =>
+      'Você saiu. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDelete => 'Excluir conta';
+
+  @override
+  String get accountDeleteBody =>
+      'Isso apaga seus dados da nuvem do Sarça. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDeleted =>
+      'Conta excluída. O que está neste aparelho continua aqui.';
+
+  @override
+  String get accountDeleteFailed =>
+      'Não foi possível excluir agora. Tente de novo com internet.';
+
+  @override
+  String get consentTitle => 'Proteja seu progresso';
+
+  @override
+  String get consentOtherAccount =>
+      'Se você entrar com outra conta, o que está neste aparelho também vai para ela.';
+
+  @override
+  String get consentPrivacy => 'Política de privacidade';
+
+  @override
+  String get consentGoogle => 'Concordo e entrar com o Google';
+
+  @override
+  String get consentNotNow => 'Agora não';
+
+  @override
+  String get authOffline => 'Sem internet agora. Tente de novo daqui a pouco.';
+
+  @override
+  String get consentApple => 'Concordo e entrar com a Apple';
+
+  @override
+  String get consentEmail => 'Concordo e entrar com e-mail';
+
+  @override
+  String get emailTitle => 'Entrar com e-mail';
+
+  @override
+  String get emailLabel => 'Seu e-mail';
+
+  @override
+  String get emailSend => 'Enviar código';
+
+  @override
+  String get emailInvalid => 'Confira o e-mail';
+
+  @override
+  String emailCodeSent(String email) {
+    return 'Mandamos um código de 6 dígitos para $email. Ele vale por 10 minutos.';
+  }
+
+  @override
+  String get emailSpamHint => 'Não chegou? Olhe também a pasta de spam.';
+
+  @override
+  String get emailCodeLabel => 'Código de 6 dígitos';
+
+  @override
+  String get emailWrongCode => 'Código errado ou vencido';
+
+  @override
+  String get emailResend => 'Reenviar código';
+
+  @override
+  String emailResendIn(int seconds) {
+    return 'Reenviar código em $seconds s';
+  }
+
+  @override
+  String get emailOther => 'Usar outro e-mail';
+
+  @override
+  String get protectBody =>
+      'Entre numa conta e seus destaques, notas e sequência ficam guardados, mesmo se você trocar de celular.';
+
+  @override
+  String get protectButton => 'Proteger';
+
+  @override
+  String get termsOfUse => 'Termos de uso';
+
+  @override
+  String get accountConsentNeeded =>
+      'Para guardar seu progresso na nuvem, confirme que você concorda.';
+
+  @override
+  String get accountConsentAgree => 'Concordo e guardar na nuvem';
 }

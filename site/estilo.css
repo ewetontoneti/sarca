@@ -1,0 +1,28 @@
+@font-face { font-family: Atkinson; src: url(fontes/AtkinsonHyperlegible-Regular.ttf); font-display: swap; }
+@font-face { font-family: Atkinson; src: url(fontes/AtkinsonHyperlegible-Bold.ttf); font-weight: 700; font-display: swap; }
+@font-face { font-family: Bricolage; src: url(fontes/BricolageGrotesque.ttf); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --vinho: #2A0D12; --vinho-claro: #431820; --brasa: #FF6A2A; --brasa-escura: #B3400F;
+  --chama: #FFD27A; --cinza: #FBEEE3; --terra: #5A3A30;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.6 Atkinson, system-ui, sans-serif; color: var(--vinho); background: var(--cinza); }
+header { background: var(--vinho); color: var(--cinza); }
+header .barra { max-width: 760px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+header img { width: 40px; height: 40px; border-radius: 10px; }
+header a { color: var(--cinza); text-decoration: none; font: 700 22px Bricolage, sans-serif; }
+nav { max-width: 760px; margin: 0 auto; padding: 0 20px 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav a { color: var(--chama); font-size: 16px; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+h1, h2, h3 { font-family: Bricolage, sans-serif; line-height: 1.2; }
+h1 { font-size: 34px; margin: 8px 0 16px; }
+h2 { font-size: 24px; margin-top: 36px; }
+a { color: var(--brasa-escura); }
+.destaque { background: var(--vinho); color: var(--cinza); border-radius: 20px; padding: 32px 24px; text-align: center; }
+.destaque h1 { color: var(--chama); }
+.destaque img { width: 96px; height: 96px; border-radius: 22px; }
+.botao { display: inline-block; background: var(--brasa); color: var(--vinho); font-weight: 700; padding: 14px 24px; border-radius: 999px; text-decoration: none; margin-top: 12px; }
+.cartao { background: #fff8f2; border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+.pequeno { color: var(--terra); font-size: 15px; }
+footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 40px; color: var(--terra); font-size: 15px; border-top: 1px solid #e9d0bb; }

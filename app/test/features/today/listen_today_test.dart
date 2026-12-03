@@ -125,10 +125,8 @@ void main() {
     expect(find.byType(DevotionalScreen), findsOneWidget);
 
     // O botão da barra de cima (a barra "Ouvindo" também tem um Pausar).
-    Finder top(String tip) => find.descendant(
-      of: find.byType(AppBar),
-      matching: find.byTooltip(tip),
-    );
+    Finder top(String tip) =>
+        find.descendant(of: find.byType(AppBar), matching: find.byTooltip(tip));
     await t.tap(top('Ouvir'));
     await flush(t);
     expect(speaker.spoken.first, 'Hoje nasceu o Salvador');
@@ -139,11 +137,7 @@ void main() {
     expect(speaker.spoken[1], contains('Lucas 2, versículo 11.'));
 
     // Vai até o fim.
-    for (
-      var i = 0;
-      i < 20 && top('Pausar').evaluate().isNotEmpty;
-      i++
-    ) {
+    for (var i = 0; i < 20 && top('Pausar').evaluate().isNotEmpty; i++) {
       speaker.finishCurrent();
       await flush(t);
     }

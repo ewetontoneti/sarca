@@ -1,0 +1,11 @@
+<!-- E-mail do código de entrada do Sarça.
+     Colar no Supabase → Authentication → Emails, em DOIS modelos:
+     "Confirm signup" (quem entra pela 1ª vez) e "Magic Link" (quem já entrou antes).
+     Assunto dos dois: Seu código do Sarça: {{ .Token }} -->
+<div style="font-family: Arial, Helvetica, sans-serif; max-width: 480px; margin: 0 auto; color: #2b1d1a;">
+  <h2 style="color: #7a1f2b; margin-bottom: 8px;">Sarça</h2>
+  <p style="font-size: 16px;">Use este código para entrar no Sarça:</p>
+  <p style="font-size: 36px; font-weight: bold; letter-spacing: 8px; margin: 16px 0; color: #7a1f2b;">{{ .Token }}</p>
+  <p style="font-size: 14px;">Ele vale por 10 minutos. Se não foi você que pediu, é só ignorar este e-mail.</p>
+  <p style="font-size: 12px; color: #6b5e5a; margin-top: 24px;">Sarça: Bíblia e Devocional Sem Anúncios<br>Toneti Sistemas &amp; Soluções Digitais · contato@tonetisistemas.com.br</p>
+</div>
