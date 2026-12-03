@@ -1162,17 +1162,17 @@ abstract class AppLocalizations {
   /// **'Seu momento com Deus hoje'**
   String get devotionalReminderFallback;
 
-  /// No description provided for @widgetMissing.
+  /// No description provided for @shareImage.
   ///
   /// In pt, this message translates to:
-  /// **'Abra o Sarça para ver o versículo de hoje'**
-  String get widgetMissing;
+  /// **'Compartilhar imagem'**
+  String get shareImage;
 
-  /// No description provided for @shareError.
+  /// No description provided for @share.
   ///
   /// In pt, this message translates to:
-  /// **'Não foi possível compartilhar. Tente de novo.'**
-  String get shareError;
+  /// **'Compartilhar'**
+  String get share;
 
   /// No description provided for @reportError.
   ///
@@ -1198,17 +1198,17 @@ abstract class AppLocalizations {
   /// **'E-mail copiado'**
   String get emailCopied;
 
-  /// No description provided for @shareImage.
+  /// No description provided for @shareError.
   ///
   /// In pt, this message translates to:
-  /// **'Compartilhar imagem'**
-  String get shareImage;
+  /// **'Não foi possível compartilhar. Tente de novo.'**
+  String get shareError;
 
-  /// No description provided for @share.
+  /// No description provided for @widgetMissing.
   ///
   /// In pt, this message translates to:
-  /// **'Compartilhar'**
-  String get share;
+  /// **'Abra o Sarça para ver o versículo de hoje'**
+  String get widgetMissing;
 
   /// No description provided for @atTime.
   ///

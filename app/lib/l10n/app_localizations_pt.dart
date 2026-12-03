@@ -619,10 +619,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get devotionalReminderFallback => 'Seu momento com Deus hoje';
 
   @override
-  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
+  String get shareImage => 'Compartilhar imagem';
 
   @override
-  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
+  String get share => 'Compartilhar';
 
   @override
   String get reportError => 'Reportar erro';
@@ -637,10 +637,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emailCopied => 'E-mail copiado';
 
   @override
-  String get shareImage => 'Compartilhar imagem';
+  String get shareError => 'Não foi possível compartilhar. Tente de novo.';
 
   @override
-  String get share => 'Compartilhar';
+  String get widgetMissing => 'Abra o Sarça para ver o versículo de hoje';
 
   @override
   String atTime(String time) {
