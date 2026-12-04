@@ -11,7 +11,6 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'app.dart';
 import 'core/cloud_config.dart';
 import 'core/crash_reporter.dart';
-import 'features/listen/sarca_audio_handler.dart';
 import 'features/notifications/daily_sync.dart';
 import 'features/settings/reader_settings.dart';
 
@@ -53,13 +52,6 @@ Future<void> main() async {
       crashReporterProvider.overrideWithValue(reporter),
     ],
   );
-  // Voz com a tela apagada e controles na notificação de mídia.
-  try {
-    await initAudioService(container);
-  } catch (e) {
-    // Sem os controles na notificação, mas o app abre.
-    debugPrint('AudioService: $e');
-  }
   await applyDeviceTimezone(container.read(deviceTimezoneProvider));
   runApp(
     UncontrolledProviderScope(container: container, child: const SarcaApp()),

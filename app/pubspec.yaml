@@ -50,7 +50,6 @@ dependencies:
   uuid: ^4.6.0
   flutter_tts: ^4.2.5
   audio_session: ^0.2.4
-  audio_service: ^0.18.19
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   flutter_timezone: ^5.1.1

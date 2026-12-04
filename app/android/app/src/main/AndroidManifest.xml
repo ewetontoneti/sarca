@@ -2,12 +2,10 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Sem identificador de publicidade: o Sarça não tem anúncios nem rastreio. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
-    <!-- Leitura em voz alta com a tela apagada (serviço de mídia). -->
+    <!-- Tela acesa no modo culto. -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <application
         android:label="Sarça"
         android:name="${applicationName}"
@@ -56,21 +54,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/verse_widget_info"/>
-        </receiver>
-        <service
-            android:name="com.ryanheise.audioservice.AudioService"
-            android:foregroundServiceType="mediaPlayback"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.media.browse.MediaBrowserService"/>
-            </intent-filter>
-        </service>
-        <receiver
-            android:name="com.ryanheise.audioservice.MediaButtonReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MEDIA_BUTTON"/>
-            </intent-filter>
         </receiver>
         <!-- Notificações agendadas (e reagendadas depois de religar o celular). -->
         <receiver

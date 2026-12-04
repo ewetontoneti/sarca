@@ -91,6 +91,7 @@ Future<List<Override>> testOverrides({
     // Nada de voz de verdade nos testes.
     speakerProvider.overrideWithValue(speaker ?? FakeSpeaker()),
     audioInterruptionsProvider.overrideWithValue(const Stream.empty()),
+    appLeftProvider.overrideWithValue(const Stream.empty()),
     // Notificações falsas (permissão dada por padrão) e fuso sem mudança.
     notifierProvider.overrideWithValue(notifier ?? FakeNotifier()),
     deviceTimezoneProvider.overrideWithValue(timezone ?? () async => 'UTC'),

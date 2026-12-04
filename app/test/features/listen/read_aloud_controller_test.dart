@@ -18,6 +18,7 @@ const items = [
 
 late FakeSpeaker speaker;
 late StreamController<AudioInterruption> interruptions;
+late StreamController<void> leftApp;
 late SharedPreferences prefs;
 
 Future<ProviderContainer> container({bool portuguese = true}) async {
@@ -26,11 +27,14 @@ Future<ProviderContainer> container({bool portuguese = true}) async {
   speaker = FakeSpeaker(portuguese: portuguese);
   interruptions = StreamController<AudioInterruption>.broadcast();
   addTearDown(interruptions.close);
+  leftApp = StreamController<void>.broadcast();
+  addTearDown(leftApp.close);
   final c = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       speakerProvider.overrideWithValue(speaker),
       audioInterruptionsProvider.overrideWithValue(interruptions.stream),
+      appLeftProvider.overrideWithValue(leftApp.stream),
     ],
   );
   addTearDown(c.dispose);
@@ -166,6 +170,17 @@ void main() {
     );
     expect(c.read(readAloudProvider).sourceId, 'b');
     expect(speaker.spoken, ['a', 'z']);
+    expect(speaker.stops, greaterThan(0));
+  });
+
+  test('sair do app ou apagar a tela pausa a leitura', () async {
+    final c = await container();
+    await c
+        .read(readAloudProvider.notifier)
+        .play(sourceId: 'cap:43:3', title: 'João 3', items: items);
+    leftApp.add(null);
+    await flush();
+    expect(c.read(readAloudProvider).status, ListenStatus.paused);
     expect(speaker.stops, greaterThan(0));
   });
 }

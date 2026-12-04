@@ -26,7 +26,7 @@ Sarça é a Bíblia para ler em paz: sem propaganda, sem internet e com letra gr
 🔎 LETRA GRANDE E MODO CULTO
 • Letra que aumenta de verdade e fonte feita para quem enxerga pouco.
 • Modo culto: tela acesa, sem distrações, para acompanhar a leitura na igreja.
-• Ouça a Bíblia e o devocional em voz alta, até com a tela apagada.
+• Ouça a Bíblia e o devocional em voz alta.
 
 📅 PLANOS E PROGRESSO
 • Planos de leitura: Bíblia em 1 ano, Novo Testamento em 90 dias, Evangelhos em 30 dias, Salmos e Provérbios em 31 dias.

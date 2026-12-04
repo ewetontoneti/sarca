@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'listen_settings.dart';
@@ -69,6 +70,18 @@ final audioInterruptionsProvider = Provider<Stream<AudioInterruption>>((ref) {
   return out.stream;
 });
 
+/// Avisa quando a pessoa sai do app ou apaga a tela. A leitura em voz alta
+/// só toca com o app aberto (sem serviço em segundo plano).
+final appLeftProvider = Provider<Stream<void>>((ref) {
+  final out = StreamController<void>.broadcast();
+  final listener = AppLifecycleListener(onHide: () => out.add(null));
+  ref.onDispose(() {
+    listener.dispose();
+    out.close();
+  });
+  return out.stream;
+});
+
 /// Fila da leitura em voz alta: fala um item por vez e avança a cada fim.
 /// Só começa por um toque da pessoa; qualquer interrupção pausa, e nada
 /// volta a tocar sozinho.
@@ -91,6 +104,7 @@ class ReadAloudController extends Notifier<ListenState> {
       ref.watch(audioInterruptionsProvider).listen((e) {
         if (e != AudioInterruption.ended) pause();
       }),
+      ref.watch(appLeftProvider).listen((_) => pause()),
     ];
     ref.onDispose(() {
       for (final s in subs) {
