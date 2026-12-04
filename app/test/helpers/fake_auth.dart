@@ -5,6 +5,8 @@ import 'package:sarca/features/account/auth_port.dart';
 /// Login falso: entra na hora com [nextGoogle] / [nextApple]; null simula a
 /// pessoa desistindo. O código de e-mail certo é [kFakeCode].
 class FakeAuth implements AuthPort {
+  /// Último código (ou senha) digitado na tela do e-mail.
+  String? lastCode;
   FakeAuth({this.signedIn});
 
   static const kFakeCode = '123456';
@@ -62,6 +64,7 @@ class FakeAuth implements AuthPort {
   @override
   Future<CloudUser?> verifyEmailCode(String email, String code) async {
     if (offline) throw const AuthOffline();
+    lastCode = code;
     if (code != kFakeCode) return null;
     _enter((id: 'u3', email: email, name: null));
     return signedIn;

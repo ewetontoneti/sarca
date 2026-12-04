@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/core/router.dart';
+import 'package:sarca/features/account/auth_port.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 
 import '../../helpers/fake_auth.dart';
@@ -190,4 +191,25 @@ void main() {
       expect(find.byKey(const ValueKey('email-field')), findsOneWidget);
     },
   );
+
+  testWidgets('conta de revisão aceita senha longa com letras', (t) async {
+    final auth = FakeAuth();
+    await pumpUserApp(t, auth: auth, cloud: FakeCloud());
+    await sendCode(t, reviewEmail);
+    await t.enterText(
+      find.byKey(const ValueKey('code-field')),
+      'Rev-9xK2mP4qL7wZ',
+    );
+    await tap(t, find.widgetWithText(FilledButton, 'Entrar'));
+    expect(auth.lastCode, 'Rev-9xK2mP4qL7wZ');
+  });
+
+  testWidgets('e-mail comum continua só com 6 números', (t) async {
+    final auth = FakeAuth();
+    await pumpUserApp(t, auth: auth, cloud: FakeCloud());
+    await sendCode(t, 'ana@gmail.com');
+    await t.enterText(find.byKey(const ValueKey('code-field')), 'ab1234567');
+    await tap(t, find.widgetWithText(FilledButton, 'Entrar'));
+    expect(auth.lastCode, '123456');
+  });
 }
