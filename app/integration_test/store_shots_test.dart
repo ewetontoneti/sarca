@@ -24,7 +24,7 @@ import '../test/helpers/fake_cloud.dart';
 import '../test/helpers/fake_notifier.dart';
 import '../test/helpers/fixed_clock.dart';
 
-final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+late final IntegrationTestWidgetsFlutterBinding binding;
 
 /// Quinta de manhã: dia com devocional e versículo do dia bonitos.
 final hoje = DateTime(2026, 12, 3, 8, 30);
@@ -42,6 +42,7 @@ Future<void> shot(WidgetTester t, String name) async {
 }
 
 void main() {
+  binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('telas da loja', (t) async {
     tzdata.initializeTimeZones();
     final prefs = await SharedPreferences.getInstance();
