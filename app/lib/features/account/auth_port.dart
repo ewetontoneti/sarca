@@ -18,10 +18,19 @@ class AuthOffline implements Exception {
   final Object? cause;
 }
 
+/// Conta de revisão da Google Play. Entra pela tela de e-mail com a senha
+/// no lugar do código (o revisor não recebe e-mail). Os extras só abrem se o
+/// servidor marcou a conta (`app_metadata.sarca_review`), o que ninguém
+/// consegue fazer pelo app.
+const reviewEmail = 'revisao.play@tonetisistemas.com.br';
+
 /// Entrar e sair da conta. Nos testes, FakeAuth.
 abstract class AuthPort {
   Stream<CloudUser?> get changes;
   CloudUser? get current;
+
+  /// Se a conta atual é a de revisão da Play, marcada pelo servidor.
+  bool get isReviewer;
 
   /// Devolve null se a pessoa desistir na escolha da conta.
   Future<CloudUser?> signInWithGoogle();
@@ -137,7 +146,13 @@ class SupabaseAuth implements AuthPort {
   }
 
   @override
+  bool get isReviewer =>
+      _client.auth.currentUser?.appMetadata['sarca_review'] == true;
+
+  @override
   Future<void> sendEmailCode(String email) async {
+    // A conta de revisão entra com senha: não manda código.
+    if (email.trim().toLowerCase() == reviewEmail) return;
     try {
       await _client.auth.signInWithOtp(email: email, shouldCreateUser: true);
     } catch (e) {
@@ -148,11 +163,16 @@ class SupabaseAuth implements AuthPort {
   @override
   Future<CloudUser?> verifyEmailCode(String email, String code) async {
     try {
-      final res = await _client.auth.verifyOTP(
-        type: OtpType.email,
-        email: email,
-        token: code,
-      );
+      final res = email.trim().toLowerCase() == reviewEmail
+          ? await _client.auth.signInWithPassword(
+              email: reviewEmail,
+              password: code,
+            )
+          : await _client.auth.verifyOTP(
+              type: OtpType.email,
+              email: email,
+              token: code,
+            );
       return _toCloudUser(res.user);
     } on AuthException catch (e) {
       // 4xx = código errado/vencido; o resto é falha de rede ou do servidor.

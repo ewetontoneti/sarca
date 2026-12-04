@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,6 +7,7 @@ import '../../core/bible/chapter_nav.dart';
 import '../../l10n/app_localizations.dart';
 import '../progress/progress_texts.dart';
 import '../progress/progress_providers.dart';
+import '../review/review_prompter.dart';
 
 /// Rodapé do capítulo: "Concluí este capítulo" ↔ "Capítulo lido" (desmarca).
 /// Conquista nova aparece num SnackBar, sem som.
@@ -37,6 +40,7 @@ class _ChapterDoneFooterState extends ConsumerState<ChapterDoneFooter> {
             ),
           );
         }
+        unawaited(ref.read(reviewPrompterProvider).after(unlocked: unlocked));
       }
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l.saveError)));

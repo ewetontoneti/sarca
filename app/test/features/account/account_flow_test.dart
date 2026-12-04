@@ -151,6 +151,16 @@ void main() {
     expect(find.text('Proteja seu progresso'), findsOneWidget);
   });
 
+  testWidgets('erro inesperado ao entrar com o Google: aviso, sem tela de erro',
+      (t) async {
+    final auth = FakeAuth()..unexpected = StateError('falha do Google');
+    await pumpUserApp(t, auth: auth, cloud: FakeCloud());
+    await go(t, '/eu/conta/consentimento');
+    await tap(t, find.text('Concordo e entrar com o Google'));
+    expect(find.textContaining('Não foi possível entrar agora'), findsOneWidget);
+    expect(find.text('Concordo e entrar com o Google'), findsOneWidget);
+  });
+
   testWidgets('Sair mantém destaques e notas no aparelho', (t) async {
     final auth = FakeAuth(
       signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
@@ -200,6 +210,38 @@ void main() {
       expect(auth.current, isNull);
       expect(find.textContaining('Conta excluída'), findsOneWidget);
       expect(await db.select(db.highlights).get(), hasLength(1));
+    },
+  );
+
+  testWidgets(
+    'Excluir conta com a resposta perdida: confere a conta, sai e avisa',
+    (t) async {
+      final auth = FakeAuth(
+        signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
+      );
+      final cloud = FakeCloud()..deleteResponseLost = true;
+      await pumpUserApp(t, auth: auth, cloud: cloud, prefs: consented);
+      await go(t, '/eu/conta');
+      await tap(t, find.widgetWithText(TextButton, 'Excluir conta'));
+      await tap(t, find.widgetWithText(TextButton, 'Excluir conta').last);
+      expect(auth.current, isNull);
+      expect(find.textContaining('Conta excluída'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Excluir conta sem internet: continua na conta e avisa que não deu',
+    (t) async {
+      final auth = FakeAuth(
+        signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
+      );
+      final cloud = FakeCloud()..offline = true;
+      await pumpUserApp(t, auth: auth, cloud: cloud, prefs: consented);
+      await go(t, '/eu/conta');
+      await tap(t, find.widgetWithText(TextButton, 'Excluir conta'));
+      await tap(t, find.widgetWithText(TextButton, 'Excluir conta').last);
+      expect(auth.current, isNotNull);
+      expect(find.text('Conta excluída'), findsNothing);
     },
   );
 

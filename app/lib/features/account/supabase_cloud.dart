@@ -61,4 +61,19 @@ class SupabaseCloud implements CloudPort {
     );
     if (res.status != 200) throw CloudOffline('delete-account ${res.status}');
   });
+
+  @override
+  Future<bool> accountStillExists() async {
+    try {
+      final res = await _client.auth.getUser();
+      return res.user != null;
+    } on AuthException catch (e) {
+      // 4xx: o servidor não acha mais o usuário (conta já excluída).
+      final code = int.tryParse(e.statusCode ?? '');
+      if (code != null && code >= 400 && code < 500) return false;
+      throw CloudOffline(e);
+    } catch (e) {
+      throw CloudOffline(e);
+    }
+  }
 }

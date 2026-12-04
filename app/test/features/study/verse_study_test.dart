@@ -25,9 +25,11 @@ Future<FakeBibleRepository> openVerse(
   int verse, {
   FakeBilling? billing,
   Map<String, List<BibleRef>> refs = const {},
+  bool failCrossRefs = false,
 }) async {
   final repo = FakeBibleRepository(versesPerChapter: 40)
-    ..crossRefMap.addAll(refs);
+    ..crossRefMap.addAll(refs)
+    ..failCrossRefs = failCrossRefs;
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
   // Desmonta a tela antes de fechar o banco: se o teste falhar, o
@@ -84,6 +86,13 @@ void main() {
     );
     await tapStudy(t);
     expect(find.text('Seja Apoiador'), findsOneWidget);
+  });
+
+  testWidgets('estudo que falha para de girar e avisa', (t) async {
+    await openVerse(t, 16, billing: supporter(), failCrossRefs: true);
+    await tapStudy(t);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Não foi possível carregar o estudo agora.'), findsOneWidget);
   });
 
   testWidgets('Apoiador vê contexto e "Veja também" com o texto', (t) async {

@@ -1104,4 +1104,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get accountConsentAgree => 'Concordo e guardar na nuvem';
+
+  @override
+  String get authFailed =>
+      'Não foi possível entrar agora. Tente de novo daqui a pouco.';
+
+  @override
+  String get studyLoadError => 'Não foi possível carregar o estudo agora.';
 }

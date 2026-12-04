@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarca/core/clock.dart';
+import 'package:sarca/features/account/account_providers.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
 import 'package:sarca/features/supporter/billing_port.dart';
 import 'package:sarca/features/supporter/supporter.dart';
 import 'package:sarca/features/supporter/supporter_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/fake_auth.dart';
 import '../../helpers/fake_billing.dart';
 import '../../helpers/fixed_clock.dart';
 
@@ -19,6 +21,7 @@ void main() {
     FakeBilling billing, {
     Map<String, Object> prefs = const {},
     FixedClock? clock,
+    FakeAuth? auth,
   }) async {
     SharedPreferences.setMockInitialValues(prefs);
     final sp = await SharedPreferences.getInstance();
@@ -27,11 +30,32 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(sp),
         billingProvider.overrideWithValue(billing),
         clockProvider.overrideWithValue(clock ?? FixedClock(today)),
+        if (auth != null) authProvider.overrideWithValue(auth),
       ],
     );
     addTearDown(c.dispose);
     return (c, sp);
   }
+
+  test('conta de revisão da Play abre os extras sem compra', () async {
+    final auth = FakeAuth(
+      signedIn: (id: 'r1', email: 'revisao@x.com', name: null),
+    )..reviewer = true;
+    final (c, _) = await make(FakeBilling(), auth: auth);
+    c.listen(cloudUserProvider, (_, _) {});
+    await c.read(cloudUserProvider.future);
+    expect(c.read(isSupporterProvider), isTrue);
+  });
+
+  test('conta comum não abre os extras', () async {
+    final auth = FakeAuth(
+      signedIn: (id: 'u1', email: 'ana@gmail.com', name: null),
+    );
+    final (c, _) = await make(FakeBilling(), auth: auth);
+    c.listen(cloudUserProvider, (_, _) {});
+    await c.read(cloudUserProvider.future);
+    expect(c.read(isSupporterProvider), isFalse);
+  });
 
   test('começa sem Apoiador', () async {
     final (c, _) = await make(FakeBilling());

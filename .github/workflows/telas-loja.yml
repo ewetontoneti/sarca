@@ -37,15 +37,26 @@ jobs:
           cache: true
       - run: flutter pub get
         working-directory: app
-      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+      # Monta o app ANTES de ligar o celular virtual: os dois juntos esgotam
+      # a máquina do GitHub (a rodada anterior foi derrubada no meio).
+      - name: Montar o app das fotos
+        working-directory: app
+        run: |
+          flutter build apk --debug --target=integration_test/store_shots_test.dart
+          (cd android && ./gradlew --stop) || true
+      - timeout-minutes: 25
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 3072M
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: app
-          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_shots_test.dart -d emulator-5554
+          script: flutter drive --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk --driver=test_driver/integration_test.dart --target=integration_test/store_shots_test.dart -d emulator-5554
       - uses: actions/upload-artifact@v4
         if: always()
         with:

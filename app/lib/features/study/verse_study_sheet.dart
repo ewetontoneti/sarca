@@ -96,7 +96,8 @@ class _StudyBodyState extends ConsumerState<_StudyBody> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final (b, c, v) = widget.verse;
-    final data = ref.watch(verseStudyProvider(widget.verse)).value;
+    final study = ref.watch(verseStudyProvider(widget.verse));
+    final data = study.value;
     final translation = ref.watch(
       readerSettingsProvider.select((s) => s.translationId),
     );
@@ -108,7 +109,9 @@ class _StudyBodyState extends ConsumerState<_StudyBody> {
       Text(format(BibleRef(b, c, v, v)), style: theme.textTheme.titleLarge),
       const SizedBox(height: 12),
     ];
-    if (data == null) {
+    if (data == null && study.hasError) {
+      children.add(Text(l.studyLoadError, style: body));
+    } else if (data == null) {
       children.add(const Center(child: CircularProgressIndicator()));
     } else {
       final (note, refs) = data;

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/clock.dart';
+import '../account/account_providers.dart';
 import '../settings/reader_settings.dart';
 import 'billing_port.dart';
 import 'revenuecat_billing.dart';
@@ -98,5 +99,6 @@ final supporterProvider = NotifierProvider<SupporterNotifier, Supporter>(
 /// Se os extras estão abertos agora.
 final isSupporterProvider = Provider<bool>(
   (ref) =>
+      ref.watch(reviewAccessProvider) ||
       isSupporter(ref.watch(supporterProvider), ref.watch(clockProvider).now()),
 );

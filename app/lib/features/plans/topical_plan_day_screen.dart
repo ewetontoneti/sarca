@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import '../progress/progress_texts.dart';
 import '../reader/reader_providers.dart';
 import '../settings/reader_settings.dart';
 import '../study/verse_study_sheet.dart';
+import '../review/review_prompter.dart';
 import 'plan_providers.dart';
 import 'topical_plan_detail_screen.dart';
 
@@ -75,12 +78,18 @@ class _DayState extends ConsumerState<_Day> {
           ),
         );
       }
-      if (await service.isTopicalFinished(
+      final finished = await service.isTopicalFinished(
         enrollmentId,
         widget.plan.days.length,
-      )) {
+      );
+      if (finished) {
         messenger.showSnackBar(SnackBar(content: Text(l.planFinished)));
       }
+      unawaited(
+        ref
+            .read(reviewPrompterProvider)
+            .after(unlocked: unlocked, planFinished: finished),
+      );
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l.saveError)));
     } finally {

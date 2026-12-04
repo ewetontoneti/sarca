@@ -21,8 +21,8 @@ Entre em **play.google.com/console** → app **Sarça** → **Monetizar** →
    - Nome: `Apoiador`
 2. Dentro dela, crie **dois planos básicos**:
    - ID `mensal`: renovação automática **todo mês**, preço **R$ 4,99**.
-   - ID `anual`: renovação automática **todo ano**, preço **R$ 24,90**.
-3. Em cada plano básico, **Adicionar oferta**:
+   - ID `anual`: renovação automática **todo ano**, preço **R$ 24,99** (a Play só aceita centavos ,99 em reais).
+3. Em cada plano básico, **Adicionar oferta** (feito: `teste-7-dias` e `teste-7-dias-anual`):
    - Tipo: **teste sem custo** de **7 dias**.
    - Quem pode: **novos clientes** (quem nunca assinou).
 4. **Ativar** os dois planos e as duas ofertas.
@@ -30,9 +30,9 @@ Entre em **play.google.com/console** → app **Sarça** → **Monetizar** →
 ### Compra única (vitalício)
 
 1. **Produtos no app** → **Criar produto**.
-   - ID do produto: `apoiador_vitalicio`
+   - ID do produto: `apoiador_vitalicio` (opção de compra `compra`)
    - Nome: `Apoiador vitalício`
-   - Preço: **R$ 49,90**
+   - Preço: **R$ 49,99** (a Play só aceita centavos ,99 em reais)
 2. **Ativar**.
 
 ## 2. RevenueCat: a conferência de quem pagou

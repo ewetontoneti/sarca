@@ -45,6 +45,12 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
     );
   }
 
+  void _failed() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).authFailed)),
+    );
+  }
+
   void _startWait() {
     _timer?.cancel();
     _wait = _resendAfter;
@@ -74,6 +80,8 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
       _startWait();
     } on AuthOffline {
       if (mounted) _offline();
+    } catch (_) {
+      if (mounted) _failed();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -99,6 +107,8 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
       if (mounted) context.go('/eu/conta');
     } on AuthOffline {
       if (mounted) _offline();
+    } catch (_) {
+      if (mounted) _failed();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -138,6 +148,7 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
         ),
       ];
     } else {
+      final isReview = sentTo.trim().toLowerCase() == reviewEmail;
       children = [
         Text(l.emailCodeSent(sentTo), style: theme.textTheme.bodyLarge),
         const SizedBox(height: 4),
@@ -146,12 +157,20 @@ class _EmailSignInScreenState extends ConsumerState<EmailSignInScreen> {
         TextField(
           key: const ValueKey('code-field'),
           controller: _code,
-          keyboardType: TextInputType.number,
-          autofillHints: const [AutofillHints.oneTimeCode],
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(6),
-          ],
+          // A conta de revisão da Play entra com senha longa (não com código).
+          obscureText: isReview,
+          keyboardType: isReview
+              ? TextInputType.visiblePassword
+              : TextInputType.number,
+          autofillHints: isReview
+              ? const [AutofillHints.password]
+              : const [AutofillHints.oneTimeCode],
+          inputFormatters: isReview
+              ? const []
+              : [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(6),
+                ],
           style: theme.textTheme.headlineSmall?.copyWith(letterSpacing: 8),
           decoration: InputDecoration(
             labelText: l.emailCodeLabel,

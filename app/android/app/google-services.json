@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "231624667848",
+    "project_id": "sarca-516616",
+    "storage_bucket": "sarca-516616.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:231624667848:android:799c2e4ad6eef9e1da6bfd",
+        "android_client_info": {
+          "package_name": "app.sarca.biblia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyAWqJlq479NYGWVJN_tfUmOawyGKRjHo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

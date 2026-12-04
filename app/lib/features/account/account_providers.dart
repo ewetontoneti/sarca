@@ -26,6 +26,14 @@ final cloudUserProvider = StreamProvider<CloudUser?>((ref) async* {
   yield* auth.changes;
 });
 
+/// A conta de revisão da Play está logada (abre os extras do Apoiador).
+/// Sem conta (ou sem servidor), falso.
+final reviewAccessProvider = Provider<bool>((ref) {
+  final user = ref.watch(cloudUserProvider).value;
+  if (user == null) return false;
+  return ref.read(authProvider).isReviewer;
+});
+
 enum SyncState { idle, syncing, ok, error }
 
 @immutable
@@ -101,10 +109,17 @@ class SyncController extends Notifier<SyncStatus> {
   /// Apaga a conta e tudo dela na nuvem. False se não conseguiu (sem
   /// internet); nesse caso nada muda.
   Future<bool> deleteAccount() async {
+    final cloud = ref.read(cloudProvider);
     try {
-      await ref.read(cloudProvider).deleteAccount();
+      await cloud.deleteAccount();
     } on CloudOffline {
-      return false;
+      // A resposta pode ter se perdido depois de a conta ser apagada:
+      // confere no servidor antes de dizer que não deu.
+      try {
+        if (await cloud.accountStillExists()) return false;
+      } on CloudOffline {
+        return false;
+      }
     }
     await signOut();
     return true;

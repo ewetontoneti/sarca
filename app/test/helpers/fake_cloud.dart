@@ -21,6 +21,10 @@ class FakeCloud implements CloudPort {
   bool sameStampPerPush = false;
   DateTime? _pushStamp;
 
+  /// A conta é apagada, mas a resposta se perde no caminho.
+  bool deleteResponseLost = false;
+  bool accountDeleted = false;
+
   int pushCalls = 0;
   int deleteCalls = 0;
 
@@ -74,5 +78,13 @@ class FakeCloud implements CloudPort {
     deleteCalls++;
     if (offline) throw const CloudOffline();
     records.clear();
+    accountDeleted = true;
+    if (deleteResponseLost) throw const CloudOffline('resposta perdida');
+  }
+
+  @override
+  Future<bool> accountStillExists() async {
+    if (offline) throw const CloudOffline();
+    return !accountDeleted;
   }
 }
