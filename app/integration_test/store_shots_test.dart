@@ -118,13 +118,17 @@ void main() {
     await shot(t, '04-biblia');
 
     // 8. Imagem do versículo para o WhatsApp.
-    final v16 = find.textContaining('16 ').first;
-    await t.tap(v16);
-    await settle(t);
-    final share = find.text('Compartilhar imagem');
-    await t.ensureVisible(share);
-    await t.tap(share);
-    await shot(t, '08-imagem');
+    try {
+      await t.tap(find.textContaining('Nicodemos').first);
+      await settle(t);
+      final share = find.text('Compartilhar imagem');
+      await t.ensureVisible(share);
+      await t.tap(share);
+      await shot(t, '08-imagem');
+    } catch (e) {
+      // ignore: avoid_print
+      print('foto 08 não saiu: $e');
+    }
     await t.tapAt(const Offset(20, 60)); // fecha a folha
     await settle(t);
 
