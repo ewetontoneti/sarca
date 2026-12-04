@@ -15,6 +15,9 @@ class FakeAuth implements AuthPort {
   CloudUser? nextApple = (id: 'u2', email: 'ana@icloud.com', name: 'Ana');
   bool offline = false;
 
+  /// Conta de revisão da Play (extras liberados pelo servidor).
+  bool reviewer = false;
+
   /// Erro inesperado (nem internet, nem desistência) ao entrar.
   Object? unexpected;
   int signOuts = 0;
@@ -25,6 +28,9 @@ class FakeAuth implements AuthPort {
 
   @override
   CloudUser? get current => signedIn;
+
+  @override
+  bool get isReviewer => signedIn != null && reviewer;
 
   void _enter(CloudUser? u) {
     signedIn = u;

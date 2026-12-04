@@ -26,6 +26,14 @@ final cloudUserProvider = StreamProvider<CloudUser?>((ref) async* {
   yield* auth.changes;
 });
 
+/// A conta de revisão da Play está logada (abre os extras do Apoiador).
+/// Sem conta (ou sem servidor), falso.
+final reviewAccessProvider = Provider<bool>((ref) {
+  final user = ref.watch(cloudUserProvider).value;
+  if (user == null) return false;
+  return ref.read(authProvider).isReviewer;
+});
+
 enum SyncState { idle, syncing, ok, error }
 
 @immutable
