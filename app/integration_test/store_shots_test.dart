@@ -52,6 +52,9 @@ void main() {
     await prefs.setInt('reader.lastChapter', 3);
     await prefs.setDouble('reader.fontSize', 22);
 
+    final billing = FakeBilling(
+      current: Supporter(active: true, expiresAt: DateTime.utc(2099)),
+    );
     final container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
@@ -63,11 +66,7 @@ void main() {
         ),
         cloudProvider.overrideWithValue(FakeCloud()),
         notifierProvider.overrideWithValue(FakeNotifier()),
-        billingProvider.overrideWithValue(
-          FakeBilling(
-            current: Supporter(active: true, expiresAt: DateTime.utc(2099)),
-          ),
-        ),
+        billingProvider.overrideWithValue(billing),
       ],
     );
     addTearDown(container.dispose);
@@ -153,5 +152,10 @@ void main() {
     container.read(readerSettingsProvider.notifier).setFontSize(34);
     await go('/culto');
     await shot(t, '03-culto');
+
+    // 9. Tela do Apoiador com os planos (foto para a revisão da Apple).
+    billing.emit(Supporter.none);
+    await go('/apoiador');
+    await shot(t, '09-apoiador');
   });
 }
