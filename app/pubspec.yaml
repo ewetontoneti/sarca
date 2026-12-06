@@ -87,6 +87,10 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+  # iPhone usa CocoaPods: o gerenciador novo da Apple (SPM) não resolve
+  # Firebase + login do Google juntos.
+  config:
+    enable-swift-package-manager: false
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
