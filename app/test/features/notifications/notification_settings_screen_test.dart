@@ -116,7 +116,7 @@ void main() {
     );
     await openSettings(t);
     expect(
-      find.text('As notificações estão bloqueadas no Android'),
+      find.text('As notificações estão bloqueadas neste celular'),
       findsOneWidget,
     );
     expect(find.text('Abrir ajustes'), findsOneWidget);

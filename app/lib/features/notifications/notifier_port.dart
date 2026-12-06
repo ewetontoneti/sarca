@@ -37,7 +37,42 @@ abstract class NotifierPort {
   Stream<String> get taps;
 }
 
-/// Notificações locais do Android: silenciosas, de importância padrão (nada
+/// Ajustes de partida do plugin. No iPhone a permissão NÃO é pedida ao abrir
+/// o app: só quando a pessoa liga um aviso (requestPermission).
+InitializationSettings notifInitSettings() => const InitializationSettings(
+  android: AndroidInitializationSettings('@drawable/ic_stat_sarca'),
+  iOS: DarwinInitializationSettings(
+    requestAlertPermission: false,
+    requestSoundPermission: false,
+    requestBadgePermission: false,
+  ),
+);
+
+/// Como cada aviso aparece: silencioso no Android e no iPhone.
+NotificationDetails notifDetails({
+  required String channel,
+  required String channelName,
+  required String body,
+}) => NotificationDetails(
+  android: AndroidNotificationDetails(
+    channel,
+    channelName,
+    importance: Importance.defaultImportance,
+    priority: Priority.defaultPriority,
+    playSound: false,
+    enableVibration: false,
+    styleInformation: BigTextStyleInformation(body),
+  ),
+  iOS: const DarwinNotificationDetails(
+    presentAlert: true,
+    presentBanner: true,
+    presentList: true,
+    presentSound: false,
+    presentBadge: false,
+  ),
+);
+
+/// Notificações locais (Android e iPhone): silenciosas, de importância padrão (nada
 /// por cima de outros apps) e com alarme inexato.
 class FlutterLocalNotifier implements NotifierPort {
   final _plugin = FlutterLocalNotificationsPlugin();
@@ -51,6 +86,11 @@ class FlutterLocalNotifier implements NotifierPort {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
+  IOSFlutterLocalNotificationsPlugin? get _ios => _plugin
+      .resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin
+      >();
+
   // Se falhar, a próxima chamada tenta de novo (não guarda o erro).
   Future<void> _init() => _ready ??= _initOnce().catchError((Object e) {
     _ready = null;
@@ -59,9 +99,7 @@ class FlutterLocalNotifier implements NotifierPort {
 
   Future<void> _initOnce() async {
     await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@drawable/ic_stat_sarca'),
-      ),
+      settings: notifInitSettings(),
       onDidReceiveNotificationResponse: (r) {
         final route = r.payload;
         if (route != null && route.isNotEmpty) _taps.add(route);
@@ -88,12 +126,20 @@ class FlutterLocalNotifier implements NotifierPort {
   @override
   Future<bool> requestPermission() async {
     await _init();
+    final ios = _ios;
+    if (ios != null) {
+      return await ios.requestPermissions(alert: true, sound: true) ?? false;
+    }
     return await _android?.requestNotificationsPermission() ?? false;
   }
 
   @override
   Future<bool> permissionGranted() async {
     await _init();
+    final ios = _ios;
+    if (ios != null) {
+      return (await ios.checkPermissions())?.isEnabled ?? false;
+    }
     return await _android?.areNotificationsEnabled() ?? false;
   }
 
@@ -126,18 +172,12 @@ class FlutterLocalNotifier implements NotifierPort {
       body: body,
       payload: route,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          channel,
-          channel == NotifChannel.verse
-              ? _l.verseChannel
-              : _l.devotionalChannel,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-          playSound: false,
-          enableVibration: false,
-          styleInformation: BigTextStyleInformation(body),
-        ),
+      notificationDetails: notifDetails(
+        channel: channel,
+        channelName: channel == NotifChannel.verse
+            ? _l.verseChannel
+            : _l.devotionalChannel,
+        body: body,
       ),
     );
   }

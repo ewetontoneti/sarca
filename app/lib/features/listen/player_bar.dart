@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -91,7 +92,11 @@ void listenForNoVoice(BuildContext context, WidgetRef ref) {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(l.noVoiceTitle),
-        content: Text(l.noVoiceBody),
+        content: Text(
+          defaultTargetPlatform == TargetPlatform.iOS
+              ? l.noVoiceBodyIos
+              : l.noVoiceBody,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(),

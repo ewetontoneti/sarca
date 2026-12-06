@@ -322,6 +322,7 @@
   "listenSection": "Leitura em voz alta",
   "noVoiceTitle": "Seu celular ainda não tem a voz em português",
   "noVoiceBody": "Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).",
+  "noVoiceBodyIos": "Para ouvir a Bíblia, baixe uma voz em português nos Ajustes do iPhone: Acessibilidade → Conteúdo Falado → Vozes → Português.",
   "openVoiceSettings": "Abrir ajustes de voz",
   "close": "Fechar",
   "listen": "Ouvir",
@@ -346,7 +347,7 @@
     }
   },
   "changeTime": "Toque para mudar o horário",
-  "notificationsBlocked": "As notificações estão bloqueadas no Android",
+  "notificationsBlocked": "As notificações estão bloqueadas neste celular",
   "openSettings": "Abrir ajustes",
   "inviteVerseNotif": "Receber o versículo do dia às 7h?",
   "yes": "Sim",

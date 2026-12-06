@@ -1120,6 +1120,12 @@ abstract class AppLocalizations {
   /// **'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).'**
   String get noVoiceBody;
 
+  /// No description provided for @noVoiceBodyIos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para ouvir a Bíblia, baixe uma voz em português nos Ajustes do iPhone: Acessibilidade → Conteúdo Falado → Vozes → Português.'**
+  String get noVoiceBodyIos;
+
   /// No description provided for @openVoiceSettings.
   ///
   /// In pt, this message translates to:
@@ -1225,7 +1231,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsBlocked.
   ///
   /// In pt, this message translates to:
-  /// **'As notificações estão bloqueadas no Android'**
+  /// **'As notificações estão bloqueadas neste celular'**
   String get notificationsBlocked;
 
   /// No description provided for @openSettings.

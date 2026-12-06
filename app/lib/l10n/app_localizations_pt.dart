@@ -598,6 +598,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Para ouvir a Bíblia, instale a voz em português nos ajustes de voz do Android (Serviços de fala do Google → Instalar dados de voz → Português).';
 
   @override
+  String get noVoiceBodyIos =>
+      'Para ouvir a Bíblia, baixe uma voz em português nos Ajustes do iPhone: Acessibilidade → Conteúdo Falado → Vozes → Português.';
+
+  @override
   String get openVoiceSettings => 'Abrir ajustes de voz';
 
   @override
@@ -652,7 +656,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationsBlocked =>
-      'As notificações estão bloqueadas no Android';
+      'As notificações estão bloqueadas neste celular';
 
   @override
   String get openSettings => 'Abrir ajustes';
