@@ -57,8 +57,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: app
           script: flutter drive --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk --driver=test_driver/integration_test.dart --target=integration_test/store_shots_test.dart -d emulator-5554
+      - name: Foto do Apoiador no registro (se faltar espaço para arquivos)
+        if: always()
+        run: |
+          f=app/build/telas/09-apoiador.png
+          if [ -f "$f" ]; then echo "INICIO_FOTO"; base64 -w0 "$f"; echo; echo "FIM_FOTO"; fi
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: telas-loja
           path: app/build/telas
