@@ -12,7 +12,11 @@ void main() {
 
   test('Android usa a chave da Play', () {
     expect(
-      revenueCatKeyFor(TargetPlatform.android, android: 'goog_x', ios: 'appl_y'),
+      revenueCatKeyFor(
+        TargetPlatform.android,
+        android: 'goog_x',
+        ios: 'appl_y',
+      ),
       'goog_x',
     );
   });

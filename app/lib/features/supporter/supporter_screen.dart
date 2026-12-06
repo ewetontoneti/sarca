@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/cloud_config.dart';
 import '../../l10n/app_localizations.dart';
+import '../report/report_error.dart';
 import 'supporter.dart';
 import 'supporter_gate.dart';
 import 'supporter_providers.dart';
@@ -160,9 +163,32 @@ class _SupporterScreenState extends ConsumerState<SupporterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            l.cancelAnytime,
+            defaultTargetPlatform == TargetPlatform.iOS
+                ? l.cancelAnytimeIos
+                : l.cancelAnytime,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l.autoRenewNote,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              for (final (label, page) in [
+                (l.termsOfUse, 'termos.html'),
+                (l.consentPrivacy, 'privacidade.html'),
+              ])
+                TextButton(
+                  onPressed: () => ref.read(urlLauncherProvider)(
+                    Uri.parse('$kSiteUrl/$page'),
+                  ),
+                  child: Text(label),
+                ),
+            ],
           ),
         ],
       ),

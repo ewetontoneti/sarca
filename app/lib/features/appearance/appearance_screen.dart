@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -73,26 +74,35 @@ class AppearanceScreen extends ConsumerWidget {
               premium: a != AppAccent.sarca,
               onTap: () => pick(a != AppAccent.sarca, () => n.setAccent(a)),
             ),
-          const Divider(height: 32),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-            child: Text(l.appearanceWidget, style: theme.textTheme.titleMedium),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(l.appearanceWidgetHint),
-          ),
-          for (final w in WidgetTheme.values)
-            option(
-              key: 'widget-${w.name}',
-              name: kWidgetThemeNames[w]!,
-              swatch: _Swatch(
-                colors: [widgetColors(w).background, widgetColors(w).reference],
+          // O iPhone não tem o widget da tela inicial.
+          if (defaultTargetPlatform != TargetPlatform.iOS) ...[
+            const Divider(height: 32),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: Text(
+                l.appearanceWidget,
+                style: theme.textTheme.titleMedium,
               ),
-              selected: current.widget == w,
-              premium: w != WidgetTheme.brasa,
-              onTap: () => pick(w != WidgetTheme.brasa, () => n.setWidget(w)),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(l.appearanceWidgetHint),
+            ),
+            for (final w in WidgetTheme.values)
+              option(
+                key: 'widget-${w.name}',
+                name: kWidgetThemeNames[w]!,
+                swatch: _Swatch(
+                  colors: [
+                    widgetColors(w).background,
+                    widgetColors(w).reference,
+                  ],
+                ),
+                selected: current.widget == w,
+                premium: w != WidgetTheme.brasa,
+                onTap: () => pick(w != WidgetTheme.brasa, () => n.setWidget(w)),
+              ),
+          ],
         ],
       ),
     );

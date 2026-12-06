@@ -765,6 +765,21 @@ class AppLocalizationsPt extends AppLocalizations {
       'Cancele quando quiser na Play Store, em Assinaturas.';
 
   @override
+  String get cancelAnytimeIos =>
+      'Cancele quando quiser nos Ajustes do iPhone, em Assinaturas.';
+
+  @override
+  String get autoRenewNote =>
+      'A assinatura renova sozinha no fim de cada período, a menos que seja cancelada até 24 horas antes. O vitalício é pago uma vez só.';
+
+  @override
+  String get extraPremiumImagesIos => 'Imagens premium';
+
+  @override
+  String get extraPremiumImagesIosHint =>
+      '34 modelos de imagem a mais para compartilhar';
+
+  @override
   String get storeUnavailable =>
       'Não foi possível falar com a loja agora. Verifique a internet e tente de novo.';
 

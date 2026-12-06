@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,10 +32,11 @@ SupporterExtra? supporterExtraFromName(String? name) =>
         l.extraPrayerJournal,
         l.extraPrayerJournalHint,
       ),
-      SupporterExtra.premiumImages => (
-        l.extraPremiumImages,
-        l.extraPremiumImagesHint,
-      ),
+      // O iPhone não tem o widget da tela inicial.
+      SupporterExtra.premiumImages =>
+        defaultTargetPlatform == TargetPlatform.iOS
+            ? (l.extraPremiumImagesIos, l.extraPremiumImagesIosHint)
+            : (l.extraPremiumImages, l.extraPremiumImagesHint),
       SupporterExtra.themes => (l.extraThemes, l.extraThemesHint),
     };
 

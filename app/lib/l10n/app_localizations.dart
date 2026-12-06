@@ -1420,6 +1420,30 @@ abstract class AppLocalizations {
   /// **'Cancele quando quiser na Play Store, em Assinaturas.'**
   String get cancelAnytime;
 
+  /// No description provided for @cancelAnytimeIos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancele quando quiser nos Ajustes do iPhone, em Assinaturas.'**
+  String get cancelAnytimeIos;
+
+  /// No description provided for @autoRenewNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'A assinatura renova sozinha no fim de cada período, a menos que seja cancelada até 24 horas antes. O vitalício é pago uma vez só.'**
+  String get autoRenewNote;
+
+  /// No description provided for @extraPremiumImagesIos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagens premium'**
+  String get extraPremiumImagesIos;
+
+  /// No description provided for @extraPremiumImagesIosHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'34 modelos de imagem a mais para compartilhar'**
+  String get extraPremiumImagesIosHint;
+
   /// No description provided for @storeUnavailable.
   ///
   /// In pt, this message translates to:
