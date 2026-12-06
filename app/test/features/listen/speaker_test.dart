@@ -44,4 +44,16 @@ void main() {
     expect(ttsRate(2), 1.0);
     expect(ttsRate(0.5), 0.25);
   });
+
+  test('vozes de brincadeira do iPhone (Vovó, Vovô, Shelley...) ficam fora '
+      'da lista; as vozes normais ficam', () {
+    expect(isNoveltyVoice('Grandma'), isTrue);
+    expect(isNoveltyVoice('Grandpa (Português (Brasil))'), isTrue);
+    expect(isNoveltyVoice('Shelley'), isTrue);
+    expect(isNoveltyVoice('Reed'), isTrue);
+    expect(isNoveltyVoice('Eddy'), isTrue);
+    expect(isNoveltyVoice('Luciana'), isFalse);
+    expect(isNoveltyVoice('Felipe (Melhorada)'), isFalse);
+    expect(isNoveltyVoice('pt-br-x-afs-local'), isFalse);
+  });
 }

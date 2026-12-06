@@ -41,6 +41,17 @@ bool _isPortuguese(String l) {
   return n.startsWith('pt') || n.startsWith('por');
 }
 
+/// Vozes "de brincadeira" que o iPhone traz para o português (imitam vovó,
+/// vovô etc.). Não servem para ler a Bíblia, então ficam fora da lista.
+const _noveltyVoices = {
+  'eddy', 'flo', 'grandma', 'grandpa', 'reed', 'rocko', 'sandy', 'shelley',
+};
+
+bool isNoveltyVoice(String name) {
+  final first = name.trim().split(RegExp(r'[\s(]')).first.toLowerCase();
+  return _noveltyVoices.contains(first);
+}
+
 /// Escolhe a voz: a [preferred] se ainda existir; senão a pt-BR sem internet
 /// de maior qualidade; senão pt-BR com internet; senão outra portuguesa.
 TtsVoice? pickVoice(List<TtsVoice> voices, {String? preferred}) {
@@ -100,6 +111,7 @@ class FlutterTtsSpeaker implements Speaker {
       final name = m['name']?.toString();
       final locale = m['locale']?.toString();
       if (name == null || locale == null || !_isPortuguese(locale)) continue;
+      if (isNoveltyVoice(name)) continue;
       out.add(
         TtsVoice(
           name: name,
