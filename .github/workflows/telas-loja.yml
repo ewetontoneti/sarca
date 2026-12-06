@@ -61,7 +61,7 @@ jobs:
         if: always()
         run: |
           f=app/build/telas/09-apoiador.png
-          if [ -f "$f" ]; then echo "INICIO_FOTO"; base64 -w0 "$f"; echo; echo "FIM_FOTO"; fi
+          if [ -f "$f" ]; then echo "INICIO_FOTO"; base64 -w 76 "$f"; echo "FIM_FOTO"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true
