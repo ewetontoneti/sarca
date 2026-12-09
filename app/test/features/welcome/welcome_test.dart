@@ -140,4 +140,21 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('welcome.done'), isTrue);
   });
+
+  testWidgets('passo 1 com letra máxima rola sem estourar', (t) async {
+    await pumpUserApp(t, welcomeDone: false, prefs: {'reader.fontSize': 40.0});
+    expect(t.takeException(), isNull);
+    await t.scrollUntilVisible(
+      find.text('Continuar'),
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
+    );
+    await t.tap(find.text('Continuar'));
+    await t.pumpAndSettle();
+    expect(find.text('Um versículo por dia'), findsOneWidget);
+  });
 }

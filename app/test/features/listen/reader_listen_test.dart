@@ -150,9 +150,7 @@ void main() {
   ) async {
     await openReader(t);
     await tapListen(t);
-    await t.tap(find.byTooltip('Mais opções'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Modo culto'));
+    await t.tap(find.byTooltip('Modo culto'));
     await t.pumpAndSettle();
     expect(containerOf(t).read(readAloudProvider).status, ListenStatus.idle);
     expect(find.byTooltip('Ouvir este capítulo'), findsNothing);

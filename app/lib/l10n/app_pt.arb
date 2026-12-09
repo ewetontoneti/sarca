@@ -635,5 +635,9 @@
         "type": "int"
       }
     }
+  },
+  "worshipShortcutHint": "Tela acesa e letra grande para acompanhar na igreja",
+  "@worshipShortcutHint": {
+    "description": "Subtítulo do atalho do modo culto na aba Hoje."
   }
 }

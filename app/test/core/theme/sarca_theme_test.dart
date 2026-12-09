@@ -37,4 +37,15 @@ void main() {
     expect(tt.titleLarge!.fontFamily, 'Bricolage');
     expect(tt.headlineMedium!.fontFamily, 'Bricolage');
   });
+
+  test('letras pequenas têm tamanho mínimo (público 40+)', () {
+    for (final t in [sarcaLightTheme(), sarcaDarkTheme()]) {
+      final x = t.textTheme;
+      expect(x.bodyMedium!.fontSize, 16);
+      expect(x.bodySmall!.fontSize, 15);
+      expect(x.labelMedium!.fontSize, 14);
+      expect(x.labelSmall!.fontSize, 13);
+      expect(x.titleSmall!.fontSize, 16);
+    }
+  });
 }

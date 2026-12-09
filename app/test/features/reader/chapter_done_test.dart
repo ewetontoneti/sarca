@@ -117,9 +117,7 @@ void main() {
 
   testWidgets('modo culto não mostra o rodapé', (t) async {
     await openReader(t);
-    await t.tap(find.byTooltip('Mais opções'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Modo culto'));
+    await t.tap(find.byTooltip('Modo culto'));
     await t.pumpAndSettle();
     expect(find.text(_done), findsNothing);
   });

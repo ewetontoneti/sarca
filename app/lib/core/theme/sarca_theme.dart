@@ -21,6 +21,12 @@ TextTheme _textTheme(TextTheme base) {
     headlineSmall: title(body.headlineSmall, 700),
     titleLarge: title(body.titleLarge, 700),
     titleMedium: title(body.titleMedium, 600),
+    // Público 40+: nada de letra miúda em subtítulos, rótulos e avisos.
+    titleSmall: body.titleSmall?.copyWith(fontSize: 16),
+    bodyMedium: body.bodyMedium?.copyWith(fontSize: 16),
+    bodySmall: body.bodySmall?.copyWith(fontSize: 15),
+    labelMedium: body.labelMedium?.copyWith(fontSize: 14),
+    labelSmall: body.labelSmall?.copyWith(fontSize: 13),
   );
 }
 

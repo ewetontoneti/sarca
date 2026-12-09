@@ -179,9 +179,7 @@ void main() {
     await _pumpApp(t);
     await t.tap(find.text('Bíblia'));
     await t.pumpAndSettle();
-    await t.tap(find.byTooltip('Mais opções'));
-    await t.pumpAndSettle();
-    await t.tap(find.text('Modo culto'));
+    await t.tap(find.byTooltip('Modo culto'));
     await t.pumpAndSettle();
     await t.tap(find.byTooltip('Escolher livro e capítulo'));
     await t.pumpAndSettle();

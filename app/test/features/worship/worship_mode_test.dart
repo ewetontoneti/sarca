@@ -5,6 +5,7 @@ import 'package:sarca/features/reader/book_picker_screen.dart';
 import 'package:sarca/app.dart';
 import 'package:sarca/features/reader/verse_list.dart';
 import 'package:sarca/features/settings/reader_settings.dart';
+import 'package:sarca/features/today/today_screen.dart';
 import 'package:sarca/features/worship/screen_awake.dart';
 import 'package:sarca/features/worship/worship_mode_screen.dart';
 
@@ -28,14 +29,41 @@ Future<FakeScreenAwake> openWorship(
   await t.pumpAndSettle();
   await t.tap(find.text('Bíblia'));
   await t.pumpAndSettle();
-  await t.tap(find.byTooltip('Mais opções'));
-  await t.pumpAndSettle();
-  await t.tap(find.text('Modo culto'));
+  await t.tap(find.byTooltip('Modo culto'));
   await t.pumpAndSettle();
   return awake;
 }
 
 void main() {
+  testWidgets('aba Hoje tem atalho para o modo culto', (t) async {
+    final awake = FakeScreenAwake();
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...await testOverrides(),
+          screenAwakeProvider.overrideWithValue(awake),
+        ],
+        child: const SarcaApp(),
+      ),
+    );
+    await t.pumpAndSettle();
+    final shortcut = find.byKey(const ValueKey('today-worship'));
+    await t.scrollUntilVisible(
+      shortcut,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(TodayScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(shortcut);
+    await t.pumpAndSettle();
+    expect(find.byType(WorshipModeScreen), findsOneWidget);
+  });
+
   testWidgets('liga a tela acesa ao entrar e desliga ao sair', (t) async {
     final awake = await openWorship(t);
     expect(find.byType(WorshipModeScreen), findsOneWidget);

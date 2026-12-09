@@ -265,16 +265,36 @@ class _ContinueReadingCard extends ConsumerWidget {
     final pos = ref.watch(readerSettingsProvider.select((s) => s.lastPosition));
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        leading: const Icon(Icons.menu_book),
-        title: Text(
-          l.continueReading(
-            format(BibleRef(pos.book, pos.chapter, null, null)),
+      child: Column(
+        children: [
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 8,
+            ),
+            leading: const Icon(Icons.menu_book),
+            title: Text(
+              l.continueReading(
+                format(BibleRef(pos.book, pos.chapter, null, null)),
+              ),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/biblia'),
           ),
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.go('/biblia'),
+          // Atalho visível para o culto: tela acesa e letra grande.
+          ListTile(
+            key: const ValueKey('today-worship'),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 8,
+            ),
+            leading: const Icon(Icons.church_outlined),
+            title: Text(l.worshipMode),
+            subtitle: Text(l.worshipShortcutHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/culto'),
+          ),
+        ],
       ),
     );
   }

@@ -2163,6 +2163,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Passo {step} de {total}'**
   String welcomeStepOf(int step, int total);
+
+  /// Subtítulo do atalho do modo culto na aba Hoje.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tela acesa e letra grande para acompanhar na igreja'**
+  String get worshipShortcutHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1178,4 +1178,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String welcomeStepOf(int step, int total) {
     return 'Passo $step de $total';
   }
+
+  @override
+  String get worshipShortcutHint =>
+      'Tela acesa e letra grande para acompanhar na igreja';
 }
