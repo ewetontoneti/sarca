@@ -33,14 +33,26 @@ import '../features/account/email_sign_in_screen.dart';
 import '../features/today/devotional_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/worship/worship_mode_screen.dart';
+import '../features/welcome/welcome_screen.dart';
+import '../features/welcome/welcome_state.dart';
 import 'bible/books.dart';
 import 'theme/sarca_theme.dart';
 
 /// Rotas do app. Abas: /hoje, /biblia, /planos, /eu.
 final routerProvider = Provider<GoRouter>((ref) {
+  // Boas-vindas: só na 1ª navegação de uma instalação nova. Depois disso,
+  // um toque em aviso ou no widget abre a tela pedida normalmente.
+  var welcomeChecked = false;
   final router = GoRouter(
     initialLocation: '/hoje',
+    redirect: (_, state) {
+      if (welcomeChecked) return null;
+      welcomeChecked = true;
+      if (ref.read(welcomeDoneProvider)) return null;
+      return state.matchedLocation == '/boas-vindas' ? null : '/boas-vindas';
+    },
     routes: [
+      GoRoute(path: '/boas-vindas', builder: (_, _) => const WelcomeScreen()),
       GoRoute(
         path: '/apoiador',
         builder: (_, state) => SupporterScreen(

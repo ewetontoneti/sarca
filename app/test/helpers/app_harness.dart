@@ -54,9 +54,14 @@ Future<List<Override>> testOverrides({
   FakeAuth? auth,
   FakeCloud? cloud,
   FakeReview? review,
+  bool welcomeDone = true,
 }) async {
   final r = repo ?? FakeBibleRepository();
-  SharedPreferences.setMockInitialValues(prefs);
+  // Por padrão os testes já passaram das boas-vindas da 1ª abertura.
+  SharedPreferences.setMockInitialValues({
+    if (welcomeDone) 'welcome.done': true,
+    ...prefs,
+  });
   final sp = await SharedPreferences.getInstance();
   return [
     bibleRepositoryProvider.overrideWith((ref) async => r),

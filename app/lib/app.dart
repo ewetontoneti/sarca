@@ -1,3 +1,4 @@
+import 'features/welcome/welcome_state.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -67,6 +68,8 @@ class _SarcaAppState extends ConsumerState<SarcaApp> {
   void initState() {
     super.initState();
     _lifecycle;
+    // Decide as boas-vindas antes de a contagem de aberturas subir.
+    ref.read(welcomeDoneProvider);
     // Reagenda as notificações quando muda o dia, a tradução, os ajustes
     // ou a permissão.
     void sync() => unawaited(ref.read(dailySyncProvider).run());

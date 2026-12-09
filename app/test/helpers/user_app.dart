@@ -41,6 +41,7 @@ Future<UserDatabase> pumpUserApp(
   FakeAuth? auth,
   FakeCloud? cloud,
   FakeReview? review,
+  bool welcomeDone = true,
 }) async {
   final db = UserDatabase.forTesting(NativeDatabase.memory());
   addTearDown(db.close);
@@ -72,6 +73,7 @@ Future<UserDatabase> pumpUserApp(
           auth: auth,
           cloud: cloud,
           review: review,
+          welcomeDone: welcomeDone,
         ),
         clockProvider.overrideWithValue(clock),
       ],

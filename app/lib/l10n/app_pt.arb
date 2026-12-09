@@ -571,5 +571,69 @@
   "studyLoadError": "Não foi possível carregar o estudo agora.",
   "@studyLoadError": {
     "description": "A folha de estudo do versículo falhou ao carregar."
+  },
+  "welcomeTitle": "Bem-vindo ao Sarça",
+  "@welcomeTitle": {
+    "description": "Título do 1º passo das boas-vindas."
+  },
+  "welcomeFontText": "Escolha o tamanho da letra que fica bom para você. Dá para mudar depois em Eu → Leitura.",
+  "@welcomeFontText": {
+    "description": "Texto do passo do tamanho da letra."
+  },
+  "welcomeFontSample": "O SENHOR é meu pastor, nada me faltará. (Salmos 23:1)",
+  "@welcomeFontSample": {
+    "description": "Versículo de exemplo (Bíblia Livre) na prévia da letra."
+  },
+  "welcomeSkip": "Pular",
+  "@welcomeSkip": {
+    "description": "Pula as boas-vindas inteiras."
+  },
+  "welcomeContinue": "Continuar",
+  "@welcomeContinue": {
+    "description": "Vai para o próximo passo das boas-vindas."
+  },
+  "welcomeVerseTitle": "Um versículo por dia",
+  "@welcomeVerseTitle": {
+    "description": "Título do passo do versículo do dia."
+  },
+  "welcomeVerseText": "Receba um versículo de manhã, com aviso silencioso. Você muda o horário quando quiser.",
+  "@welcomeVerseText": {
+    "description": "Texto do passo do versículo do dia."
+  },
+  "welcomeVerseYes": "Quero receber",
+  "@welcomeVerseYes": {
+    "description": "Liga o aviso do versículo do dia."
+  },
+  "welcomeVerseNo": "Agora não",
+  "@welcomeVerseNo": {
+    "description": "Segue sem ligar o aviso."
+  },
+  "welcomeAccountTitle": "Guarde seu progresso",
+  "@welcomeAccountTitle": {
+    "description": "Título do passo de entrar com a conta."
+  },
+  "welcomeAccountText": "Entre com sua conta para não perder nada se trocar de celular. É opcional: o app funciona inteiro sem conta.",
+  "@welcomeAccountText": {
+    "description": "Texto do passo de entrar com a conta."
+  },
+  "welcomeSignIn": "Entrar",
+  "@welcomeSignIn": {
+    "description": "Abre a tela de entrar com a conta."
+  },
+  "welcomeStart": "Começar sem conta",
+  "@welcomeStart": {
+    "description": "Termina as boas-vindas sem entrar."
+  },
+  "welcomeStepOf": "Passo {step} de {total}",
+  "@welcomeStepOf": {
+    "description": "Leitor de tela: em que passo das boas-vindas está.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -1130,4 +1130,52 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studyLoadError => 'Não foi possível carregar o estudo agora.';
+
+  @override
+  String get welcomeTitle => 'Bem-vindo ao Sarça';
+
+  @override
+  String get welcomeFontText =>
+      'Escolha o tamanho da letra que fica bom para você. Dá para mudar depois em Eu → Leitura.';
+
+  @override
+  String get welcomeFontSample =>
+      'O SENHOR é meu pastor, nada me faltará. (Salmos 23:1)';
+
+  @override
+  String get welcomeSkip => 'Pular';
+
+  @override
+  String get welcomeContinue => 'Continuar';
+
+  @override
+  String get welcomeVerseTitle => 'Um versículo por dia';
+
+  @override
+  String get welcomeVerseText =>
+      'Receba um versículo de manhã, com aviso silencioso. Você muda o horário quando quiser.';
+
+  @override
+  String get welcomeVerseYes => 'Quero receber';
+
+  @override
+  String get welcomeVerseNo => 'Agora não';
+
+  @override
+  String get welcomeAccountTitle => 'Guarde seu progresso';
+
+  @override
+  String get welcomeAccountText =>
+      'Entre com sua conta para não perder nada se trocar de celular. É opcional: o app funciona inteiro sem conta.';
+
+  @override
+  String get welcomeSignIn => 'Entrar';
+
+  @override
+  String get welcomeStart => 'Começar sem conta';
+
+  @override
+  String welcomeStepOf(int step, int total) {
+    return 'Passo $step de $total';
+  }
 }

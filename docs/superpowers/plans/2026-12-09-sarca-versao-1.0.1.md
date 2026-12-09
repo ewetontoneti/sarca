@@ -30,7 +30,7 @@
 
 ---
 
-### Tarefa 1: Boas-vindas, a base (rota, preferência e passo 1, tamanho da letra)
+### Task 1 (Tarefa 1): Boas-vindas, a base (rota, preferência e passo 1, tamanho da letra)
 
 **Arquivos:**
 - Criar: `app/lib/features/welcome/welcome_state.dart` (preferência e provider)
@@ -58,7 +58,7 @@
 - [ ] **Passo 4: Rodar os testes e ver passar**, mais a suíte inteira no GitHub (o padrão `welcome.done: true` no harness mantém os testes antigos verdes).
 - [ ] **Passo 5: Commit** `feat(boas-vindas): primeira abertura com tamanho da letra`.
 
-### Tarefa 2: Boas-vindas, passos 2 (versículo do dia) e 3 (entrar)
+### Task 2 (Tarefa 2): Boas-vindas, passos 2 (versículo do dia) e 3 (entrar)
 
 **Arquivos:**
 - Modificar: `app/lib/features/welcome/welcome_screen.dart`
@@ -84,7 +84,7 @@
 - [ ] **Passo 4: Rodar e ver passar** (arquivo + `test/features/account` no GitHub).
 - [ ] **Passo 5: Commit** `feat(boas-vindas): versículo do dia e entrar com a conta`.
 
-### Tarefa 3: Modo culto à vista e letras pequenas maiores
+### Task 3 (Tarefa 3): Modo culto à vista e letras pequenas maiores
 
 **Arquivos:**
 - Modificar: `app/lib/features/reader/reader_screen.dart` (botão de ícone `Icons.church` com dica `l.worshipMode` antes do menu; sai o item `_MenuAction.worship` do menu)
@@ -105,7 +105,7 @@
 - [ ] **Passo 4: Rodar a suíte inteira no GitHub.** Letra maior pode empurrar textos em testes que tocam no fim de listas: usar `ensureVisible`, como já ensinado no ledger.
 - [ ] **Passo 5: Commit** `feat: modo culto à vista e letras pequenas maiores`.
 
-### Tarefa 4: "Continuar leitura" certo depois de ler pelo plano
+### Task 4 (Tarefa 4): "Continuar leitura" certo depois de ler pelo plano
 
 Defeito visto pelo dono no iPhone: depois de ler Mateus 2 pelo plano, o cartão da aba Hoje mostra Mateus 1. O `plan_day_screen._openChapter` já grava a posição, então a causa ainda não foi achada. Seguir superpowers:systematic-debugging.
 
@@ -119,7 +119,7 @@ Defeito visto pelo dono no iPhone: depois de ler Mateus 2 pelo plano, o cartão 
 - [ ] **Passo 4: Rodar** `test/features/reader` e `test/features/plans` no GitHub.
 - [ ] **Passo 5: Commit** `fix(leitor): continuar leitura mostra o capítulo lido pelo plano`.
 
-### Tarefa 5: Versão, revisão e pacotes de teste
+### Task 5 (Tarefa 5): Versão, revisão e pacotes de teste
 
 - [ ] **Passo 1:** `app/pubspec.yaml` → `version: 1.0.1+3`. Novidades da loja em `docs/loja/novidades-1.0.1.md` (até 500 letras, sem emoji para a Apple): "Boas-vindas para começar do seu jeito, modo culto mais fácil de achar, letras maiores e correções."
 - [ ] **Passo 2:** revisor novo no ramo inteiro (superpowers:requesting-code-review) e corrigir o que for importante.

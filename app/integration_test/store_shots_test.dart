@@ -47,6 +47,7 @@ void main() {
     tzdata.initializeTimeZones();
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
+    await prefs.setBool('welcome.done', true);
     await prefs.setInt('consent.version', 1);
     await prefs.setInt('reader.lastBook', 43);
     await prefs.setInt('reader.lastChapter', 3);

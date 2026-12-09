@@ -2079,6 +2079,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível carregar o estudo agora.'**
   String get studyLoadError;
+
+  /// Título do 1º passo das boas-vindas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem-vindo ao Sarça'**
+  String get welcomeTitle;
+
+  /// Texto do passo do tamanho da letra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha o tamanho da letra que fica bom para você. Dá para mudar depois em Eu → Leitura.'**
+  String get welcomeFontText;
+
+  /// Versículo de exemplo (Bíblia Livre) na prévia da letra.
+  ///
+  /// In pt, this message translates to:
+  /// **'O SENHOR é meu pastor, nada me faltará. (Salmos 23:1)'**
+  String get welcomeFontSample;
+
+  /// Pula as boas-vindas inteiras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get welcomeSkip;
+
+  /// Vai para o próximo passo das boas-vindas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get welcomeContinue;
+
+  /// Título do passo do versículo do dia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um versículo por dia'**
+  String get welcomeVerseTitle;
+
+  /// Texto do passo do versículo do dia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receba um versículo de manhã, com aviso silencioso. Você muda o horário quando quiser.'**
+  String get welcomeVerseText;
+
+  /// Liga o aviso do versículo do dia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quero receber'**
+  String get welcomeVerseYes;
+
+  /// Segue sem ligar o aviso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get welcomeVerseNo;
+
+  /// Título do passo de entrar com a conta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarde seu progresso'**
+  String get welcomeAccountTitle;
+
+  /// Texto do passo de entrar com a conta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre com sua conta para não perder nada se trocar de celular. É opcional: o app funciona inteiro sem conta.'**
+  String get welcomeAccountText;
+
+  /// Abre a tela de entrar com a conta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get welcomeSignIn;
+
+  /// Termina as boas-vindas sem entrar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar sem conta'**
+  String get welcomeStart;
+
+  /// Leitor de tela: em que passo das boas-vindas está.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {step} de {total}'**
+  String welcomeStepOf(int step, int total);
 }
 
 class _AppLocalizationsDelegate
