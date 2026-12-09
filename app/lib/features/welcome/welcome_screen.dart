@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../notifications/notification_settings.dart';
+import '../notifications/notifier_port.dart';
 import '../settings/reader_settings.dart';
 import 'welcome_state.dart';
 
@@ -34,6 +36,17 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
     );
+  }
+
+  /// Liga o versículo do dia e pede a permissão (mesma ordem do convite da
+  /// aba Hoje). Negada ou não, segue para o próximo passo.
+  Future<void> _acceptVerse() async {
+    ref
+        .read(notificationSettingsProvider.notifier)
+        .answerInvite(accepted: true);
+    await ref.read(notifierProvider).requestPermission();
+    ref.invalidate(notificationPermissionProvider);
+    if (mounted) _next();
   }
 
   void _finish(String to) {
@@ -71,8 +84,20 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(56),
                         ),
-                        onPressed: _next,
-                        child: Text(l.welcomeContinue),
+                        onPressed: _acceptVerse,
+                        child: Text(l.welcomeVerseYes),
+                      ),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(56),
+                        ),
+                        onPressed: () {
+                          ref
+                              .read(notificationSettingsProvider.notifier)
+                              .answerInvite(accepted: false);
+                          _next();
+                        },
+                        child: Text(l.welcomeVerseNo),
                       ),
                     ],
                   ),
@@ -84,7 +109,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(56),
                         ),
-                        onPressed: _next,
+                        onPressed: () => _finish('/boas-vindas/entrar'),
+                        child: Text(l.welcomeSignIn),
+                      ),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(56),
+                        ),
+                        onPressed: () => _finish('/hoje'),
                         child: Text(l.welcomeStart),
                       ),
                     ],

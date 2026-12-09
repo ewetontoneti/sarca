@@ -11,7 +11,10 @@ import 'auth_port.dart';
 
 /// Antes de entrar: o que vai para a nuvem e o que não vai (LGPD).
 class ConsentScreen extends ConsumerStatefulWidget {
-  const ConsentScreen({super.key});
+  const ConsentScreen({super.key, this.returnTo = '/eu/conta'});
+
+  /// Para onde ir depois de entrar ou de "Agora não".
+  final String returnTo;
 
   @override
   ConsumerState<ConsentScreen> createState() => _ConsentScreenState();
@@ -29,7 +32,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
       if (user != null) {
         await ref.read(syncProvider.notifier).signedIn();
       }
-      if (mounted) context.go('/eu/conta');
+      if (mounted) context.go(widget.returnTo);
     } on AuthOffline {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -124,7 +127,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
             const SizedBox(height: 8),
             OutlinedButton(
               style: OutlinedButton.styleFrom(minimumSize: big),
-              onPressed: _busy ? null : () => context.go('/eu/conta'),
+              onPressed: _busy ? null : () => context.go(widget.returnTo),
               child: Text(l.consentNotNow),
             ),
           ],

@@ -52,7 +52,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       return state.matchedLocation == '/boas-vindas' ? null : '/boas-vindas';
     },
     routes: [
-      GoRoute(path: '/boas-vindas', builder: (_, _) => const WelcomeScreen()),
+      GoRoute(
+        path: '/boas-vindas',
+        builder: (_, _) => const WelcomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'entrar',
+            builder: (_, _) => const ConsentScreen(returnTo: '/hoje'),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/apoiador',
         builder: (_, state) => SupporterScreen(
