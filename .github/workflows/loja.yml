@@ -80,6 +80,14 @@ jobs:
         run: >-
           flutter build appbundle --release
           --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY"
+      - name: Conferir permissões
+        # A Play exige declaração (e vídeo) para serviço em primeiro plano; o Sarça não usa.
+        run: |
+          unzip -p build/app/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml \
+            | grep -a -o 'android\.permission\.[A-Z_]*' | sort -u | tee /tmp/perms.txt
+          if grep -q FOREGROUND_SERVICE /tmp/perms.txt; then
+            echo "::error::O pacote voltou a ter FOREGROUND_SERVICE (a Play vai travar a atualização)."; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.sem_loja && 'Sarca-loja-ENSAIO-nao-enviar' || 'Sarca-loja' }}
