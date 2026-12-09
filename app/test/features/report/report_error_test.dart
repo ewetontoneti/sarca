@@ -122,6 +122,8 @@ void main() {
           )
           .first,
     );
+    await t.ensureVisible(button);
+    await t.pumpAndSettle();
     await t.tap(button);
     await t.pumpAndSettle();
     final q = Uri.splitQueryString(launched.single.query);

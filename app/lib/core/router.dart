@@ -58,7 +58,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: 'entrar',
-            builder: (_, _) => const ConsentScreen(returnTo: '/hoje'),
+            builder: (_, _) =>
+                const ConsentScreen(returnTo: '/hoje', stayOnCancel: true),
           ),
         ],
       ),

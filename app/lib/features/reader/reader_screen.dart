@@ -96,7 +96,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // O nome do livro tem prioridade sobre a sigla.
                     Flexible(
+                      flex: 3,
                       child: Text(
                         '${book.name} ${pos.chapter}',
                         maxLines: 1,
@@ -104,10 +106,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
+                    // Com letra grande no celular, a sigla também encolhe.
                     if (translation.value case final t?)
-                      Text(
-                        t.shortName,
-                        style: Theme.of(context).textTheme.labelMedium,
+                      Flexible(
+                        child: Text(
+                          t.shortName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                       ),
                     const Icon(Icons.arrow_drop_down),
                   ],

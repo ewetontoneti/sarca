@@ -157,4 +157,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Um versículo por dia'), findsOneWidget);
   });
+
+  testWidgets('passo 3: desistir na escolha da conta fica na tela de entrar', (
+    t,
+  ) async {
+    final auth = FakeAuth()..nextGoogle = null;
+    await pumpUserApp(t, welcomeDone: false, auth: auth);
+    await toStep(t, 3);
+    await t.tap(find.text('Entrar'));
+    await t.pumpAndSettle();
+    await tapAndFlush(t, find.byKey(const ValueKey('consent-google')));
+    expect(find.byType(ConsentScreen), findsOneWidget);
+  });
 }

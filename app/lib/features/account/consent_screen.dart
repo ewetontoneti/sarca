@@ -11,10 +11,18 @@ import 'auth_port.dart';
 
 /// Antes de entrar: o que vai para a nuvem e o que não vai (LGPD).
 class ConsentScreen extends ConsumerStatefulWidget {
-  const ConsentScreen({super.key, this.returnTo = '/eu/conta'});
+  const ConsentScreen({
+    super.key,
+    this.returnTo = '/eu/conta',
+    this.stayOnCancel = false,
+  });
 
   /// Para onde ir depois de entrar ou de "Agora não".
   final String returnTo;
+
+  /// Desistir na escolha da conta deixa a pessoa nesta tela (boas-vindas),
+  /// em vez de voltar para [returnTo] (Eu → Conta, que já tem o "Entrar").
+  final bool stayOnCancel;
 
   @override
   ConsumerState<ConsentScreen> createState() => _ConsentScreenState();
@@ -32,6 +40,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
       if (user != null) {
         await ref.read(syncProvider.notifier).signedIn();
       }
+      if (user == null && widget.stayOnCancel) return;
       if (mounted) context.go(widget.returnTo);
     } on AuthOffline {
       if (!mounted) return;

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../data/prayer/prayer_database.dart';
+import '../../core/theme/sarca_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notifier_port.dart';
 import '../supporter/supporter_gate.dart';
@@ -241,11 +242,14 @@ class _ReminderSheet extends ConsumerWidget {
               final t = await showTimePicker(
                 context: context,
                 initialTime: TimeOfDay(hour: r.hour, minute: r.minute),
-                builder: (context, child) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(alwaysUse24HourFormat: true),
-                  child: child!,
+                builder: (context, child) => Theme(
+                  data: withDefaultSmallText(Theme.of(context)),
+                  child: MediaQuery(
+                    data: MediaQuery.of(
+                      context,
+                    ).copyWith(alwaysUse24HourFormat: true),
+                    child: child!,
+                  ),
                 ),
               );
               if (t != null) n.setTime(t.hour, t.minute);

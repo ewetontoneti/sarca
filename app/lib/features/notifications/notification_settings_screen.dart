@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/sarca_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../listen/system_settings.dart';
 import 'notification_settings.dart';
@@ -24,9 +25,12 @@ class NotificationSettingsScreen extends ConsumerWidget {
     final t = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
+      builder: (context, child) => Theme(
+        data: withDefaultSmallText(Theme.of(context)),
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+          child: child!,
+        ),
       ),
     );
     if (t != null) save(t.hour * 60 + t.minute);

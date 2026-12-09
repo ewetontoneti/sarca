@@ -30,6 +30,22 @@ TextTheme _textTheme(TextTheme base) {
   );
 }
 
+/// Devolve [t] com as letras pequenas no tamanho padrão do Material.
+/// Para janelas prontas do Flutter de altura fixa (o relógio de escolher
+/// horário), que estouram com as letras maiores do Sarça.
+ThemeData withDefaultSmallText(ThemeData t) {
+  final x = t.textTheme;
+  return t.copyWith(
+    textTheme: x.copyWith(
+      titleSmall: x.titleSmall?.copyWith(fontSize: 14),
+      bodyMedium: x.bodyMedium?.copyWith(fontSize: 14),
+      bodySmall: x.bodySmall?.copyWith(fontSize: 12),
+      labelMedium: x.labelMedium?.copyWith(fontSize: 12),
+      labelSmall: x.labelSmall?.copyWith(fontSize: 11),
+    ),
+  );
+}
+
 /// Sem clique nem vibração em nenhum controle: o app é usado dentro da igreja.
 const _silent = ButtonStyle(enableFeedback: false);
 
